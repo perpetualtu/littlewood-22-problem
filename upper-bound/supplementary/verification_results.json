@@ -1,0 +1,22 @@
+{
+  "status": "all diagnostic checks passed",
+  "seed": 20260908,
+  "scope": "Exact integer parameter tests and finite LO tests; floating-point trigonometric diagnostics. Not a formal or continuum proof.",
+  "parameters": {
+    "m_cases": 818,
+    "scale_cases": 53790,
+    "smallest_m": 268435456,
+    "largest_m_bits": 201
+  },
+  "trigonometry": {
+    "phase_cases": 11312,
+    "minimum_phase_mean_square": 0.4266884748625526,
+    "block_identity_cases": 1000,
+    "maximum_block_identity_error": 4.98212582300539e-14
+  },
+  "finite_littlewood_offord": {
+    "exact_weight_and_window_cases": 980,
+    "maximum_enumerated_bernoulli_variables": 12,
+    "centres": "all centres, by a sliding-window maximum"
+  }
+}

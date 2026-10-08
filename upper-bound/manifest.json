@@ -1,0 +1,52 @@
+{
+  "source_date": "2026-09-30",
+  "publication_date": "2026-10-08",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "littlewood22_N23.pdf",
+      "bytes": 462366,
+      "sha256": "ec01265f1a4e20330caf108b9501bacc87ed15ea764b4adecbc80bad3575abfc"
+    },
+    {
+      "path": "littlewood22_N23.tex",
+      "bytes": 27482,
+      "sha256": "cd80821bb36fd5f06f45b7db969670a37d3617d2795a808809e5ea6e78a00f2a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1828,
+      "sha256": "b8dd0770303440e153539c8515117b0799a114a8316d654a88c8a829cef2f462"
+    },
+    {
+      "path": "supplementary/check_multiscale_budget.py",
+      "bytes": 7258,
+      "sha256": "110f842ac1032992b1690030e19d87280d369f3fa10cf0815843c994381cf4d4"
+    },
+    {
+      "path": "supplementary/README.md",
+      "bytes": 5327,
+      "sha256": "09392979ad96e05162de044708589d4f782ca4d7ec559f9d47522fca37dac691"
+    },
+    {
+      "path": "supplementary/verification_results.json",
+      "bytes": 735,
+      "sha256": "3cdf802500a7d4cc06625694a02b10d01fa93a68109ecc36b0be79780f389316"
+    },
+    {
+      "path": "supplementary/verify_logfree.py",
+      "bytes": 5704,
+      "sha256": "d689474fd9e27acd524225ecb5ba466656dabc7d93837a856044aff7d263199d"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 1446,
+      "sha256": "2617ef4e688ae2ec1939ca0f54336514abf5dca6575b48b3f001de60afcc71a3"
+    }
+  ]
+}

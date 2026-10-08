@@ -1,0 +1,740 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Var}{Var}
+
+\title[Logarithm-free upper bound]{A logarithm-free upper bound for Littlewood's problem on zeros of cosine polynomials}
+\author{ZHOU JIAJUN}
+\address{Shandong University, 27 Shanda Road, Licheng District,
+Jinan, Shandong, China}
+\email{zhoujj@mail.sdu.edu.cn}
+\thanks{ORCID: \href{https://orcid.org/0009-0000-3753-6093}{0009-0000-3753-6093}.}
+\subjclass[2020]{Primary 42A05; Secondary 26C10}
+\keywords{Cosine polynomials, Littlewood's problem, real zeros,
+probabilistic method, Littlewood--Offord inequality}
+\date{September 30, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a finite set $A\subseteq\mathbb Z_{\ge0}$ of size $N$, let
+$F_A(x)=\sum_{a\in A}\cos(ax)$, and let $Z(N)$ be the minimum number
+of distinct zeros of $F_A$ in $[0,2\pi)$ over all such sets $A$.
+We prove that $Z(N)\ll N^{2/3}$ for every sufficiently large $N$,
+removing the logarithmic factor from the best previously published
+upper bound. Following Ju\v{s}kevi\v{c}ius and Sahasrabudhe, we write
+the desired polynomial as $D_n-g$ and control its zeros through a
+small-band set associated with $g$. The new ingredient is a
+multiscale family of fixed contiguous frequency blocks. At angular
+scale $x\asymp L^{-1}$, blocks of length $L$ supply the required
+anti-concentration. A phase-energy estimate and the classical
+Littlewood--Offord inequality give a $0/1$ cosine polynomial of degree
+at most $m$ whose small-band set has measure $O(m^{-1/2})$. An
+elementary deterministic zero estimate and the choice
+$m\asymp N^{2/3}$ complete the proof.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a finite set $A\subseteq\mathbb Z_{\ge0}$, write
+\[
+ F_A(x)=\sum_{a\in A}\cos(ax),\qquad x\in[0,2\pi).
+\]
+If $f$ is a nonzero cosine polynomial, let $Z(f)$ be its number of
+distinct zeros in $[0,2\pi)$, counted without multiplicity, and put
+\[
+ Z(N)=\min_{|A|=N}Z(F_A).
+\]
+Littlewood asked how small this number can be and suggested that it
+might be close to $N-1$~\cite[Problem~22]{Littlewood}. We allow the
+frequency $0$ throughout.
+
+Borwein, Erd\'elyi, Ferguson and Lockhart~\cite{BEFL} constructed
+examples with $O(N^{5/6}\log N)$ zeros, disproving Littlewood's
+near-linear suggestion. The fact that $Z(N)\to\infty$ was proved
+independently by Erd\'elyi~\cite{ErdelyiQual} and
+Sahasrabudhe~\cite{Sahasrabudhe}; see also the subsequent improvement
+of Erd\'elyi~\cite{ErdelyiImproved}. Bedert~\cite[Theorems~1.3
+and~1.4]{lower} improved this further. Applied to coefficients in
+$\{0,1\}$, where $|g(0)|$ equals the number of nonzero coefficients,
+his Theorem~1.3 gives
+$Z(N)\gg\log\log N/\log\log\log N$. In particular, this yields the
+asymptotic formulation stated in his Theorem~1.4:
+\begin{equation}\label{eq:lower}
+ Z(N)\ge(\log\log N)^{1-o(1)}
+\end{equation}
+for all sufficiently large $N$.
+
+On the upper side, Ju\v{s}kevi\v{c}ius and
+Sahasrabudhe~\cite{JS} proved
+\begin{equation}\label{eq:old-upper}
+ Z(N)\ll (N\log N)^{2/3}
+\end{equation}
+for every sufficiently large $N$. Independently,
+Konyagin~\cite{Konyagin} obtained the same order for arbitrarily large
+values of $N$. We remove the logarithmic factor in
+\eqref{eq:old-upper}.
+
+In the random model of \cite{JS}, the coefficients of the low-degree
+polynomial $g$ at frequencies $0,\ldots,m$ are independent fair
+Bernoulli variables. Their Theorem~1.2 gives
+$\mathbb E Z(D_n-g)=\Theta(n\log m/\sqrt m+m)$, and their
+Lemma~4.1 gives $\mathbb E|E(g)|=\Theta(\log m/\sqrt m)$ for the
+small-band set defined below. Thus the logarithmic loss in these
+expectations is intrinsic to that random model. Optimizing the
+parameter in their construction leads to
+$m\asymp(N\log N)^{2/3}$.
+
+Our construction also uses only frequencies below $m$, but selects
+contiguous blocks as units: coefficients within a block share one
+Bernoulli variable, while different blocks are selected independently.
+We distribute the frequency budget over blocks of several dyadic
+lengths. On the corresponding angular intervals, this gives the
+pointwise bound $O(m^{-1/2}x^{-3/4})$; the remaining initial interval
+and resonance set are estimated separately. Since $x^{-3/4}$ is
+integrable at the origin, we obtain $\mathbb E|E(g)|\ll m^{-1/2}$.
+This permits the choice $m\asymp N^{2/3}$ in the present paper.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $C>0$ and $N_0$ such that for every
+integer $N\ge N_0$ there is a set $A\subseteq\mathbb Z_{\ge0}$ with
+$|A|=N$ and
+\[
+ Z(F_A)\le C N^{2/3}.
+\]
+Consequently, $Z(N)\ll N^{2/3}$.
+\end{theorem}
+
+\begin{remark}\label{rem:threshold}
+One may take $N_0=2^{42}$. For $N\ge2^{42}$, the choice
+$m=\lceil N^{2/3}\rceil$ satisfies $m\ge2^{28}$ and $m<N-1$, as
+required by the construction and the final zero estimate. The
+constant $C$ is absolute and can be made explicit by tracing the
+proof, but we do not evaluate it here. Neither constant is optimized.
+\end{remark}
+
+The starting point, introduced in the earlier constructions
+\cite{BEFL,JS}, is the Dirichlet kernel
+\[
+ D_n(x)=\sum_{k=0}^n\cos(kx)
+ =\frac12+\frac{\sin((n+\tfrac12)x)}{2\sin(x/2)}
+\]
+and a low-degree $0/1$ cosine polynomial $g$. Put
+\begin{equation}\label{eq:E-intro}
+ h(x)=2\sin(x/2)(g(x)-\tfrac12),\qquad
+ E(g)=\{x\in(0,\pi):|h(x)|\le1\}.
+\end{equation}
+Every zero of $D_n-g$ in $(0,\pi)$ lies in $E(g)$. This reduction is
+part of the established framework for the problem~\cite{BEFL,JS}.
+
+Our new input is a multiscale fixed-block construction. At each
+dyadic length $L_j=2^j\le\sqrt m$, we reserve
+$q_j\asymp mL_j^{-3/2}$ disjoint frequency blocks of length $L_j$.
+Each block is retained independently with probability $1/2$. For
+$x\asymp L_j^{-1}$, a positive proportion of the corresponding block
+sums have transformed absolute value bounded below by a constant.
+The Littlewood--Offord inequality then gives a pointwise small-ball
+bound $O(q_j^{-1/2})$. Integrating over the interval of length
+$O(L_j^{-1})$ and summing in $j$ produces a convergent geometric
+series and hence
+\begin{equation}\label{eq:E-overview}
+ |E(g)|\ll m^{-1/2}
+\end{equation}
+for some realization. We also prove, uniformly for all $m<n$, that
+\begin{equation}\label{eq:zero-overview}
+ Z(D_n-g)\ll n|E(g)|+m+1.
+\end{equation}
+Balancing the two terms at $m\asymp N^{2/3}$ proves
+Theorem~\ref{thm:main}. The exact number of terms is obtained by
+choosing $n$ after the realization of $g$.
+
+The paper is organized as follows. Section~\ref{sec:reduction}
+records the Dirichlet reduction. Section~\ref{sec:blocks} defines the
+multiscale frequency packing and proves the two anti-concentration
+tools used later. Section~\ref{sec:measure} establishes the small-band
+estimate. Section~\ref{sec:count} gives the deterministic zero count,
+and Section~\ref{sec:main-proof} completes the proof of the main
+theorem.
+
+\section{The Dirichlet reduction}\label{sec:reduction}
+
+All implied constants below are absolute. We use $|S|$ for
+cardinality or Lebesgue measure as appropriate. Let $g$ be a $0/1$
+cosine polynomial of degree at most $m$ and let $n>m$. Set
+\begin{equation}\label{eq:h}
+ M=n+\tfrac12,\qquad h(x)=2\sin(x/2)(g(x)-\tfrac12).
+\end{equation}
+The product-to-sum formula gives
+\begin{equation}\label{eq:reduction}
+ D_n(x)-g(x)=\frac{\sin(Mx)-h(x)}{2\sin(x/2)}
+ \qquad(0<x<2\pi).
+\end{equation}
+Thus all zeros in $(0,\pi)$ lie in $E(g)$ from
+\eqref{eq:E-intro}. The function $h$ has half-integer frequencies of
+absolute value at most $m+\tfrac12$ and satisfies $h(0)=0$. Hence
+$h^2-1$ is a nonzero integer-frequency trigonometric polynomial, so
+the sets $|h|<1$ and $|h|\le1$ differ by only finitely many points.
+
+\section{The multiscale block construction}\label{sec:blocks}
+
+Fix an integer $m\ge2^{28}$ and let
+\begin{equation}\label{eq:parameters}
+ J=\max\{j\ge0:2^j\le\sqrt m\},\qquad L_j=2^j,
+ \qquad q_j=\left\lfloor\frac{m}{16L_j^{3/2}}\right\rfloor.
+\end{equation}
+By maximality,
+\begin{equation}\label{eq:largest-scale}
+ \frac{\sqrt m}{2}<L_J\le\sqrt m.
+\end{equation}
+Define
+\[
+ T_0=0,\qquad T_j=4\sum_{i<j}L_iq_i,
+\]
+and, for $0\le r<q_j$, let
+\begin{equation}\label{eq:blocks}
+ B_{j,r}=\{T_j+4L_jr,\ldots,T_j+4L_jr+L_j-1\}.
+\end{equation}
+For fixed $j$, the block $B_{j,r}$ lies in the box
+\[
+ \{T_j+4L_jr,\ldots,T_j+4L_j(r+1)-1\}.
+\]
+These boxes are disjoint, and all boxes of scale $j$ fill a subinterval
+of $[T_j,T_{j+1})$. Since the scale intervals are consecutive, all
+the blocks in \eqref{eq:blocks} are pairwise disjoint. Moreover,
+\begin{equation}\label{eq:budget}
+ T_{J+1}=4\sum_{j=0}^JL_jq_j
+ \le\frac m4\sum_{j=0}^J2^{-j/2}<m.
+\end{equation}
+Indeed, $L_jq_j\le(m/16)L_j^{-1/2}$, and the final strict inequality
+follows from
+\[
+ \sum_{j=0}^{\infty}2^{-j/2}=\frac1{1-2^{-1/2}}<4.
+\]
+The largest element of $B_{j,r}$ is strictly less than $T_{j+1}$,
+so \eqref{eq:budget} shows that every frequency used is a nonnegative
+integer less than $m$.
+
+It remains to note that every scale contains enough blocks. From
+$L_j\le\sqrt m$ and $m\ge2^{28}$,
+\[
+ \frac{m}{16L_j^{3/2}}\ge\frac{m^{1/4}}{16}\ge8.
+\]
+For $u\ge8$, one has $\lfloor u\rfloor\ge u/2$. Therefore
+\begin{equation}\label{eq:q-lower}
+ q_j\ge8,\qquad q_j\ge\frac{m}{32L_j^{3/2}}.
+\end{equation}
+
+Let all $\eta_{j,r}$ be independent Bernoulli random variables with
+parameter $1/2$, and set
+\begin{equation}\label{eq:g}
+ g(x)=\sum_{j=0}^J\sum_{r=0}^{q_j-1}\eta_{j,r}b_{j,r}(x),
+ \qquad b_{j,r}(x)=\sum_{k\in B_{j,r}}\cos(kx).
+\end{equation}
+Every realization has $0/1$ coefficients and degree less than $m$.
+The disjointness of the blocks is important here: selecting a block
+never changes a coefficient already assigned by another selection.
+Its number $K$ of nonzero coefficients satisfies, deterministically,
+\begin{equation}\label{eq:K}
+ K\le\sum_jL_jq_j=\tfrac14T_{J+1}<\tfrac m4.
+\end{equation}
+
+We record two elementary estimates. The first is a uniform phase
+energy bound.
+
+\begin{lemma}\label{lem:phase}
+Let $q\ge1$ be an integer. For real $\theta,d$ with $\sin d\ne0$,
+\begin{equation}\label{eq:phase}
+ \frac1q\sum_{r=0}^{q-1}\cos^2(\theta+rd)
+ \ge\frac12-\frac{1}{2q|\sin d|}.
+\end{equation}
+If the left-hand side is at least $3/8$, then at least $q/6$ of the
+indices satisfy $|\cos(\theta+rd)|\ge1/2$.
+\end{lemma}
+
+\begin{proof}
+Using $\cos^2u=(1+\cos2u)/2$, we obtain
+\[
+ \frac1q\sum_{r=0}^{q-1}\cos^2(\theta+rd)
+ =\frac12+\frac1{2q}\operatorname{Re}\left(
+ e^{2i\theta}\sum_{r=0}^{q-1}e^{2ird}\right).
+\]
+The geometric-series identity gives
+\[
+ \left|\sum_{r=0}^{q-1}e^{2ird}\right|
+ =\left|\frac{1-e^{2iqd}}{1-e^{2id}}\right|
+ =\frac{|\sin(qd)|}{|\sin d|}
+ \le\frac1{|\sin d|},
+\]
+which proves \eqref{eq:phase}. For the second assertion, let $\rho$
+be the proportion of indices for which
+$|\cos(\theta+rd)|\ge1/2$. Since every squared cosine is at most $1$,
+the average of the squares is at most
+$\rho+(1-\rho)/4$. Comparison with $3/8$ gives $\rho\ge1/6$.
+\end{proof}
+
+The second estimate is the standard Erd\H{o}s--Littlewood--Offord
+inequality~\cite{ErdosLO}; we include the short form needed here.
+
+\begin{lemma}[Weighted Littlewood--Offord]\label{lem:LO}
+Let $r\ge1$ be an integer, let $\xi_1,\ldots,\xi_r$ be independent
+fair Bernoulli variables, and
+let $|a_i|\ge a>0$. For every $t\in\mathbb R$ and $w\ge0$,
+\begin{equation}\label{eq:LO}
+ \Pr\left(\left|\sum_{i=1}^r\xi_i a_i-t\right|\le w\right)
+ \le\frac{C(1+w/a)}{\sqrt r}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Replacing $\xi_i$ by $1-\xi_i$ when $a_i<0$ and translating $t$, we
+may suppose that all $a_i\ge a$. More explicitly, each replacement
+adds the constant $a_i$ to the sum, and this constant is absorbed into
+the centre $t$.
+
+Fix a half-open interval $I=[\beta,\beta+a)$. The family
+\[
+ \mathcal A_I=\left\{S\subseteq\{1,\ldots,r\}:
+       \sum_{i\in S}a_i\in I\right\}
+\]
+is an antichain. Indeed, if $S\subsetneq S'$, then
+$\sum_{i\in S'}a_i-\sum_{i\in S}a_i\ge a$, so the two sums cannot
+both lie in $I$. Sperner's theorem~\cite{Sperner} therefore yields
+\[
+ \Pr\left(\sum_{i=1}^r\xi_i a_i\in I\right)
+ \le2^{-r}\binom r{\lfloor r/2\rfloor}\le\frac{C}{\sqrt r}.
+\]
+The closed interval $[t-w,t+w]$ is covered by the half-open intervals
+\[
+ [t-w+ka,t-w+(k+1)a),\qquad
+ 0\le k\le\lfloor2w/a\rfloor.
+\]
+This also covers the right endpoint when $2w/a$ is an integer, and
+uses at most $1+2w/a$ intervals. The union bound proves
+\eqref{eq:LO}.
+\end{proof}
+
+\section{The small-band estimate}\label{sec:measure}
+
+\begin{proposition}\label{prop:measure}
+For every integer $m\ge2^{28}$, the random polynomial in
+\eqref{eq:g} satisfies
+\begin{equation}\label{eq:expected}
+ \mathbb E|E(g)|\ll m^{-1/2}.
+\end{equation}
+Consequently, there is a $0/1$ cosine polynomial $g$ of degree less
+than $m$, with fewer than $m/4$ nonzero coefficients, for which
+$|E(g)|\ll m^{-1/2}$.
+\end{proposition}
+
+\begin{proof}
+Put $s=\sin(x/2)$. For integers $a$ and $L\ge1$, the finite geometric
+sum and taking real parts give
+\[
+ 2\sin(x/2)\sum_{k=a}^{a+L-1}\cos(kx)
+ =2\sin(Lx/2)\cos\bigl((a+(L-1)/2)x\bigr).
+\]
+With $a=T_j+4L_jr$, the exact block-sum identity is therefore
+\begin{equation}\label{eq:block-sum}
+ 2s\,b_{j,r}(x)=2\sin(L_jx/2)
+ \cos\bigl(T_jx+4L_jrx+(L_j-1)x/2\bigr).
+\end{equation}
+For $0\le j\le J$, define the disjoint angular intervals
+\begin{equation}\label{eq:Ij}
+ I_j=\left(\frac1{4L_j},\frac1{2L_j}\right].
+\end{equation}
+Their union is $(1/(4L_J),1/2]$. Fix $x\in I_j$. Then
+\[
+ 4L_jx\in(1,2],\qquad L_jx/2\in(1/8,1/4].
+\]
+Since $[1,2]\subset[\pi/6,5\pi/6]$, we have
+$|\sin(4L_jx)|\ge1/2$. Apply Lemma~\ref{lem:phase} with
+\[
+ d=4L_jx,\qquad
+ \theta=T_jx+(L_j-1)x/2.
+\]
+In view of $q_j\ge8$, the average in \eqref{eq:phase} is at least
+$1/2-1/q_j\ge3/8$. Consequently, for at least $q_j/6$ values of $r$,
+\begin{equation}\label{eq:large-weight}
+ |2s\,b_{j,r}(x)|\ge\sin(1/8)=:a_*>0.
+\end{equation}
+Here we used $\sin(L_jx/2)\ge\sin(1/8)$ and the lower bound
+$|\cos(\theta+rd)|\ge1/2$.
+
+Let $G_j(x)\subseteq\{0,\ldots,q_j-1\}$ be the set of indices obtained
+above. Condition on every $\eta_{i,u}$ with $i\ne j$, and on every
+$\eta_{j,r}$ with $r\notin G_j(x)$. The remaining variables
+$(\eta_{j,r})_{r\in G_j(x)}$ are still independent and fair. Since
+\[
+ h(x)=\sum_{i,u}\eta_{i,u}\,2s b_{i,u}(x)-s,
+\]
+the event $x\in E(g)$ now has the form
+\[
+ \left|\sum_{r\in G_j(x)}\eta_{j,r}\,2s b_{j,r}(x)-t\right|\le1
+\]
+for a real centre $t$ determined by the conditioned variables. The
+centre is arbitrary, which is why the uniformity in Lemma~\ref{lem:LO}
+is needed. Apply that lemma with
+\[
+ |G_j(x)|\ge q_j/6,\qquad a=a_*,\qquad w=1.
+\]
+The resulting bound is uniform in the conditioned values, so averaging
+over them and using \eqref{eq:q-lower} gives
+\begin{equation}\label{eq:middle-pointwise}
+ \Pr(x\in E(g))\ll q_j^{-1/2}
+ \ll m^{-1/2}L_j^{3/4},\qquad x\in I_j.
+\end{equation}
+The good set may depend on $x$; only a pointwise probability estimate
+is being asserted.
+
+It remains to treat $x>1/2$. Use the scale $j=0$. Since
+$L_0=1$ and $T_0=0$, we have
+$b_{0,r}(x)=\cos(4rx)$, and put
+\[
+ \mathcal R_0=\{x\in[0,\pi]:|\sin(4x)|\le4/q_0\}.
+\]
+Since $q_0\ge8$, the number $4/q_0$ lies in $[0,1/2]$. As $4x$
+traverses four periods of $|\sin|$, a direct change of variables gives
+\begin{equation}\label{eq:resonance-measure}
+ |\mathcal R_0|=2\arcsin(4/q_0)\le16/q_0.
+\end{equation}
+The inequality uses $\arcsin u\le2u$ for $0\le u\le1/2$.
+Outside $\mathcal R_0$, Lemma~\ref{lem:phase} again supplies at least
+$q_0/6$ indices with $|\cos(4rx)|\ge1/2$. Since
+$s\ge\sin(1/4)$ on $(1/2,\pi)$, the transformed weights
+$2s\cos(4rx)$ have absolute value at least $\sin(1/4)$. Conditioning
+on all remaining variables and applying Lemma~\ref{lem:LO} gives
+\begin{equation}\label{eq:top-pointwise}
+ \Pr(x\in E(g))\ll q_0^{-1/2}
+ \qquad(x\in(1/2,\pi)\setminus\mathcal R_0).
+\end{equation}
+
+The probability space is finite, and $E(g)$ is measurable for every
+realization, so Tonelli's theorem gives
+\begin{equation}\label{eq:tonelli}
+ \mathbb E|E(g)|=\int_0^\pi\Pr(x\in E(g))\,dx.
+\end{equation}
+By \eqref{eq:largest-scale}, the initial interval has length
+\begin{equation}\label{eq:initial}
+ \frac1{4L_J}<\frac1{2\sqrt m}.
+\end{equation}
+On it we use the trivial probability bound $1$. Each interval $I_j$
+has length $1/(4L_j)$, so \eqref{eq:middle-pointwise} contributes
+$O((L_j\sqrt{q_j})^{-1})$. On $(1/2,\pi)$, the resonance set
+contributes its measure, and \eqref{eq:top-pointwise} applies on the
+complement. Thus
+\begin{align*}
+ \mathbb E|E(g)|
+ &\ll m^{-1/2}
+   +\sum_{j=0}^J\frac1{L_j\sqrt{q_j}}
+   +q_0^{-1}+q_0^{-1/2}\\
+ &\ll m^{-1/2}
+   \left(1+\sum_{j=0}^JL_j^{-1/4}\right)
+ \ll m^{-1/2}.
+\end{align*}
+For the second line we used \eqref{eq:q-lower}, including
+$q_0\gg m$, and for the last line we used
+$\sum_{j\ge0}2^{-j/4}<\infty$.
+The finite averaging principle supplies a realization no larger than
+the expectation. Its degree and term count follow from
+\eqref{eq:budget} and \eqref{eq:K}.
+\end{proof}
+
+\begin{remark}
+The exponent $3/2$ in $q_j\asymp mL_j^{-3/2}$ balances two summable
+dyadic costs:
+\[
+ \sum_jL_jq_j\asymp m\sum_jL_j^{-1/2},\qquad
+ \sum_jL_j^{-1}q_j^{-1/2}
+ \asymp m^{-1/2}\sum_jL_j^{-1/4}.
+\]
+More generally, fix $1<\beta<2$ and choose a constant
+\[
+ 0<c_\beta<\frac{1-2^{1-\beta}}4.
+\]
+With $L_j=2^j$, replace the parameters in \eqref{eq:parameters} by
+\[
+ q_j=\left\lfloor c_\beta mL_j^{-\beta}\right\rfloor,
+ \qquad
+ J=\max\{j\ge0:L_j\le(c_\beta m/8)^{1/\beta}\},
+\]
+for $m\ge8/c_\beta$. Then $q_j\ge8$ and
+$q_j\ge c_\beta m/(2L_j^\beta)$, while
+\[
+ 4\sum_{j=0}^JL_jq_j
+ \le \frac{4c_\beta m}{1-2^{1-\beta}}<m.
+\]
+The proof above gives an initial contribution $O_{\beta,c_\beta}(m^{-1/\beta})$
+and a contribution from the dyadic intervals bounded by
+\[
+ O_{\beta,c_\beta}\left(m^{-1/2}\sum_{j=0}^J L_j^{\beta/2-1}\right).
+\]
+The latter series converges because $\beta<2$, and
+$m^{-1/\beta}\le m^{-1/2}$. The top-scale estimate is unchanged,
+with constants depending on the fixed choices of $\beta$ and
+$c_\beta$. Thus the same $O_{\beta,c_\beta}(m^{-1/2})$ small-band bound holds.
+\end{remark}
+
+\section{Deterministic zero counting}\label{sec:count}
+
+We now return to an arbitrary $0/1$ cosine polynomial $g$ supported
+in $\{0,\ldots,m\}$ and arbitrary integers $n>m\ge0$.
+
+\begin{lemma}\label{lem:trig-zeros}
+Let $d\ge0$ be an integer. A nonzero trigonometric polynomial with integer frequencies in
+$\{-d,\ldots,d\}$ has at most $2d$ distinct zeros in a half-open
+interval of length $2\pi$. A nonzero trigonometric polynomial with
+half-integer frequencies of absolute value at most $d+\tfrac12$ has
+at most $2d+1$ such zeros.
+\end{lemma}
+
+\begin{proof}
+Multiply by $e^{idx}$ in the first case and by
+$e^{i(d+1/2)x}$ in the second. In the variable $z=e^{ix}$ one obtains
+a nonzero polynomial of degree at most $2d$ or $2d+1$, respectively.
+The multiplying exponential never vanishes, and $x\mapsto e^{ix}$ is
+injective on a half-open interval of length $2\pi$, so the claimed
+zero bounds follow from the fundamental theorem of algebra.
+\end{proof}
+
+\begin{theorem}\label{thm:zero-count}
+Let $g$ be a $0/1$ cosine polynomial supported in
+$\{0,\ldots,m\}$, and let $n>m\ge0$. Then
+\begin{equation}\label{eq:zero-count}
+ Z(D_n-g)\le C\bigl(n|E(g)|+m+1\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use $M$ and $h$ from \eqref{eq:h} and set
+\[
+ U=\{x\in(0,\pi):|h(x)|<1\},\qquad
+ B=\{x\in(0,\pi):|h(x)|=1\}.
+\]
+The product-to-sum formula shows that $h$ has half-integer frequencies
+of absolute value at most $m+\tfrac12$. Therefore $h^2-1$ has integer
+frequencies of degree at most $2m+1$. It is not identically zero,
+because $h(0)=0$. Lemma~\ref{lem:trig-zeros} gives
+\begin{equation}\label{eq:B-count}
+ |B|\le4m+2.
+\end{equation}
+Every boundary point of $U$ in $(0,\pi)$ belongs to $B$, so $U$ has
+at most $|B|+1=O(m+1)$ connected components.
+
+On $U$, define $\alpha=\arcsin h\in(-\pi/2,\pi/2)$. If $v$ is a
+function on $U$, write
+\[
+ \Var_U(v)=\sum_{I}\Var_I(v),
+\]
+where the sum is over the connected components $I$ of $U$. If
+$h'\not\equiv0$, then $h'$ has half-integer frequencies of absolute
+value at most $m+\tfrac12$. By Lemma~\ref{lem:trig-zeros}, it has at
+most $2m+1$ zeros in a half-open interval of length $2\pi$. Subdividing the components of $U$ at
+these zeros produces $O(m+1)$ intervals on which $h$, and therefore
+$\alpha$, is monotone. Since the range of $\alpha$ is contained in
+$(-\pi/2,\pi/2)$, its variation on each such interval is at most
+$\pi$. If $h'\equiv0$, then $h\equiv h(0)=0$ and the same conclusion
+is immediate. Possible derivative singularities of $\alpha$ at
+boundary points with $|h|=1$ do not affect the argument: every
+monotone branch has a finite one-sided limit in
+$[-\pi/2,\pi/2]$. Hence
+\begin{equation}\label{eq:alpha-var}
+ \Var_U(\alpha)=O(m+1).
+\end{equation}
+
+By \eqref{eq:reduction}, a zero in $U$ satisfies
+$\sin(Mx)=h(x)=\sin(\alpha(x))$. The elementary description of the
+solutions of $\sin y=\sin z$ shows that this is equivalent to one of
+\begin{equation}\label{eq:lattices}
+ \psi_-(x):=Mx-\alpha(x)\in2\pi\mathbb Z,
+ \qquad
+ \psi_+(x):=Mx+\alpha(x)\in(2\mathbb Z+1)\pi.
+\end{equation}
+The phases are continuously differentiable on $U$ and
+\[
+ \psi_\pm'(x)=M\pm\frac{h'(x)}{\sqrt{1-h(x)^2}}.
+\]
+Consequently, every critical point of either phase is a zero of
+\begin{equation}\label{eq:P}
+ P(x)=M^2(1-h(x)^2)-h'(x)^2.
+\end{equation}
+The products of the half-integer-frequency polynomials $h$ and $h'$
+have integer frequencies, so $P$ is an integer-frequency
+trigonometric polynomial of degree at most $2m+1$. Moreover,
+\[
+ h'(0)=g(0)-\tfrac12,\qquad
+ |h'(0)|\le m+\tfrac12<M,
+\]
+where the middle inequality follows from $0\le g(0)\le m+1$, and the
+last from $n>m$. Thus
+\[
+ P(0)=M^2-h'(0)^2>0.
+\]
+Hence $P$ is nonzero. If
+$Q=\{x\in U:P(x)=0\}$, then Lemma~\ref{lem:trig-zeros} gives
+\begin{equation}\label{eq:Q-count}
+ |Q|\le4m+2.
+\end{equation}
+
+The set $U\setminus Q$ is a union of $O(m+1)$ open intervals. On each
+of them neither phase has a critical point, so both phases are
+strictly monotone. A strictly monotone function of variation $V$
+meets a lattice of spacing $2\pi$ at most $1+V/(2\pi)$ times. Since
+\[
+ \Var_U(\psi_\pm)\le M|U|+\Var_U(\alpha)
+ \le M|U|+O(m+1),
+\]
+the lattice intersections in $U\setminus Q$ contribute
+$O(n|U|+m+1)$. Subdivision does not increase the total variation,
+because the phases are continuous at points of $Q$. The points of
+$Q$ themselves contribute only $O(m+1)$ more zeros by
+\eqref{eq:Q-count}. Thus the same bound holds in $U$.
+
+There are no zeros in $(0,\pi)$ where $|h|>1$. Adding the points of
+$B$ using \eqref{eq:B-count} gives $O(n|U|+m+1)$ zeros on
+$(0,\pi)$. Finally, $|U|=|E(g)|$, because $E(g)\setminus U=B$ is
+finite.
+
+The function $D_n-g$ is symmetric under $x\mapsto2\pi-x$. At $x=0$,
+\[
+ D_n(0)-g(0)\ge n-m>0,
+\]
+because $g(0)\le m+1$, and $x=\pi$ contributes at most one distinct
+zero. Doubling the open half-period bound and adding this possible
+endpoint proves \eqref{eq:zero-count}.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:main-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N\ge2^{42}$ be an integer and set
+\begin{equation}\label{eq:m-final}
+ m=\lceil N^{2/3}\rceil.
+\end{equation}
+Proposition~\ref{prop:measure} supplies a $0/1$ cosine polynomial $g$
+of degree less than $m$, with $K<m/4$ nonzero coefficients, such that
+$|E(g)|\ll m^{-1/2}$. Put
+\begin{equation}\label{eq:n-final}
+ n=N+K-1.
+\end{equation}
+Since $N^{1/3}\ge2^{14}$, we have
+$m\le N/2^{14}+1<N-1$. Consequently,
+$n\ge N-1>m$ and $n\le N+m/4\le2N$. Every frequency of $g$ therefore
+occurs in $D_n$. Let $\operatorname{supp}(g)$ denote the set of
+frequencies whose coefficient in $g$ is $1$, and define
+\[
+ A=\{0,1,\ldots,n\}\setminus\operatorname{supp}(g).
+\]
+Then $F_A=D_n-g$, and the exact choice of $n$ gives
+\[
+ |A|=(n+1)-K=N.
+\]
+Thus $A$ is admissible in the definition of $Z(N)$.
+Theorem~\ref{thm:zero-count} now gives
+\[
+ Z(F_A)\ll n|E(g)|+m+1
+ \ll Nm^{-1/2}+m+1\ll N^{2/3}.\qedhere
+\]
+\end{proof}
+
+\section{Concluding remarks}
+
+Theorem~\ref{thm:main} removes the logarithmic factor from the upper
+bound but does not determine the order of $Z(N)$. In particular, no
+lower bound close to a positive power of $N$ is known; the gap between
+\eqref{eq:lower} and $N^{2/3}$ remains substantial.
+
+The construction is probabilistic and proves existence. It would be
+interesting to find an explicit family with the same asymptotic zero
+bound, or to determine whether the exponent $2/3$ can be lowered.
+
+\section*{Declarations}
+
+\noindent\textbf{Use of artificial intelligence.}
+This manuscript, including its mathematical arguments and expository
+text, was prepared with assistance from OpenAI GPT and OpenAI Codex.
+The author is responsible for the content of the manuscript, including
+the accuracy of all mathematical statements, proofs and references.
+
+\smallskip
+\noindent\textbf{Conflict of interest.}
+The author declares no conflicts of interest.
+
+\smallskip
+\noindent\textbf{Code availability.}
+A standard-library Python script for checking the integer parameter
+budget, block identities and finite Littlewood--Offord instances is
+available with the supplementary material. These computations are
+diagnostic and are not used as a proof of the continuous theorem.
+
+\clearpage
+\begin{thebibliography}{10}
+
+\bibitem{lower}
+B.~Bedert,
+\textit{An improved lower bound for a problem of Littlewood on the zeros of cosine polynomials},
+Israel J.\ Math.\ \textbf{274} (2026), 483--500.
+\href{https://doi.org/10.1007/s11856-025-2872-5}{doi:10.1007/s11856-025-2872-5}.
+
+\bibitem{BEFL}
+P.~Borwein, T.~Erd\'elyi, R.~Ferguson, and R.~Lockhart,
+\textit{On the zeros of cosine polynomials: solution to a problem of Littlewood},
+Ann.\ of Math.\ (2) \textbf{167} (2008), no.~3, 1109--1117.
+
+\bibitem{ErdelyiQual}
+T.~Erd\'elyi,
+\textit{The number of unimodular zeros of self-reciprocal polynomials with coefficients in a finite set},
+Acta Arith.\ \textbf{176} (2016), 177--200.
+
+\bibitem{ErdelyiImproved}
+T.~Erd\'elyi,
+\textit{Improved lower bound for the number of unimodular zeros of self-reciprocal polynomials with coefficients in a finite set},
+Acta Arith.\ \textbf{192} (2020), 189--210.
+
+\bibitem{ErdosLO}
+P.~Erd\H{o}s,
+\textit{On a lemma of Littlewood and Offord},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{51} (1945), 898--902.
+
+\bibitem{JS}
+T.~Ju\v{s}kevi\v{c}ius and J.~Sahasrabudhe,
+\textit{Cosine polynomials with few zeros},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{53} (2021), no.~3, 877--892.
+\href{https://doi.org/10.1112/blms.12468}{doi:10.1112/blms.12468}.
+
+\bibitem{Konyagin}
+S.~V.~Konyagin,
+\textit{On zeros of sums of cosines},
+Mat.\ Zametki \textbf{108} (2020), no.~4, 547--551;
+English transl., Math.\ Notes \textbf{108} (2020), no.~4, 538--541.
+
+\bibitem{Littlewood}
+J.~E.~Littlewood,
+\textit{Some Problems in Real and Complex Analysis},
+D.~C.~Heath, Lexington, MA, 1968.
+
+\bibitem{Sahasrabudhe}
+J.~Sahasrabudhe,
+\textit{Counting zeros of cosine polynomials: on a problem of Littlewood},
+Adv.\ Math.\ \textbf{343} (2019), 495--521.
+
+\bibitem{Sperner}
+E.~Sperner,
+\textit{Ein Satz \"uber Untermengen einer endlichen Menge},
+Math.\ Z.\ \textbf{27} (1928), 544--548.
+
+\end{thebibliography}
+\end{document}
