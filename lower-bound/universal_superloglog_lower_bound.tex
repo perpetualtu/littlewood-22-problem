@@ -1,0 +1,296 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dm}{\,\frac{dx}{2\pi}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cnorm}[1]{\|#1\|_{\mathrm{c},1}}
+\title[Beyond a double logarithm]{Beyond a double logarithm for the zeros\\of binary cosine sums}
+\date{October 4, 2026 --- research draft for independent verification}
+\begin{document}
+\begin{abstract}
+For $F_A(x)=\sum_{a\in A}\cos(ax)$ with distinct nonnegative integer frequencies and $N=|A|\ge3$, we give a proof draft of the uniform lower bound
+\[
+ s(F_A)\ge c\left(\frac{\log\log(N+2)}{\log(2+\log\log(N+2))}\right)^2,
+\]
+where $s$ counts actual sign changes; hence the same bound holds for distinct zeros. A short convolution matrix retains the peak of the true sign companion in its Gram determinant. An integer minor argument at a relative residual threshold then gives a common cyclotomic annihilator for a fixed bounded integer family. Its period supplies a sparse filter of constant coefficient height. Finite binary words admit exact periodic extensions on a middle interval, with only $O(s)$ endpoints discarded, even when the residual threshold exceeds $1/2$. The companion peak cancels between the positive product mean and that threshold. The resulting periodic decomposition and its passage to sign changes are proved in full. Internal audits, external verification, and priority have different status, specified at the end.
+\end{abstract}
+\maketitle
+
+All logarithms are natural, $\|f\|_1=\int|f|\dm$, and $\cnorm{p}$ is the sum of the absolute values of the coefficients of a polynomial $p$. A sign change is counted once at its position, excluding tangential zeros. Let $Z(F)$ be the number of distinct zeros on $[0,2\pi)$; thus $Z(F)\ge s(F)$.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $c>0$ such that every finite $A\subset\mathbb Z_{\ge0}$, with $N=|A|\ge3$, satisfies
+\[
+ s(F_A),\ Z(F_A)\ \ge
+ c\left(\frac{\log\log(N+2)}{\log(2+\log\log(N+2))}\right)^2,
+ \qquad F_A(x)=\sum_{a\in A}\cos(ax).
+\]
+Equivalently, if $s(F_A)=2k$, then
+\[
+ \log\log(N+2)\le C\sqrt{k}\log(k+2).
+\]
+\end{theorem}
+
+Bedert's published bound is $Z(F_A)\gg\log\log N/\log\log\log N$ \cite{Bedert}. The lower bound asserted here exceeds the double logarithmic scale. The complete-frequency tiny-block method and the weighted Littlewood inequality remain classical inputs; consecutive tiny blocks already occur in \cite[Lemmas 3.7--3.8]{Erdelyi}. The new mechanism couples relative convolution volume to a bounded integer family and a constant-height period filter, retaining a finite middle interval rather than restoring endpoints under a large error. We make no priority claim.
+
+\section{Relative convolution volume}
+\begin{lemma}\label{lem:volume}
+Let $q$ be a nonzero complex polynomial of degree $D\ge1$, let $M=\max_{|z|=1}|q(z)|$, and let $1\le n\le D$, $m=D+n$. Form the $n\times m$ matrix $W$ whose row $i$ has entries $q_0,\ldots,q_D$ in positions $i,\ldots,i+D$, for $0\le i<n$. For an absolute constant $A_0$,
+\[
+ \det(WW^*)^{1/(2n)}\ge M\exp\{-A_0 n\log(Dn+2)\}.
+\]
+\end{lemma}
+\begin{proof}
+The reversed polynomial and the maximum modulus principle give $|q(z)|\le M|z|^D$ for $|z|\ge1$; inside the unit disk the bound is $M$. Cauchy's formula on a disk of radius $1/D$ centered at a unit point consequently gives $|q'(z)|\le eDM$ there. Around a point attaining $M$, there is an arc of length $\ell=1/(2eD)$ on which $|q|\ge M/2$.
+
+The matrix $WW^*$ is the Toeplitz Gram matrix of $|q|^2$. Expanding two Vandermonde determinants and integrating gives the Heine identity
+\[
+ \det(WW^*)=\frac1{n!}\int_{\T^n}
+ \prod_{j=1}^n|q(e^{ix_j})|^2
+ \prod_{i<j}|e^{ix_i}-e^{ix_j}|^2\prod_j\frac{dx_j}{2\pi}.
+\]
+In the above arc choose $n$ subarcs with centers spaced $\ell/n$ apart and lengths $\ell/(4n)$. Points in different subarcs have angular separation at least $3\ell/(4n)$ and chordal separation at least $\ell/(4n)$. The $n!$ regions assigning one point to each subarc are disjoint and cancel the factor $1/n!$. Thus
+\[
+ \det(WW^*)\ge (M/2)^{2n}
+ \left(\frac{\ell}{8\pi n}\right)^n
+ \left(\frac{\ell}{4n}\right)^{n(n-1)}.
+\]
+Taking a $1/(2n)$ power proves the assertion. Also $W$ has full row rank since $q_D\ne0$.
+\end{proof}
+
+\section{One integer annihilator for an entire bounded family}
+Write $Eu_j=u_{j+1}$. Fix a monic polynomial $q$ of degree $D\ge1$, and put
+\begin{equation}\label{eq:parameters}
+ n=\lceil\sqrt D\rceil,\quad m=D+n\le2D,\quad
+ M=\|q\|_\infty,\quad
+ \delta=M\exp\{-L_0\sqrt D\log(D+2)\},
+\end{equation}
+where $L_0$ is a sufficiently large absolute constant fixed below.
+
+\begin{lemma}\label{lem:family}
+There is a single monic, square-free cyclotomic polynomial $C\in\mathbb Z[z]$, of degree $r<m$, annihilating every bi-infinite integer sequence $w$ satisfying
+\[
+ |w_j|\le4,\qquad \sup_j|q(E)w_j|\le\delta.
+\]
+The empty product $C=1$ is allowed. Its root orders have least common multiple $P$, with $P=1$ for $C=1$, satisfying
+\begin{equation}\label{eq:period}
+ \log P\le A_1\sqrt{D+1}\log(D+2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take all length-$m$ shift columns from all members of the family in one matrix. For any $m$ selected columns, the square integer matrix $A$ has entries bounded by $4$, and $WA$ has entries bounded by $\delta$. Let the $D$ rows of $V$ be an orthonormal basis of the orthogonal complement of the row space of $W$, so $VV^*=I_D$ and $VW^*=0$. For $S_0=[V;W]$,
+\[
+ |\det S_0|=\det(WW^*)^{1/2}.
+\]
+A row of $VA$ has norm at most $\|A\|_{\mathrm F}\le4m$; a row of $WA$ has norm at most $\delta\sqrt m$. Hadamard's inequality and Lemma~\ref{lem:volume} imply
+\[
+ |\det A|\le\frac{(4m)^D(\delta\sqrt m)^n}{\det(WW^*)^{1/2}},
+\]
+whose logarithm is at most
+\[
+ n\log(\delta/M)+D\log4+(D+n/2)\log m
+       +A_0n^2\log(Dn+2).
+\]
+Because $n\asymp\sqrt D$, the choice of a sufficiently large $L_0$ in \eqref{eq:parameters} makes this negative for all $D\ge1$. Each such integer determinant is therefore zero. The common span of all the mixed columns has dimension below $m$, and a common nonzero row relation exists. Trimming its initial and final zero coefficients gives one exact recurrence with nonzero endpoints, of degree below $m$, for the whole family.
+
+Each sequence takes values in a finite integer alphabet. Its exact recurrence gives a unique successor and predecessor to any state. A bi-infinite trajectory in this finite graph is a cycle, hence the sequence is periodic. Its active Fourier characters are zeros of the trimmed recurrence. Their union over the whole family has fewer than $m$ points. Since the sequences are rational-valued, this union contains complete Galois orbits. The product of the distinct cyclotomic polynomials corresponding to these orbits is the desired common $C$. A degree-zero relation forces the zero family, for which $C=1$.
+
+For the period bound we include the elementary totient counting estimate
+\begin{equation}\label{eq:totientcount}
+ \#\{d:\varphi(d)\le t\}\le A_2t\quad(t\ge1).
+\end{equation}
+Indeed $f(d)=(d/\varphi(d))^2=\sum_{a\mid d}g(a)$, where $g$ is nonnegative, supported on square-free integers, and $g(p)=(p/(p-1))^2-1\le6/p$. Therefore
+\[
+ \sum_{d\le X}f(d)\le X\prod_p(1+g(p)/p)\le e^4X.
+\]
+The product bound uses $6\sum_{j\ge2}j^{-2}<4$, which follows by summing to $5$ and bounding the tail by $\int_5^\infty t^{-2}dt$. The portion with $2^jt<d\le2^{j+1}t$ and $\varphi(d)\le t$ contains at most $2e^4t2^{-j}$ elements. Summing and including $d\le t$ proves \eqref{eq:totientcount}.
+
+The inequality $\varphi(d)\ge\sqrt{d/2}$ follows by multiplying $(p-1)p^{a/2-1}$ for $p^a\parallel d$, of which only $p=2,a=1$ gives a factor below $1$. Write $C=\prod_{d\in J_C}\Phi_d$, so $\sum\varphi(d)=r$. There are $O(\sqrt r)$ selected orders with $\varphi(d)\le\sqrt r$ by \eqref{eq:totientcount}, and at most $\sqrt r$ others. Each satisfies $d\le2r^2$, whence
+\[
+ \log P\le\sum_{d\in J_C}\log d\le A_3\sqrt r\log(r+2).
+\]
+This gives \eqref{eq:period}; for $r=0$ it is immediate.
+\end{proof}
+
+\section{A sparse stable period filter}
+Set $S(z)=z^P-1$, so $C\mid S$, and let $p=qS^2$ have degree $B=D+2P$.
+\begin{lemma}\label{lem:stable}
+Every binary sequence $u:\mathbb Z\to\{0,1\}$ satisfying $\sup_j|p(E)u_j|\le\delta$ is $P$-periodic.
+\end{lemma}
+\begin{proof}
+The sequence $w=S(E)^2u=u_{j+2P}-2u_{j+P}+u_j$ is integer-valued and has modulus at most $2$, so it belongs to the family fixed before $C$ was chosen. Hence $C(E)S(E)^2u=0$. This exact recurrence has nonzero endpoints, so a binary bi-infinite solution is periodic. Its Fourier roots lie among the roots of $CS^2$, all of which are roots of $S$ since $C\mid S$. Consequently $S(E)u=0$. The assertion includes $C=1$, and does not require $\delta<1/2$.
+\end{proof}
+
+\begin{lemma}[A finite middle interval]\label{lem:finite}
+Put
+\begin{equation}\label{eq:finiteparameters}
+ J=2D+2P+1,\qquad T_*=10^6(J+1)^5,\qquad
+ \varepsilon=\frac{\delta}{10\sqrt J}.
+\end{equation}
+A binary word of length $T\ge T_*$ whose complete $p$-windows have residual at most $\varepsilon$ agrees, after discarding fewer than $2D$ entries at its two ends in total, with a bi-infinite binary $P$-periodic sequence. All its complete $p$-residuals vanish except possibly fewer than $2D$ windows at its two ends.
+\end{lemma}
+\begin{proof}
+Let $u_0,\ldots,u_{T-1}$ be the word. Define $w=S(E)^2u$ on $0\le j\le T-2P-1$. This integer word is bounded by $2$ and its complete $q$-residuals are bounded by $\varepsilon\le\delta$. Its length-$m$ Hankel columns satisfy the same determinant estimate as in Lemma~\ref{lem:family}, so have rank below $m$. A nonzero row relation has first and last nonzero positions $a,b$, where $0\le a\le b<m$. After trimming, its polynomial $h$ has degree $r_h=b-a$, with nonzero endpoints, and
+\[
+ h(E)w_j=0\quad(a\le j\le T-2P-m+a).
+\]
+Thus $u$ on the interval
+\begin{equation}\label{eq:middle}
+ I=[a,T-m+b]
+\end{equation}
+obeys the exact recurrence $hS^2$ of degree $R=r_h+2P<J$. Its length is $T-m+r_h+1$, and precisely $m-1-r_h<2D$ bits have been discarded.
+
+Extend this middle word uniquely in both directions using the exact recurrence, obtaining $v$. To see that $v$ stays binary, let $A_h$ be its invertible companion matrix. The sequence $v_j^2-v_j$ is a linear observation of $\operatorname{Sym}^2(A_h)\oplus A_h$, and hence has an exact recurrence of degree at most $R(R+3)/2$, with nonzero endpoints, by Cayley--Hamilton. It vanishes on the middle interval, whose length exceeds this degree. Exact recurrence in both directions forces it to vanish everywhere. Thus $v$ is binary and, by its finite-state exact recurrence, periodic. Its active Fourier spectrum has at most $R$ roots.
+
+Every active root contains its full Galois orbit in this spectrum, since $v$ is rational-valued. Its order $d$ therefore satisfies $\varphi(d)\le R$, giving $d\le2R^2$. Distinct active roots have chordal separation at least $1/R^4$. The error $e_j=p(E)v_j$ has spectrum contained in that of $v$; it is bounded by $\varepsilon$ on the consecutive complete windows inside \eqref{eq:middle}, whose number is
+\[
+ L=T-m+r_h-B+1\ge T-2J+1>8R^5.
+\]
+The Gram matrix of these characters on this interval has diagonal $L$ and off-diagonal entries of modulus at most $2R^4$, by a geometric sum. Its smallest eigenvalue is at least $L/2$. If $e_j=\sum_\zeta t_\zeta\zeta^j$, it follows that
+\[
+ \sum_\zeta|t_\zeta|^2\le2\varepsilon^2,\qquad
+ \sup_j|e_j|\le\sqrt{2R}\,\varepsilon<\delta.
+\]
+Lemma~\ref{lem:stable} now makes $v$ $P$-periodic, so $pv=0$. All original complete windows in \eqref{eq:middle} have zero residual. Their start positions are $[a,T-m+b-B]$, whereas all original starts are $[0,T-B-1]$; the number omitted is exactly $m-1-r_h<2D$.
+
+This argument restores no discarded endpoint bit. It uses binary uniqueness only for the exact new recurrence, not for the original approximate recurrence, whose allowed error may exceed $1/2$.
+\end{proof}
+
+\section{Positive multiplication and cancellation of the companion peak}
+For $N\ge3$ write $s(F_A)=2k$. Then $k\ge1$. To verify this, $F_A(0)>0$, so without sign changes it would be nonnegative. If $0\notin A$ its zero mean rules this out. If $0\in A$, the Fej\'er--Riesz factorization of a nonnegative $F_A$ gives mean $1$ and top Fourier coefficient $1/2$. Cauchy--Schwarz on its two endpoint coefficients forces equality: all other factor coefficients vanish and $F_A=1+\cos(dx)$, with $N=2$, a contradiction.
+
+The sign changes come in pairs $\theta_j,2\pi-\theta_j$, $0<\theta_j<\pi$, since $F_A$ is even. Set
+\[
+ Q(x)=2^{k-1}\prod_{j=1}^k(\cos x-\cos\theta_j),\qquad
+ q(z)=2z^kQ(x)=\prod_{j=1}^k(z^2-2\cos\theta_j z+1),\quad z=e^{ix}.
+\]
+Then $F_AQ\ge0$, because both factors are positive at $0$ and change sign at the same positions. The polynomial $q$ is monic, real and self-reciprocal, of degree $D=2k$, with $q_0=1$ and all roots on $\T$. Use \eqref{eq:parameters}--\eqref{eq:finiteparameters} for this $q$.
+
+Let $d=\max A$, and put $U=2z^dF_A$, $T=pU$. The coefficients $u_j$ of $U$ are binary except possibly $u_d=2$, and its endpoints are $1$. Since $S$ is anti-reciprocal, $p=qS^2$ is self-reciprocal, with $p_0=p_B=1$. On the circle,
+\begin{equation}\label{eq:positive}
+ T(z)=-4z^{d+k+P}G(x),\qquad
+ G(x)=F_A(x)Q(x)|S(e^{ix})|^2\ge0.
+\end{equation}
+Every coefficient of $T$ is bounded by $2\cnorm p$. Its middle coefficient has modulus $4\widehat G(0)=\|T\|_1$, and $\cnorm{S^2}=4$. Cauchy--Schwarz and Parseval give
+\begin{equation}\label{eq:mean}
+ \|T\|_1\le8\cnorm q\le8\sqrt{D+1}\,M.
+\end{equation}
+Hence the potentially exponential companion peak cancels in the relative threshold:
+\begin{equation}\label{eq:ratio}
+ \frac{\|T\|_1}{\varepsilon}
+ \le80\sqrt{J(D+1)}\exp\{L_0\sqrt D\log(D+2)\}
+ \le\exp\{A_4\sqrt D\log(D+2)\}.
+\end{equation}
+Here and below \eqref{eq:period} implies
+\begin{equation}\label{eq:costs}
+ \log(J+2)+\log(B+2)+\log(T_*+2)
+ \le A_5\sqrt D\log(D+2).
+\end{equation}
+No subexponential bound for the coefficients of the true $q$ is assumed.
+
+\section{The full ordered spectrum and periodic pieces}
+Write $T=\sum b_jz^j$ and extend $u_j$ by zero outside $[0,2d]$. Reciprocity gives $b_j=p(E)u_{j-B}$. The exceptional middle value $2$ can occur only in windows with $j\in[d,d+B]$.
+
+Consider a consecutive block in the full ordering of nonzero coefficients of $T$, all of whose moduli are below $\varepsilon$. All physical coefficients between its first and last indices are also below $\varepsilon$, because the intervening coefficients are either in the block or zero. Split the block at $[d,d+B]$. If either side contains at least $T_*$ nonzero entries, the physical residual interval between its endpoints corresponds to a binary word of length at least $T_*+B$. Lemma~\ref{lem:finite} makes all but fewer than $2D$ of its residual windows exactly zero, contradicting the number of nonzero entries. Thus every such full-order block has length at most
+\[
+ L_*=2T_*+B.
+\]
+We use the weighted Littlewood inequality of McGehee, Pigno and Smith \cite{MPS}, with the complete nonzero frequencies $n_1<\cdots<n_v$:
+\begin{equation}\label{eq:MPS}
+ \|f\|_1\ge c_0\sum_{j=1}^v\frac{|\widehat f(n_j)|}{j}.
+\end{equation}
+Writing $v=|\supp T|$, every block of $L_*+1$ consecutive nonzero coefficients has one of modulus at least $\varepsilon$. Its actual full rank is at most the upper endpoint of that block, so
+\[
+ \|T\|_1\ge\frac{c_0\varepsilon}{L_*+1}
+ \sum_{j=1}^{\lfloor v/(L_*+1)\rfloor}\frac1j.
+\]
+Combining \eqref{eq:ratio} and \eqref{eq:costs}, and including $v<L_*+1$, gives
+\begin{equation}\label{eq:sparse}
+ \log(v+1)\le\exp\{A_6\sqrt D\log(D+2)\}.
+\end{equation}
+We never apply a subset version of the weighted inequality.
+
+Only the positive-frequency half $u_{d+1},\ldots,u_{2d}$ is needed to recover the original binary word $a_1,\ldots,a_d$. At most $v$ of its complete $p$-windows are nonzero. Delete the bits covered by these windows, at most $(B+1)v$ bits. Their union has at most $v$ components, leaving at most $v+1$ zero-residual intervals. On every interval of length at least $T_*$, Lemma~\ref{lem:finite} gives a $P$-periodic middle portion, with fewer than $2D$ omitted edge bits. Treat the edges, all shorter intervals and all deleted bits as singletons, and include $a_0$ as another singleton. This partitions the original word on $[0,d]$ into $K$ contiguous intervals, each agreeing with a binary sequence of the same period $P$, with
+\begin{equation}\label{eq:K}
+ K\le A_7(v+1)(T_*+B),\qquad
+ \log(K+2)\le\exp\{A_8\sqrt D\log(D+2)\}.
+\end{equation}
+A singleton can always be extended to a constant $P$-periodic sequence. If $d<B$, the same bounds hold by splitting the word into singletons.
+\section{From periodic pieces to sign changes}
+For completeness we prove the precise coefficient estimate used at the final step.
+
+\begin{proposition}\label{prop:structure}
+Suppose the binary coefficient word of $F_A$ on $[0,d]$ is partitioned into $K\ge1$ intervals, and on each interval agrees with a sequence of common period $P\ge1$. Then
+\[
+ \log(N+2)\le C_4(s(F_A)+1)P\log(2+KP).
+\]
+\end{proposition}
+\begin{proof}
+Use the nonnegative Fej\'er multiplier
+\[
+ H_P(x)=P^{-2}\left|\sum_{j=0}^{P-1}e^{ijx}\right|^2
+ =\sum_{|j|<P}\frac{P-|j|}{P^2}e^{ijx}.
+\]
+It satisfies $H_P(0)=1$ and has only even order zeros, so $V=F_AH_P$ has exactly the same sign changes as $F_A$. Its Fourier coefficients are nonnegative and at most $1$; its cosine coefficients $c_n$ are at most $2$, and $V(0)=N$.
+
+A positive index $n$ is interior if $n\ge P$ and $[n-P+1,n+P-1]$ lies in one of the original intervals. There are only $R_0=O(KP)$ other output positions, including both ends. At an interior position, if the corresponding periodic word has $S$ ones in a period, the triangular weights in each residue class sum to $P$, hence $c_n=S/P$. Thus each nonzero interior cosine coefficient is at least $1/P$. If $J$ is the number of these nonzero positions, then
+\[
+ N\le1+2J+2R_0.
+\]
+The complete Fourier spectrum has at most $2R_0+1$ nonzero exceptional coefficients. Even if all exceptions precede the chosen large coefficients in the frequency ordering, \eqref{eq:MPS} gives
+\[
+ \|V\|_1\ge\frac{c}{P}\log\left(1+\frac{J}{2R_0+2}\right).
+\]
+If $N\ge C(2+KP)^2$, this is at least $cP^{-1}\log(N+2)$. In the opposite case $\log(N+2)=O(\log(2+KP))$, already sufficient.
+
+The positive cosine coefficients of $V$ are constant on at most $J_0=O(KP)$ intervals: interior intervals have the constant just computed, and every exceptional position may be treated as a singleton. For any piecewise constant cosine coefficient sequence of modulus at most $2$ on $J_0$ intervals,
+\begin{equation}\label{eq:primitive}
+ \sup_{0\le x\le\pi}\left|\int_0^xV(t)dt\right|
+ \le C\log(2+J_0).
+\end{equation}
+Here is a proof that keeps endpoint dependence explicit. Put $D_n^*(t)=1/2+\sum_{j=1}^n\cos(jt)$. The identity
+\[
+ D_n^*(t)-\tfrac12\cos(nt)=\tfrac12\cot(t/2)\sin(nt)
+\]
+and the bounded variation of $\tfrac12\cot(t/2)-1/t$ on $[0,\pi]$ give, by integration by parts,
+\[
+ \int_0^xD_n^*(t)dt=\operatorname{Si}(nx)+O(1/n),\qquad
+ \operatorname{Si}(y)=\int_0^y\frac{\sin u}{u}du,
+\]
+uniformly for $n\ge1$ and $x\in[0,\pi]$. Express $V$ as a sum of interval differences $D_b^*-D_{a-1}^*$, plus a bounded constant term. The distinct positive endpoints contribute $O(\sum_{j\le J_0}1/j)=O(\log(2+J_0))$ to the error, with multiplicity at most two.
+The remaining sum is bounded by twice the sum of the absolute integrals of $\sin u/u$ on at most $J_0$ disjoint consecutive intervals. Below $u=J_0+1$ it is $O(\log(2+J_0))$. Above this cutoff, integration by parts bounds each interval by $C/(J_0+1)$, giving $O(1)$ in total. This proves \eqref{eq:primitive}; the endpoint $n=0$ contributes only a bounded term.
+
+Partition $[0,\pi]$ at the sign changes of $V$. On each constant-sign interval the integral of $|V|$ equals the absolute integral of $V$, at most twice the primitive bound. Reflection symmetry then gives
+\[
+ \|V\|_1\le C(s(F_A)+1)\log(2+KP).
+\]
+Combining the two bounds proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:structure}, together with \eqref{eq:period} and \eqref{eq:K}, gives
+\[
+ \log(N+2)\le C(2k+1)P\log(2+KP)
+ \le\exp\{C'\sqrt D\log(D+2)\},\qquad D=2k.
+\]
+Since $k\ge1$, we obtain $x=\log\log(N+2)\le C''\sqrt k\log(k+2)$. If $k\ge x^2$ the asserted lower bound is immediate; otherwise $\log(k+2)\le C\log(x+2)$ and inversion gives $k\ge c[x/\log(x+2)]^2$. As $s(F_A)=2k$ and $Z(F_A)\ge s(F_A)$, the theorem follows.
+\end{proof}
+
+\section{Scope, attribution and verification status}
+The result is uniform over distinct nonnegative integer frequencies, with optional constant term, and bounds actual sign changes as well as distinct zeros. No initial interval or maximum-frequency bound is imposed. The bounded integer family is fixed before its common annihilator $C$ is chosen. The sparse $S^2$ filter has constant height even though its degree can be large, and all costs in its degree are polynomial, so their logarithms have the required size.
+
+The mathematical chain in a separately written proof has passed the root review and independent internal reviews by three research agents, including explicit finite-window indices and complete-spectrum ranks. This integrated source is a research manuscript for further independent verification; its audit and compilation status are maintained in the project ledger. External expert review, formal verification and a complete priority check have not been completed. No computational experiment is used as a proof premise. The earlier complete double-logarithmic manuscript and its backups are preserved separately.
+\begin{thebibliography}{9}
+\bibitem{Bedert} B.~Bedert, \emph{An improved lower bound for a problem of Littlewood on the zeros of cosine polynomials}, Israel J. Math. \textbf{274} (2026), 483--500. \url{https://doi.org/10.1007/s11856-025-2872-5}.
+\bibitem{MPS} O.~C.~McGehee, L.~Pigno, and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. \textbf{113} (1981), 613--618. \url{https://annals.math.princeton.edu/1981/113-3/p09}.
+\bibitem{Erdelyi} T.~Erd\'elyi, \emph{Improved lower bound for the number of unimodular zeros of self-reciprocal polynomials with coefficients in a finite set}, Acta Arith. \textbf{192} (2020), 189--210. Author manuscript: \url{https://people.tamu.edu/~terdelyi/papers-online/zeros19_rev.pdf}.
+\end{thebibliography}
+\end{document}

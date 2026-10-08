@@ -1,0 +1,6494 @@
+{
+  "claim": "L1 <= 49/50 except gamma=+1/2 and reduced pair (1,2)",
+  "rigorous_arithmetic": "Fraction, int64 exact sums, integer square roots",
+  "chebyshev_terms": 16,
+  "chebyshev_degree": 32,
+  "majorant_bracket": {
+    "numerator": "72969827896073770218030608860382",
+    "denominator": "120077043450437486171722412109375",
+    "decimal_for_display_only": 0.6076917435612287
+  },
+  "nonresonant_majorant_upper": {
+    "numerator": "5180857780621237685480173229087122",
+    "denominator": "5355436137889511883258819580078125",
+    "decimal_for_display_only": 0.9674016545481443
+  },
+  "grid": 16384,
+  "scale": 4398046511104,
+  "max_cosine_interval_width_scaled": 653,
+  "finite_cases_certified": 645,
+  "worst_finite_case": {
+    "h": 2,
+    "j": 3,
+    "gamma_twice": -1,
+    "l1_upper": {
+      "numerator": "242113277472440765",
+      "denominator": "252201579132747776",
+      "decimal_for_display_only": 0.9599990543477248
+    }
+  },
+  "excluded_case": [
+    {
+      "h": 1,
+      "j": 2,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "64567487129291569",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 1.0240615836161135
+      }
+    }
+  ],
+  "all_cases": [
+    {
+      "h": 1,
+      "j": 2,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "103613197402068493",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.821669695791485
+      }
+    },
+    {
+      "h": 1,
+      "j": 3,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "222118025929194075",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.8807162377531386
+      }
+    },
+    {
+      "h": 1,
+      "j": 3,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "222118025929194075",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.8807162377531386
+      }
+    },
+    {
+      "h": 2,
+      "j": 3,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "242113277472440765",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9599990543477248
+      }
+    },
+    {
+      "h": 2,
+      "j": 3,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "218836177773853653",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.8677034399482009
+      }
+    },
+    {
+      "h": 1,
+      "j": 4,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234717844645848297",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9306755550578975
+      }
+    },
+    {
+      "h": 1,
+      "j": 4,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "230439998578309057",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9137135436293823
+      }
+    },
+    {
+      "h": 3,
+      "j": 4,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "4029412719176135",
+        "denominator": "4503599627370496",
+        "decimal_for_display_only": 0.894709355309361
+      }
+    },
+    {
+      "h": 3,
+      "j": 4,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16885767707448509",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9373484048640639
+      }
+    },
+    {
+      "h": 1,
+      "j": 5,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "3655991247654623",
+        "denominator": "3940649673949184",
+        "decimal_for_display_only": 0.9277635796512492
+      }
+    },
+    {
+      "h": 1,
+      "j": 5,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "3655991247654623",
+        "denominator": "3940649673949184",
+        "decimal_for_display_only": 0.9277635796512492
+      }
+    },
+    {
+      "h": 2,
+      "j": 5,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "513450595488385",
+        "denominator": "562949953421312",
+        "decimal_for_display_only": 0.9120714769899241
+      }
+    },
+    {
+      "h": 2,
+      "j": 5,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "1046541169489885",
+        "denominator": "1125899906842624",
+        "decimal_for_display_only": 0.929515282068647
+      }
+    },
+    {
+      "h": 3,
+      "j": 5,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "14620594433109219",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9275497470482424
+      }
+    },
+    {
+      "h": 3,
+      "j": 5,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "14620594433109219",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9275497470482424
+      }
+    },
+    {
+      "h": 4,
+      "j": 5,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116899320644450537",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9270308381607706
+      }
+    },
+    {
+      "h": 4,
+      "j": 5,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "230930634578696235",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9156589557163104
+      }
+    },
+    {
+      "h": 1,
+      "j": 6,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33254217291695091",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9229899425781977
+      }
+    },
+    {
+      "h": 1,
+      "j": 6,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "32996950514469029",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9158493550895105
+      }
+    },
+    {
+      "h": 5,
+      "j": 6,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29087979699102781",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9226898514792298
+      }
+    },
+    {
+      "h": 5,
+      "j": 6,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232507149299849419",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.921909966223756
+      }
+    },
+    {
+      "h": 1,
+      "j": 7,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "231940803541821791",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9196643587221093
+      }
+    },
+    {
+      "h": 1,
+      "j": 7,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "231940803541821791",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9196643587221093
+      }
+    },
+    {
+      "h": 2,
+      "j": 7,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116261784049186717",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9219750681100347
+      }
+    },
+    {
+      "h": 2,
+      "j": 7,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116062320528258381",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9203932895849816
+      }
+    },
+    {
+      "h": 3,
+      "j": 7,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232428006919810161",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9215961601789587
+      }
+    },
+    {
+      "h": 3,
+      "j": 7,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232428006919810161",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9215961601789587
+      }
+    },
+    {
+      "h": 4,
+      "j": 7,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "57815152527412039",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.916967335830688
+      }
+    },
+    {
+      "h": 4,
+      "j": 7,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58242454028585593",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9237444781886848
+      }
+    },
+    {
+      "h": 5,
+      "j": 7,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233521686623715811",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9259326901391062
+      }
+    },
+    {
+      "h": 5,
+      "j": 7,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233521686623715811",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9259326901391062
+      }
+    },
+    {
+      "h": 6,
+      "j": 7,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "14492895558629731",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9194483624387656
+      }
+    },
+    {
+      "h": 6,
+      "j": 7,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116615022820279275",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.924776309659015
+      }
+    },
+    {
+      "h": 1,
+      "j": 8,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "57905420021638863",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9183990079801999
+      }
+    },
+    {
+      "h": 1,
+      "j": 8,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29093570088315195",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9228671823026651
+      }
+    },
+    {
+      "h": 3,
+      "j": 8,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "231838899486924571",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9192603007647895
+      }
+    },
+    {
+      "h": 3,
+      "j": 8,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232872569527608789",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.923358887475621
+      }
+    },
+    {
+      "h": 5,
+      "j": 8,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58133662514611095",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9220190089929945
+      }
+    },
+    {
+      "h": 5,
+      "j": 8,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232426514365246925",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9215902420773816
+      }
+    },
+    {
+      "h": 7,
+      "j": 8,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "14581313641296775",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9250577219342034
+      }
+    },
+    {
+      "h": 7,
+      "j": 8,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "28957851758063253",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.918562107585254
+      }
+    },
+    {
+      "h": 1,
+      "j": 9,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "231846319895550001",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9192897232951754
+      }
+    },
+    {
+      "h": 1,
+      "j": 9,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "231846319895550001",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9192897232951754
+      }
+    },
+    {
+      "h": 2,
+      "j": 9,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232584843994078067",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9222180320752698
+      }
+    },
+    {
+      "h": 2,
+      "j": 9,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "28977672987155923",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9191908500113984
+      }
+    },
+    {
+      "h": 4,
+      "j": 9,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232852143414147281",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9232778962560905
+      }
+    },
+    {
+      "h": 4,
+      "j": 9,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "231824449762272965",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9192030064183334
+      }
+    },
+    {
+      "h": 5,
+      "j": 9,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33135882108650195",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9197054814572058
+      }
+    },
+    {
+      "h": 5,
+      "j": 9,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33135882108650195",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9197054814572058
+      }
+    },
+    {
+      "h": 7,
+      "j": 9,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232839188343916743",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9232265283373206
+      }
+    },
+    {
+      "h": 7,
+      "j": 9,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232839188343916743",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9232265283373206
+      }
+    },
+    {
+      "h": 8,
+      "j": 9,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "231717548648852033",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9187791347130548
+      }
+    },
+    {
+      "h": 8,
+      "j": 9,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58303361916143235",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9247104973193672
+      }
+    },
+    {
+      "h": 1,
+      "j": 10,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232469680775411865",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9217614004432941
+      }
+    },
+    {
+      "h": 1,
+      "j": 10,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232223322054622047",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9207845678570868
+      }
+    },
+    {
+      "h": 3,
+      "j": 10,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232447039159990679",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9216716245763109
+      }
+    },
+    {
+      "h": 3,
+      "j": 10,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232418784313021127",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9215595917846578
+      }
+    },
+    {
+      "h": 7,
+      "j": 10,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58045884839385901",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9206268261918076
+      }
+    },
+    {
+      "h": 7,
+      "j": 10,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233031987525455347",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9239909929461528
+      }
+    },
+    {
+      "h": 9,
+      "j": 10,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233087503513990649",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9242111184058196
+      }
+    },
+    {
+      "h": 9,
+      "j": 10,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116029607108732243",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9201338667880377
+      }
+    },
+    {
+      "h": 1,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29072934527716491",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9222126087454443
+      }
+    },
+    {
+      "h": 1,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29072934527716491",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9222126087454443
+      }
+    },
+    {
+      "h": 2,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58037686233387153",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9204967936039556
+      }
+    },
+    {
+      "h": 2,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232636572845742677",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.922423141225825
+      }
+    },
+    {
+      "h": 3,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33240869745791005",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9226194737585737
+      }
+    },
+    {
+      "h": 3,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33240869745791005",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9226194737585737
+      }
+    },
+    {
+      "h": 4,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232327495370932021",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9211976236225115
+      }
+    },
+    {
+      "h": 4,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116359418835789103",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9227493280249657
+      }
+    },
+    {
+      "h": 5,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232706821799915919",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227016841057499
+      }
+    },
+    {
+      "h": 5,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232706821799915919",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227016841057499
+      }
+    },
+    {
+      "h": 6,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116320470890425451",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9224404644127902
+      }
+    },
+    {
+      "h": 6,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116297752771345473",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9222603059922275
+      }
+    },
+    {
+      "h": 7,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232283107039746527",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9210216202392728
+      }
+    },
+    {
+      "h": 7,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232283107039746527",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9210216202392728
+      }
+    },
+    {
+      "h": 8,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233051081209550827",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9240667009736804
+      }
+    },
+    {
+      "h": 8,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29026991382656035",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9207552619605925
+      }
+    },
+    {
+      "h": 9,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29065858243664945",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.921988144360221
+      }
+    },
+    {
+      "h": 9,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29065858243664945",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.921988144360221
+      }
+    },
+    {
+      "h": 10,
+      "j": 11,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33233218275860371",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9224071028063433
+      }
+    },
+    {
+      "h": 10,
+      "j": 11,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16640977194047185",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9237598016546658
+      }
+    },
+    {
+      "h": 1,
+      "j": 12,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232510307416870269",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9219224884174382
+      }
+    },
+    {
+      "h": 1,
+      "j": 12,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232196178853611073",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9206769428330711
+      }
+    },
+    {
+      "h": 5,
+      "j": 12,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "14550313830913265",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9230910531772442
+      }
+    },
+    {
+      "h": 5,
+      "j": 12,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116166067218162891",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9212160178982718
+      }
+    },
+    {
+      "h": 7,
+      "j": 12,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232863868072852771",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9233243854919858
+      }
+    },
+    {
+      "h": 7,
+      "j": 12,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116290835092001979",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9222054476573409
+      }
+    },
+    {
+      "h": 11,
+      "j": 12,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116446617604971959",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9234408286054355
+      }
+    },
+    {
+      "h": 11,
+      "j": 12,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58241627379310195",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9237313672592727
+      }
+    },
+    {
+      "h": 1,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16600413443116027",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9215080611422193
+      }
+    },
+    {
+      "h": 1,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16600413443116027",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9215080611422193
+      }
+    },
+    {
+      "h": 2,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232560002219972991",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.922119532398184
+      }
+    },
+    {
+      "h": 2,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232467989311825201",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9217546936510826
+      }
+    },
+    {
+      "h": 3,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232540410695802175",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.92204185039382
+      }
+    },
+    {
+      "h": 3,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232540410695802175",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.92204185039382
+      }
+    },
+    {
+      "h": 4,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232573337857172555",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9221724092962805
+      }
+    },
+    {
+      "h": 4,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232623786398713169",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9223724419119131
+      }
+    },
+    {
+      "h": 5,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232718270883264693",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227470806626951
+      }
+    },
+    {
+      "h": 5,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232718270883264693",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227470806626951
+      }
+    },
+    {
+      "h": 6,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "7264274916333531",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9217103164937679
+      }
+    },
+    {
+      "h": 6,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29102572239255283",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9231527364525176
+      }
+    },
+    {
+      "h": 7,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116460219883892631",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9235486969143291
+      }
+    },
+    {
+      "h": 7,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116460219883892631",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9235486969143291
+      }
+    },
+    {
+      "h": 8,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "8306366794330773",
+        "denominator": "9007199254740992",
+        "decimal_for_display_only": 0.9221919666047876
+      }
+    },
+    {
+      "h": 8,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33284489255654469",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9238301583629057
+      }
+    },
+    {
+      "h": 9,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58243869655411273",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9237669304957725
+      }
+    },
+    {
+      "h": 9,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58243869655411273",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9237669304957725
+      }
+    },
+    {
+      "h": 10,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "3640461853644631",
+        "denominator": "3940649673949184",
+        "decimal_for_display_only": 0.923822758899622
+      }
+    },
+    {
+      "h": 10,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232778235909058617",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9229848469209403
+      }
+    },
+    {
+      "h": 11,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116286703407112125",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9221726827166609
+      }
+    },
+    {
+      "h": 11,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116286703407112125",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9221726827166609
+      }
+    },
+    {
+      "h": 12,
+      "j": 13,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58290080679271557",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9244998525340753
+      }
+    },
+    {
+      "h": 12,
+      "j": 13,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116427654518841541",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9232904482137216
+      }
+    },
+    {
+      "h": 1,
+      "j": 14,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58087632548579663",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9212889585914115
+      }
+    },
+    {
+      "h": 1,
+      "j": 14,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "3634646688396273",
+        "denominator": "3940649673949184",
+        "decimal_for_display_only": 0.9223470719623129
+      }
+    },
+    {
+      "h": 3,
+      "j": 14,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232465658266054435",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9217454508629178
+      }
+    },
+    {
+      "h": 3,
+      "j": 14,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232715863472220777",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227375350799426
+      }
+    },
+    {
+      "h": 5,
+      "j": 14,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116307768500566303",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9223397323721516
+      }
+    },
+    {
+      "h": 5,
+      "j": 14,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29098917816173911",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9230368157483273
+      }
+    },
+    {
+      "h": 9,
+      "j": 14,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233050529714841091",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9240645142518065
+      }
+    },
+    {
+      "h": 9,
+      "j": 14,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232640498936934593",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9224387085002466
+      }
+    },
+    {
+      "h": 11,
+      "j": 14,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116522067268282873",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.924039156844064
+      }
+    },
+    {
+      "h": 11,
+      "j": 14,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "3640151863829189",
+        "denominator": "3940649673949184",
+        "decimal_for_display_only": 0.9237440942526499
+      }
+    },
+    {
+      "h": 13,
+      "j": 14,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116432272210585147",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9233270672686814
+      }
+    },
+    {
+      "h": 13,
+      "j": 14,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233273436264177781",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9249483570497112
+      }
+    },
+    {
+      "h": 1,
+      "j": 15,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232424179673880013",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9215809848341282
+      }
+    },
+    {
+      "h": 1,
+      "j": 15,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232424179673880013",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9215809848341282
+      }
+    },
+    {
+      "h": 2,
+      "j": 15,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232659802826236707",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9225152500087038
+      }
+    },
+    {
+      "h": 2,
+      "j": 15,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232460104168510895",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9217234284094398
+      }
+    },
+    {
+      "h": 4,
+      "j": 15,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29097610634694489",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9229953510918754
+      }
+    },
+    {
+      "h": 4,
+      "j": 15,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232534867296237547",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.922019870358708
+      }
+    },
+    {
+      "h": 7,
+      "j": 15,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232727247479983477",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227826736068379
+      }
+    },
+    {
+      "h": 7,
+      "j": 15,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232727247479983477",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227826736068379
+      }
+    },
+    {
+      "h": 8,
+      "j": 15,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232966512393611347",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9237313786643186
+      }
+    },
+    {
+      "h": 8,
+      "j": 15,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "14551804813669617",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9231856430849825
+      }
+    },
+    {
+      "h": 11,
+      "j": 15,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233188251397353699",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9246105920479336
+      }
+    },
+    {
+      "h": 11,
+      "j": 15,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233188251397353699",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9246105920479336
+      }
+    },
+    {
+      "h": 13,
+      "j": 15,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "8323835340118391",
+        "denominator": "9007199254740992",
+        "decimal_for_display_only": 0.9241313647788009
+      }
+    },
+    {
+      "h": 13,
+      "j": 15,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "8323835340118391",
+        "denominator": "9007199254740992",
+        "decimal_for_display_only": 0.9241313647788009
+      }
+    },
+    {
+      "h": 14,
+      "j": 15,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116670901872697559",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9252194397346509
+      }
+    },
+    {
+      "h": 14,
+      "j": 15,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "14557926701907003",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.923574023729287
+      }
+    },
+    {
+      "h": 1,
+      "j": 16,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232634375912031651",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9224144302030052
+      }
+    },
+    {
+      "h": 1,
+      "j": 16,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116282701751071785",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9221409489261422
+      }
+    },
+    {
+      "h": 3,
+      "j": 16,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232710715222239631",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227171218454226
+      }
+    },
+    {
+      "h": 3,
+      "j": 16,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232680184357443129",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9225960644559269
+      }
+    },
+    {
+      "h": 5,
+      "j": 16,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "4156179765918935",
+        "denominator": "4503599627370496",
+        "decimal_for_display_only": 0.922857294120879
+      }
+    },
+    {
+      "h": 5,
+      "j": 16,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33259211766611169",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9231285671043912
+      }
+    },
+    {
+      "h": 7,
+      "j": 16,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232737720912069759",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9228242016262987
+      }
+    },
+    {
+      "h": 7,
+      "j": 16,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "14560185068928839",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9237172975044696
+      }
+    },
+    {
+      "h": 9,
+      "j": 16,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232862867560976655",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9233204183801241
+      }
+    },
+    {
+      "h": 9,
+      "j": 16,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233089556276604477",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9242192577783838
+      }
+    },
+    {
+      "h": 11,
+      "j": 16,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58275956545628765",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9242758391287451
+      }
+    },
+    {
+      "h": 11,
+      "j": 16,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233059644078913123",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9241006534548335
+      }
+    },
+    {
+      "h": 13,
+      "j": 16,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58329070705064307",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9251182471678729
+      }
+    },
+    {
+      "h": 13,
+      "j": 16,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29126326045817851",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9239062228230391
+      }
+    },
+    {
+      "h": 15,
+      "j": 16,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233062292908164837",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9241111562806319
+      }
+    },
+    {
+      "h": 15,
+      "j": 16,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233387901595618383",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9254022215014495
+      }
+    },
+    {
+      "h": 1,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58177925055727803",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9227210274540829
+      }
+    },
+    {
+      "h": 1,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58177925055727803",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9227210274540829
+      }
+    },
+    {
+      "h": 2,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116300164971659791",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9222794351374344
+      }
+    },
+    {
+      "h": 2,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232760605566283465",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9229149411620795
+      }
+    },
+    {
+      "h": 3,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232809048230062853",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9231070203074441
+      }
+    },
+    {
+      "h": 3,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232809048230062853",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9231070203074441
+      }
+    },
+    {
+      "h": 4,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16622399534173557",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9227285343678979
+      }
+    },
+    {
+      "h": 4,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16632538286921061",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.923291348204961
+      }
+    },
+    {
+      "h": 5,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116448798302848601",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9234581218982384
+      }
+    },
+    {
+      "h": 5,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116448798302848601",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9234581218982384
+      }
+    },
+    {
+      "h": 6,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232847054599260305",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9232577186866062
+      }
+    },
+    {
+      "h": 6,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232931379647157521",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9235920744356352
+      }
+    },
+    {
+      "h": 7,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232950374661013133",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9236673912275479
+      }
+    },
+    {
+      "h": 7,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232950374661013133",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9236673912275479
+      }
+    },
+    {
+      "h": 8,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233005258978317793",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9238850120588424
+      }
+    },
+    {
+      "h": 8,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116472330120228335",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9236447330801402
+      }
+    },
+    {
+      "h": 9,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116452895841213977",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9234906160513635
+      }
+    },
+    {
+      "h": 9,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116452895841213977",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9234906160513635
+      }
+    },
+    {
+      "h": 10,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29146082967160239",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.92453292536504
+      }
+    },
+    {
+      "h": 10,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232933416589118101",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9236001510780083
+      }
+    },
+    {
+      "h": 11,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16643865952552341",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.923920159964916
+      }
+    },
+    {
+      "h": 11,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16643865952552341",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.923920159964916
+      }
+    },
+    {
+      "h": 12,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29154570898704171",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9248021681373689
+      }
+    },
+    {
+      "h": 12,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233133825951936403",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9243947906814058
+      }
+    },
+    {
+      "h": 13,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116636667546113201",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9249479558946045
+      }
+    },
+    {
+      "h": 13,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116636667546113201",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9249479558946045
+      }
+    },
+    {
+      "h": 14,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116543136198582351",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.924206236926369
+      }
+    },
+    {
+      "h": 14,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58347218964278023",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9254060845283862
+      }
+    },
+    {
+      "h": 15,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233417012632210381",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9255176491553606
+      }
+    },
+    {
+      "h": 15,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233417012632210381",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9255176491553606
+      }
+    },
+    {
+      "h": 16,
+      "j": 17,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233425833341148433",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.925552623991634
+      }
+    },
+    {
+      "h": 16,
+      "j": 17,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58325141549225045",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9250559294638717
+      }
+    },
+    {
+      "h": 1,
+      "j": 18,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232724697912161377",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227725643607702
+      }
+    },
+    {
+      "h": 1,
+      "j": 18,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232609959921200343",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9223176187916124
+      }
+    },
+    {
+      "h": 5,
+      "j": 18,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "14558868172344339",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9236337518525175
+      }
+    },
+    {
+      "h": 5,
+      "j": 18,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29097786331566947",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9230009243122512
+      }
+    },
+    {
+      "h": 7,
+      "j": 18,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233048120027361417",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9240549596427989
+      }
+    },
+    {
+      "h": 7,
+      "j": 18,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232896750794984159",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9234547681892095
+      }
+    },
+    {
+      "h": 11,
+      "j": 18,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29133432268929125",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9241316368949323
+      }
+    },
+    {
+      "h": 11,
+      "j": 18,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58306704443748391",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9247635109066199
+      }
+    },
+    {
+      "h": 13,
+      "j": 18,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233178895237879491",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9245734941062539
+      }
+    },
+    {
+      "h": 13,
+      "j": 18,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116680018725025461",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9252917378729834
+      }
+    },
+    {
+      "h": 17,
+      "j": 18,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33354808713049989",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9257819153798971
+      }
+    },
+    {
+      "h": 17,
+      "j": 18,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "8338022352033789",
+        "denominator": "9007199254740992",
+        "decimal_for_display_only": 0.9257064395067115
+      }
+    },
+    {
+      "h": 1,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232717598659692387",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227444152409534
+      }
+    },
+    {
+      "h": 1,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232717598659692387",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9227444152409534
+      }
+    },
+    {
+      "h": 2,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33257974460931121",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.923094224973029
+      }
+    },
+    {
+      "h": 2,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33252799162114109",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9229505815753799
+      }
+    },
+    {
+      "h": 3,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58206024493087689",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.923166693773168
+      }
+    },
+    {
+      "h": 3,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58206024493087689",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.923166693773168
+      }
+    },
+    {
+      "h": 4,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232883519899161223",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9234023065992844
+      }
+    },
+    {
+      "h": 4,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "909692009677873",
+        "denominator": "985162418487296",
+        "decimal_for_display_only": 0.9233929275080277
+      }
+    },
+    {
+      "h": 5,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116470481435921619",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9236300727095503
+      }
+    },
+    {
+      "h": 5,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116470481435921619",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9236300727095503
+      }
+    },
+    {
+      "h": 6,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58233269225680875",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.923598804193521
+      }
+    },
+    {
+      "h": 6,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116501362982076213",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.923874968449385
+      }
+    },
+    {
+      "h": 7,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29133236793904151",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9241254362985476
+      }
+    },
+    {
+      "h": 7,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29133236793904151",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9241254362985476
+      }
+    },
+    {
+      "h": 8,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232978753498023501",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9237799156499087
+      }
+    },
+    {
+      "h": 8,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58282181347461777",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9243745665332985
+      }
+    },
+    {
+      "h": 9,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16656274756865823",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.924608986977761
+      }
+    },
+    {
+      "h": 9,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16656274756865823",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.924608986977761
+      }
+    },
+    {
+      "h": 10,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29137641181252405",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9242651463626447
+      }
+    },
+    {
+      "h": 10,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58309274004780653",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9248042649897799
+      }
+    },
+    {
+      "h": 11,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "7289615423176543",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9249255866826573
+      }
+    },
+    {
+      "h": 11,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "7289615423176543",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9249255866826573
+      }
+    },
+    {
+      "h": 12,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116638988064167953",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9249663579844148
+      }
+    },
+    {
+      "h": 12,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233264172226372439",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9249116243780238
+      }
+    },
+    {
+      "h": 13,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233208685003271931",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9246916129756713
+      }
+    },
+    {
+      "h": 13,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233208685003271931",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9246916129756713
+      }
+    },
+    {
+      "h": 14,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116725700918171593",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9256540051775991
+      }
+    },
+    {
+      "h": 14,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233245955617832303",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9248393940271957
+      }
+    },
+    {
+      "h": 15,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233357346702030155",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9252810688358186
+      }
+    },
+    {
+      "h": 15,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233357346702030155",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9252810688358186
+      }
+    },
+    {
+      "h": 16,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33347218296758541",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9255712390065657
+      }
+    },
+    {
+      "h": 16,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33356340372950057",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9258244274820708
+      }
+    },
+    {
+      "h": 17,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116800913196277431",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9262504509125107
+      }
+    },
+    {
+      "h": 17,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116800913196277431",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9262504509125107
+      }
+    },
+    {
+      "h": 18,
+      "j": 19,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116755473199279611",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.925890104263183
+      }
+    },
+    {
+      "h": 18,
+      "j": 19,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233622801631467529",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9263336194596101
+      }
+    },
+    {
+      "h": 1,
+      "j": 20,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16623003911425037",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9227620840449056
+      }
+    },
+    {
+      "h": 1,
+      "j": 20,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33261435291800171",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9231902823259078
+      }
+    },
+    {
+      "h": 3,
+      "j": 20,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "14551519540486583",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.923167544978919
+      }
+    },
+    {
+      "h": 3,
+      "j": 20,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116463569469561199",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9235752596795591
+      }
+    },
+    {
+      "h": 7,
+      "j": 20,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233057817351350673",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9240934103298352
+      }
+    },
+    {
+      "h": 7,
+      "j": 20,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58274404337110429",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9242512205910869
+      }
+    },
+    {
+      "h": 9,
+      "j": 20,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "14574564495553841",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9246295472484688
+      }
+    },
+    {
+      "h": 9,
+      "j": 20,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58283457808873641",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9243948116311484
+      }
+    },
+    {
+      "h": 11,
+      "j": 20,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233326349993224101",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9251581643365183
+      }
+    },
+    {
+      "h": 11,
+      "j": 20,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233176668577692691",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9245646652155132
+      }
+    },
+    {
+      "h": 13,
+      "j": 20,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233409185667861965",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9254866145981016
+      }
+    },
+    {
+      "h": 13,
+      "j": 20,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233331841946479401",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9251799403827833
+      }
+    },
+    {
+      "h": 17,
+      "j": 20,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29193183126343125",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9260269733989928
+      }
+    },
+    {
+      "h": 17,
+      "j": 20,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233588953768209005",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9261994098984531
+      }
+    },
+    {
+      "h": 19,
+      "j": 20,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233731884696363909",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9267661427819124
+      }
+    },
+    {
+      "h": 19,
+      "j": 20,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58392421185951115",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9261230066321817
+      }
+    },
+    {
+      "h": 1,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232777651478044033",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9229825296039093
+      }
+    },
+    {
+      "h": 1,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232777651478044033",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9229825296039093
+      }
+    },
+    {
+      "h": 2,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232906189040830761",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9234921916101058
+      }
+    },
+    {
+      "h": 2,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116411009766661257",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9231584525915093
+      }
+    },
+    {
+      "h": 4,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116505098256067207",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9239045897864427
+      }
+    },
+    {
+      "h": 4,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232910251025952341",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9235082977151331
+      }
+    },
+    {
+      "h": 5,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116478536499827197",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9236939506910703
+      }
+    },
+    {
+      "h": 5,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116478536499827197",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9236939506910703
+      }
+    },
+    {
+      "h": 8,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58303763002192205",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9247168586760304
+      }
+    },
+    {
+      "h": 8,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233120376637945241",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.924341463045483
+      }
+    },
+    {
+      "h": 10,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233288047011668297",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9250062898649646
+      }
+    },
+    {
+      "h": 10,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "3644586547816275",
+        "denominator": "3940649673949184",
+        "decimal_for_display_only": 0.9248694629999411
+      }
+    },
+    {
+      "h": 11,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29165758448763645",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9251570445849454
+      }
+    },
+    {
+      "h": 11,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29165758448763645",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9251570445849454
+      }
+    },
+    {
+      "h": 13,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233467525680660799",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9257179375461951
+      }
+    },
+    {
+      "h": 13,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233467525680660799",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9257179375461951
+      }
+    },
+    {
+      "h": 16,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233588874999022131",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9261990975721499
+      }
+    },
+    {
+      "h": 16,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58378300918324879",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9258990545431457
+      }
+    },
+    {
+      "h": 17,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116749442256040215",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9258422778914359
+      }
+    },
+    {
+      "h": 17,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116749442256040215",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9258422778914359
+      }
+    },
+    {
+      "h": 19,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233730848274493541",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9267620332839706
+      }
+    },
+    {
+      "h": 19,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233730848274493541",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9267620332839706
+      }
+    },
+    {
+      "h": 20,
+      "j": 21,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116823014730114019",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9264257197106885
+      }
+    },
+    {
+      "h": 20,
+      "j": 21,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233822064311367745",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9271237123709449
+      }
+    },
+    {
+      "h": 1,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116448063966472795",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9234522984900081
+      }
+    },
+    {
+      "h": 1,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29108306958367645",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9233346455153262
+      }
+    },
+    {
+      "h": 3,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29123312916682035",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9238106443846749
+      }
+    },
+    {
+      "h": 3,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232969036600086453",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9237413873505599
+      }
+    },
+    {
+      "h": 5,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233066132664104197",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9241263812286777
+      }
+    },
+    {
+      "h": 5,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233077597207654181",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9241718390865921
+      }
+    },
+    {
+      "h": 7,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233125072452134713",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9243600823348849
+      }
+    },
+    {
+      "h": 7,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233191228105980365",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9246223949424155
+      }
+    },
+    {
+      "h": 9,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233200760043243529",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9246601898574828
+      }
+    },
+    {
+      "h": 9,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "14581597814299809",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9250757502434003
+      }
+    },
+    {
+      "h": 13,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33352279193088547",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9257117070973361
+      }
+    },
+    {
+      "h": 13,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16675454946275253",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9256737013727119
+      }
+    },
+    {
+      "h": 15,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233610937725457153",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9262865780967005
+      }
+    },
+    {
+      "h": 15,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58368736312789695",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9257473567533369
+      }
+    },
+    {
+      "h": 17,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233666641703777571",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9265074489513239
+      }
+    },
+    {
+      "h": 17,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233651455600129695",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9264472348015945
+      }
+    },
+    {
+      "h": 19,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116835893144120169",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.926527847651762
+      }
+    },
+    {
+      "h": 19,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233815089354222729",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9270960560923086
+      }
+    },
+    {
+      "h": 21,
+      "j": 22,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233900475497188581",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9274346191705394
+      }
+    },
+    {
+      "h": 21,
+      "j": 22,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233749321926053343",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9268352828315084
+      }
+    },
+    {
+      "h": 1,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116479765657039931",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9237036981099165
+      }
+    },
+    {
+      "h": 1,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116479765657039931",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9237036981099165
+      }
+    },
+    {
+      "h": 2,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "232933135514269843",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9235990365931219
+      }
+    },
+    {
+      "h": 2,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116504026960097141",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9238960942332131
+      }
+    },
+    {
+      "h": 3,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233056373214471099",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9240876842083551
+      }
+    },
+    {
+      "h": 3,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233056373214471099",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9240876842083551
+      }
+    },
+    {
+      "h": 4,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58258875600244157",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9240049297166257
+      }
+    },
+    {
+      "h": 4,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116552136419757323",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9242776101604774
+      }
+    },
+    {
+      "h": 5,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16653654256445293",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9244635199826152
+      }
+    },
+    {
+      "h": 5,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16653654256445293",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9244635199826152
+      }
+    },
+    {
+      "h": 6,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233143949272682333",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9244349304806123
+      }
+    },
+    {
+      "h": 6,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58299045307401165",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9246420344848851
+      }
+    },
+    {
+      "h": 7,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233238214427697291",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9248086995717462
+      }
+    },
+    {
+      "h": 7,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233238214427697291",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9248086995717462
+      }
+    },
+    {
+      "h": 8,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233260002764821653",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9248950921201167
+      }
+    },
+    {
+      "h": 8,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233275757010912341",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9249575590013506
+      }
+    },
+    {
+      "h": 9,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233305957139871331",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9250773049960539
+      }
+    },
+    {
+      "h": 9,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233305957139871331",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9250773049960539
+      }
+    },
+    {
+      "h": 10,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233381883248723439",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9253783582611175
+      }
+    },
+    {
+      "h": 10,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233326233586775013",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9251577027753755
+      }
+    },
+    {
+      "h": 11,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233349617480866925",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9252504218383264
+      }
+    },
+    {
+      "h": 11,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233349617480866925",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9252504218383264
+      }
+    },
+    {
+      "h": 12,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33357165015973895",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9258473159238749
+      }
+    },
+    {
+      "h": 12,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33342573288128583",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9254423141183017
+      }
+    },
+    {
+      "h": 13,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233460357634367091",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9256895156532063
+      }
+    },
+    {
+      "h": 13,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233460357634367091",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9256895156532063
+      }
+    },
+    {
+      "h": 14,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233586433136571789",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9261894153867379
+      }
+    },
+    {
+      "h": 14,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233533075154029967",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9259778465982899
+      }
+    },
+    {
+      "h": 15,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29201432514496163",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9262886494180377
+      }
+    },
+    {
+      "h": 15,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29201432514496163",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9262886494180377
+      }
+    },
+    {
+      "h": 16,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58395646113167675",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9261741550385898
+      }
+    },
+    {
+      "h": 16,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233689258075889541",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9265971247265102
+      }
+    },
+    {
+      "h": 17,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116877351637150933",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9268566203198264
+      }
+    },
+    {
+      "h": 17,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116877351637150933",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9268566203198264
+      }
+    },
+    {
+      "h": 18,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29214627278965579",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9267071960271364
+      }
+    },
+    {
+      "h": 18,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116895427967668383",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9269999685936922
+      }
+    },
+    {
+      "h": 19,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33396843220371709",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9269486073263308
+      }
+    },
+    {
+      "h": 19,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33396843220371709",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9269486073263308
+      }
+    },
+    {
+      "h": 20,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116951133603890343",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9274417234503709
+      }
+    },
+    {
+      "h": 20,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116878699226725711",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9268673069267812
+      }
+    },
+    {
+      "h": 21,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116928891026159223",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.927265336150913
+      }
+    },
+    {
+      "h": 21,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116928891026159223",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.927265336150913
+      }
+    },
+    {
+      "h": 22,
+      "j": 23,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116951951254121843",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9274482075511787
+      }
+    },
+    {
+      "h": 22,
+      "j": 23,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "1827913757715695",
+        "denominator": "1970324836974592",
+        "decimal_for_display_only": 0.9277220301005963
+      }
+    },
+    {
+      "h": 1,
+      "j": 24,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116496206123166241",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9238340737101236
+      }
+    },
+    {
+      "h": 1,
+      "j": 24,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "232936327754053373",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.923611694086364
+      }
+    },
+    {
+      "h": 5,
+      "j": 24,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233194527544305415",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9246354774866897
+      }
+    },
+    {
+      "h": 5,
+      "j": 24,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233120360941403611",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9243414008074047
+      }
+    },
+    {
+      "h": 7,
+      "j": 24,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233296342442980927",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9250391819322592
+      }
+    },
+    {
+      "h": 7,
+      "j": 24,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "14576255188105869",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9247368070084016
+      }
+    },
+    {
+      "h": 11,
+      "j": 24,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "2084541513203191",
+        "denominator": "2251799813685248",
+        "decimal_for_display_only": 0.925722393498059
+      }
+    },
+    {
+      "h": 11,
+      "j": 24,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16675263625083855",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9256630809131225
+      }
+    },
+    {
+      "h": 13,
+      "j": 24,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233502458571597671",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9258564493313196
+      }
+    },
+    {
+      "h": 13,
+      "j": 24,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "7299425903443907",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9261703662341383
+      }
+    },
+    {
+      "h": 17,
+      "j": 24,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233761925898243739",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9268852586176781
+      }
+    },
+    {
+      "h": 17,
+      "j": 24,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29216911701500099",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9267796594127305
+      }
+    },
+    {
+      "h": 19,
+      "j": 24,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233895419528626797",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9274145718394355
+      }
+    },
+    {
+      "h": 19,
+      "j": 24,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233789791507136463",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9269957480483492
+      }
+    },
+    {
+      "h": 23,
+      "j": 24,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234043226764106871",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9280006396824219
+      }
+    },
+    {
+      "h": 23,
+      "j": 24,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117022422051041153",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9280070525604894
+      }
+    },
+    {
+      "h": 1,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233013788027319935",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9239188304394865
+      }
+    },
+    {
+      "h": 1,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233013788027319935",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9239188304394865
+      }
+    },
+    {
+      "h": 2,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233082040678120763",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9241894578123822
+      }
+    },
+    {
+      "h": 2,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "14566475409205613",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.924116364967784
+      }
+    },
+    {
+      "h": 3,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "520344281822997",
+        "denominator": "562949953421312",
+        "decimal_for_display_only": 0.9243171238590921
+      }
+    },
+    {
+      "h": 3,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "520344281822997",
+        "denominator": "562949953421312",
+        "decimal_for_display_only": 0.9243171238590921
+      }
+    },
+    {
+      "h": 4,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "1821656151591159",
+        "denominator": "1970324836974592",
+        "decimal_for_display_only": 0.9245461039755699
+      }
+    },
+    {
+      "h": 4,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233165843301970471",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9245217421071034
+      }
+    },
+    {
+      "h": 6,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116626740695435487",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9248692343361444
+      }
+    },
+    {
+      "h": 6,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233272028631332059",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9249427756697272
+      }
+    },
+    {
+      "h": 7,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116663041427899625",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9251571051146619
+      }
+    },
+    {
+      "h": 7,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116663041427899625",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9251571051146619
+      }
+    },
+    {
+      "h": 8,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233321114995035843",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9251374071382238
+      }
+    },
+    {
+      "h": 8,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29172572641276903",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9253731952541582
+      }
+    },
+    {
+      "h": 9,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233434653325425499",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.925587595954567
+      }
+    },
+    {
+      "h": 9,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233434653325425499",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.925587595954567
+      }
+    },
+    {
+      "h": 11,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116769162440041393",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9259986621937785
+      }
+    },
+    {
+      "h": 11,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116769162440041393",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9259986621937785
+      }
+    },
+    {
+      "h": 12,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233527140554773353",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9259543154242305
+      }
+    },
+    {
+      "h": 12,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233583908481995233",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9261794049237375
+      }
+    },
+    {
+      "h": 13,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116810751413450737",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.926328469592704
+      }
+    },
+    {
+      "h": 13,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116810751413450737",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.926328469592704
+      }
+    },
+    {
+      "h": 14,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116828716045264385",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9264709320774784
+      }
+    },
+    {
+      "h": 14,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233646967837282659",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9264294404528737
+      }
+    },
+    {
+      "h": 16,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233785159849981729",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9269773831468658
+      }
+    },
+    {
+      "h": 16,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233691190599409679",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9266047873411806
+      }
+    },
+    {
+      "h": 17,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "4174213867159935",
+        "denominator": "4503599627370496",
+        "decimal_for_display_only": 0.9268616690061149
+      }
+    },
+    {
+      "h": 17,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "4174213867159935",
+        "denominator": "4503599627370496",
+        "decimal_for_display_only": 0.9268616690061149
+      }
+    },
+    {
+      "h": 18,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58466366706795335",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9272958069151696
+      }
+    },
+    {
+      "h": 18,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58458537743907239",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9271716369886367
+      }
+    },
+    {
+      "h": 19,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233915530170115221",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9274943121866513
+      }
+    },
+    {
+      "h": 19,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233915530170115221",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9274943121866513
+      }
+    },
+    {
+      "h": 21,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58507268834690771",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9279445281172507
+      }
+    },
+    {
+      "h": 21,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58507268834690771",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9279445281172507
+      }
+    },
+    {
+      "h": 22,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234055121845044079",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.92804780465648
+      }
+    },
+    {
+      "h": 22,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117011748841435339",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9279224122529821
+      }
+    },
+    {
+      "h": 23,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234016214176653275",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9278935325519015
+      }
+    },
+    {
+      "h": 23,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234016214176653275",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9278935325519015
+      }
+    },
+    {
+      "h": 24,
+      "j": 25,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16726101587563955",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9284851547366444
+      }
+    },
+    {
+      "h": 24,
+      "j": 25,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "4180626331486617",
+        "denominator": "4503599627370496",
+        "decimal_for_display_only": 0.9282855221141288
+      }
+    },
+    {
+      "h": 1,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233039098871982553",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.924019190019905
+      }
+    },
+    {
+      "h": 1,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233094895335833793",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9242404275872632
+      }
+    },
+    {
+      "h": 3,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29142253488213737",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9244114517736478
+      }
+    },
+    {
+      "h": 3,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233191652777564975",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9246240788001695
+      }
+    },
+    {
+      "h": 5,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "7288752718139147",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9248161243974028
+      }
+    },
+    {
+      "h": 5,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116643599990794477",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.925002931321048
+      }
+    },
+    {
+      "h": 7,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116673350970417811",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.925238861482355
+      }
+    },
+    {
+      "h": 7,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116689298509172245",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9253653280874355
+      }
+    },
+    {
+      "h": 9,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33351109170754839",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9256792324539809
+      }
+    },
+    {
+      "h": 9,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33351413023768935",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9256876660692896
+      }
+    },
+    {
+      "h": 11,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29196474341929889",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9261313729225193
+      }
+    },
+    {
+      "h": 11,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233519747884268889",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.925925002877775
+      }
+    },
+    {
+      "h": 15,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233769192199423233",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9269140700993687
+      }
+    },
+    {
+      "h": 15,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116866392336437133",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9267697112627817
+      }
+    },
+    {
+      "h": 17,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233799440019193773",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9270340051920614
+      }
+    },
+    {
+      "h": 17,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58467135568049419",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9273080013075556
+      }
+    },
+    {
+      "h": 19,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29238680966520499",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9274701948200109
+      }
+    },
+    {
+      "h": 19,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233976199378099239",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9277348705851858
+      }
+    },
+    {
+      "h": 21,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234069638928858165",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9281053660875542
+      }
+    },
+    {
+      "h": 21,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233980340183477509",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9277512892190123
+      }
+    },
+    {
+      "h": 23,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33450250571278845",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9284309590928642
+      }
+    },
+    {
+      "h": 23,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16723485226009867",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9283399174947398
+      }
+    },
+    {
+      "h": 25,
+      "j": 26,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234191368038490969",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9285880320171309
+      }
+    },
+    {
+      "h": 25,
+      "j": 26,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58567780437131317",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9289042620356286
+      }
+    },
+    {
+      "h": 1,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33298601396691365",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9242218489605537
+      }
+    },
+    {
+      "h": 1,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33298601396691365",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9242218489605537
+      }
+    },
+    {
+      "h": 2,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233181339291574125",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9245831849801296
+      }
+    },
+    {
+      "h": 2,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233136863109164767",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9244068332595642
+      }
+    },
+    {
+      "h": 4,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "7290033053160581",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9249785766739776
+      }
+    },
+    {
+      "h": 4,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116614918072341499",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9247754789906415
+      }
+    },
+    {
+      "h": 5,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233276793371603893",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9249616682567133
+      }
+    },
+    {
+      "h": 5,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233276793371603893",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9249616682567133
+      }
+    },
+    {
+      "h": 7,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233374953437171381",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9253508809884696
+      }
+    },
+    {
+      "h": 7,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233374953437171381",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9253508809884696
+      }
+    },
+    {
+      "h": 8,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "521163691684527",
+        "denominator": "562949953421312",
+        "decimal_for_display_only": 0.925772688170893
+      }
+    },
+    {
+      "h": 8,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "130260265812857",
+        "denominator": "140737488355328",
+        "decimal_for_display_only": 0.9255548563150526
+      }
+    },
+    {
+      "h": 10,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116787502478754307",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9261441017170041
+      }
+    },
+    {
+      "h": 10,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233534993591751867",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9259854533616119
+      }
+    },
+    {
+      "h": 11,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58398019738849129",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9262118015226382
+      }
+    },
+    {
+      "h": 11,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58398019738849129",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9262118015226382
+      }
+    },
+    {
+      "h": 13,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58427478034203605",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9266790197764775
+      }
+    },
+    {
+      "h": 13,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58427478034203605",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9266790197764775
+      }
+    },
+    {
+      "h": 14,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233707041032299257",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9266676356109816
+      }
+    },
+    {
+      "h": 14,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58442096094592783",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9269108670224693
+      }
+    },
+    {
+      "h": 16,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58452968494432779",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9270833068601163
+      }
+    },
+    {
+      "h": 16,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233874086803246117",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.927329985829094
+      }
+    },
+    {
+      "h": 17,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233913731000542993",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9274871783313503
+      }
+    },
+    {
+      "h": 17,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233913731000542993",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9274871783313503
+      }
+    },
+    {
+      "h": 19,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58485331635958105",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9275965969296966
+      }
+    },
+    {
+      "h": 19,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58485331635958105",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9275965969296966
+      }
+    },
+    {
+      "h": 20,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234074019801300853",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9281227366070322
+      }
+    },
+    {
+      "h": 20,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116995555054638753",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.927793992860429
+      }
+    },
+    {
+      "h": 22,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33445764436759165",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9283064438469814
+      }
+    },
+    {
+      "h": 22,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "4181226504443727",
+        "denominator": "4503599627370496",
+        "decimal_for_display_only": 0.928418787281277
+      }
+    },
+    {
+      "h": 23,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234220644260347203",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9287041146441981
+      }
+    },
+    {
+      "h": 23,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234220644260347203",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9287041146441981
+      }
+    },
+    {
+      "h": 25,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58565211437504943",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9288635168565507
+      }
+    },
+    {
+      "h": 25,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58565211437504943",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9288635168565507
+      }
+    },
+    {
+      "h": 26,
+      "j": 27,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234366712839168359",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9292832885705608
+      }
+    },
+    {
+      "h": 26,
+      "j": 27,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234275354311097227",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9289210444942735
+      }
+    },
+    {
+      "h": 1,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116588108002758835",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9245628707296238
+      }
+    },
+    {
+      "h": 1,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233160442330324499",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9245003268104008
+      }
+    },
+    {
+      "h": 3,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233270270319706849",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9249358038195458
+      }
+    },
+    {
+      "h": 3,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116629790952221049",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9248934233741041
+      }
+    },
+    {
+      "h": 5,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29170019494457057",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9252922077574541
+      }
+    },
+    {
+      "h": 5,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116680646618444737",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9252967171710625
+      }
+    },
+    {
+      "h": 9,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233521027982163531",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9259300785711908
+      }
+    },
+    {
+      "h": 9,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233570572955291867",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9261265284637676
+      }
+    },
+    {
+      "h": 11,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233618406543070649",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9263161925727048
+      }
+    },
+    {
+      "h": 11,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116836756042246423",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9265346905758168
+      }
+    },
+    {
+      "h": 13,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29216232754718789",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9267581227741847
+      }
+    },
+    {
+      "h": 13,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116883818230143949",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9269079014657673
+      }
+    },
+    {
+      "h": 15,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233849959239409629",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9272343180544533
+      }
+    },
+    {
+      "h": 15,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233837877361971957",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9271864124169105
+      }
+    },
+    {
+      "h": 17,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58491886511034315",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9277005594044558
+      }
+    },
+    {
+      "h": 17,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58474813492733991",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9274297757185006
+      }
+    },
+    {
+      "h": 19,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234056013957078319",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9280513419540548
+      }
+    },
+    {
+      "h": 19,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234025455772967851",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9279301762412328
+      }
+    },
+    {
+      "h": 23,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117113274105058333",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9287275242905206
+      }
+    },
+    {
+      "h": 23,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234244012795990135",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9287967728096359
+      }
+    },
+    {
+      "h": 25,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117182028374690119",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9292727569561384
+      }
+    },
+    {
+      "h": 25,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29285698891226605",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9289616343222628
+      }
+    },
+    {
+      "h": 27,
+      "j": 28,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234370790216479857",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9292994557068869
+      }
+    },
+    {
+      "h": 27,
+      "j": 28,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117227718907772373",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9296350903978192
+      }
+    },
+    {
+      "h": 1,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233233204426326175",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9247888345043332
+      }
+    },
+    {
+      "h": 1,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233233204426326175",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9247888345043332
+      }
+    },
+    {
+      "h": 2,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233239957052526415",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9248156092224911
+      }
+    },
+    {
+      "h": 2,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233281863073267083",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9249817700406936
+      }
+    },
+    {
+      "h": 3,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233330163878805051",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9251732867064657
+      }
+    },
+    {
+      "h": 3,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233330163878805051",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9251732867064657
+      }
+    },
+    {
+      "h": 4,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233339218447411579",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.925209188815555
+      }
+    },
+    {
+      "h": 4,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233378275825891279",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9253640545329467
+      }
+    },
+    {
+      "h": 5,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233426193609353951",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.925554052484694
+      }
+    },
+    {
+      "h": 5,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233426193609353951",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.925554052484694
+      }
+    },
+    {
+      "h": 6,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16674354013620975",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9256125873336449
+      }
+    },
+    {
+      "h": 6,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33353360452349043",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9257417180705009
+      }
+    },
+    {
+      "h": 7,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58379947742717357",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9259251737196892
+      }
+    },
+    {
+      "h": 7,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58379947742717357",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9259251737196892
+      }
+    },
+    {
+      "h": 8,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116772896414294551",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9260282732237014
+      }
+    },
+    {
+      "h": 8,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233564648433256323",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9261030372467185
+      }
+    },
+    {
+      "h": 9,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116803762923195137",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9262730497156387
+      }
+    },
+    {
+      "h": 9,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116803762923195137",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9262730497156387
+      }
+    },
+    {
+      "h": 10,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116826723916542039",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9264551341690815
+      }
+    },
+    {
+      "h": 10,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116823803442085461",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.926431974326335
+      }
+    },
+    {
+      "h": 11,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116841722693758947",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9265740769391346
+      }
+    },
+    {
+      "h": 11,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116841722693758947",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9265740769391346
+      }
+    },
+    {
+      "h": 12,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116881093662216805",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9268862951940182
+      }
+    },
+    {
+      "h": 12,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233716714314215443",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.926705990969221
+      }
+    },
+    {
+      "h": 13,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16697291443006811",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9268858704451384
+      }
+    },
+    {
+      "h": 13,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16697291443006811",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9268858704451384
+      }
+    },
+    {
+      "h": 14,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233866688182869781",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9273006496909073
+      }
+    },
+    {
+      "h": 14,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "14613373363304697",
+        "denominator": "15762598695796736",
+        "decimal_for_display_only": 0.9270916328791335
+      }
+    },
+    {
+      "h": 15,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233870609151740177",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9273161966549028
+      }
+    },
+    {
+      "h": 15,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233870609151740177",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9273161966549028
+      }
+    },
+    {
+      "h": 16,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116977675068206203",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9276522016274475
+      }
+    },
+    {
+      "h": 16,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233930719087221259",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9275545374919737
+      }
+    },
+    {
+      "h": 17,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116996382438434843",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9278005541500048
+      }
+    },
+    {
+      "h": 17,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116996382438434843",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9278005541500048
+      }
+    },
+    {
+      "h": 18,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234005374484753017",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9278505522821604
+      }
+    },
+    {
+      "h": 18,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234054220370002241",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.92804423023381
+      }
+    },
+    {
+      "h": 19,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234111941337412771",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9282730986160344
+      }
+    },
+    {
+      "h": 19,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234111941337412771",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9282730986160344
+      }
+    },
+    {
+      "h": 20,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16721917689421517",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9282529017341232
+      }
+    },
+    {
+      "h": 20,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33451587381023163",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9284680630168064
+      }
+    },
+    {
+      "h": 21,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117097623002959069",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9286034084768681
+      }
+    },
+    {
+      "h": 21,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117097623002959069",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9286034084768681
+      }
+    },
+    {
+      "h": 22,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234247514964794325",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9288106591969306
+      }
+    },
+    {
+      "h": 22,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234206252394966083",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9286470497145074
+      }
+    },
+    {
+      "h": 23,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58558456327655875",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.928756378592432
+      }
+    },
+    {
+      "h": 23,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58558456327655875",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.928756378592432
+      }
+    },
+    {
+      "h": 24,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234353888867082945",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9292324404667165
+      }
+    },
+    {
+      "h": 24,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117153023301624675",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9290427419565085
+      }
+    },
+    {
+      "h": 25,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117193492135868977",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9293636664676354
+      }
+    },
+    {
+      "h": 25,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117193492135868977",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9293636664676354
+      }
+    },
+    {
+      "h": 26,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234374738905903977",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9293151125851574
+      }
+    },
+    {
+      "h": 26,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58614101777086589",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9296389337234834
+      }
+    },
+    {
+      "h": 27,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33499560655516781",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9297995888645433
+      }
+    },
+    {
+      "h": 27,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33499560655516781",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9297995888645433
+      }
+    },
+    {
+      "h": 28,
+      "j": 29,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234539816507208685",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9299696588487945
+      }
+    },
+    {
+      "h": 28,
+      "j": 29,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234494871821011743",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9297914494721858
+      }
+    },
+    {
+      "h": 1,
+      "j": 30,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116636802024573837",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9249490223309139
+      }
+    },
+    {
+      "h": 1,
+      "j": 30,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233241176623229535",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9248204449206152
+      }
+    },
+    {
+      "h": 7,
+      "j": 30,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233570386528250969",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9261257892652204
+      }
+    },
+    {
+      "h": 7,
+      "j": 30,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233526963527829469",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9259536134978409
+      }
+    },
+    {
+      "h": 11,
+      "j": 30,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116880583861041425",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9268822523868547
+      }
+    },
+    {
+      "h": 11,
+      "j": 30,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233735099572013399",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9267788900282244
+      }
+    },
+    {
+      "h": 13,
+      "j": 30,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233842328136497203",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9272040601038938
+      }
+    },
+    {
+      "h": 13,
+      "j": 30,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233846182391956047",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9272193425437266
+      }
+    },
+    {
+      "h": 17,
+      "j": 30,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117006739870297175",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.927882690288073
+      }
+    },
+    {
+      "h": 17,
+      "j": 30,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "7314345150415917",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9280633595482406
+      }
+    },
+    {
+      "h": 19,
+      "j": 30,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33448227632067921",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9283748112506296
+      }
+    },
+    {
+      "h": 19,
+      "j": 30,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "8361872165342657",
+        "denominator": "9007199254740992",
+        "decimal_for_display_only": 0.9283543006935632
+      }
+    },
+    {
+      "h": 23,
+      "j": 30,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58582598820451157",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9291392864691916
+      }
+    },
+    {
+      "h": 23,
+      "j": 30,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234329577892640617",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9291360454539417
+      }
+    },
+    {
+      "h": 29,
+      "j": 30,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "114559499974237",
+        "denominator": "123145302310912",
+        "decimal_for_display_only": 0.9302790916457541
+      }
+    },
+    {
+      "h": 29,
+      "j": 30,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234622547170397153",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9302976927313457
+      }
+    },
+    {
+      "h": 1,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116653156170164741",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9250787133950789
+      }
+    },
+    {
+      "h": 1,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116653156170164741",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9250787133950789
+      }
+    },
+    {
+      "h": 2,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29170796583348209",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9253168575282866
+      }
+    },
+    {
+      "h": 2,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116677700753096619",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9252733559743702
+      }
+    },
+    {
+      "h": 3,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233404996697807371",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9254700049873728
+      }
+    },
+    {
+      "h": 3,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233404996697807371",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9254700049873728
+      }
+    },
+    {
+      "h": 4,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33351406474536055",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9256874842915612
+      }
+    },
+    {
+      "h": 4,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16675348775475283",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9256678077093785
+      }
+    },
+    {
+      "h": 5,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233505157468530861",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9258671506795921
+      }
+    },
+    {
+      "h": 5,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233505157468530861",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9258671506795921
+      }
+    },
+    {
+      "h": 6,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233550219710436133",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9260458261742509
+      }
+    },
+    {
+      "h": 6,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233555946668518909",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9260685340339815
+      }
+    },
+    {
+      "h": 7,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116803508591651335",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9262710328246686
+      }
+    },
+    {
+      "h": 7,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116803508591651335",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9262710328246686
+      }
+    },
+    {
+      "h": 8,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29204320711752335",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9263802649349938
+      }
+    },
+    {
+      "h": 8,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58414611134980013",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9264749465225695
+      }
+    },
+    {
+      "h": 9,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233709703210368783",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9266781913659403
+      }
+    },
+    {
+      "h": 9,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233709703210368783",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9266781913659403
+      }
+    },
+    {
+      "h": 10,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116860127472505247",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9267200298614723
+      }
+    },
+    {
+      "h": 10,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233761275726616053",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9268826806337103
+      }
+    },
+    {
+      "h": 11,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "16700844755888059",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9270831189338613
+      }
+    },
+    {
+      "h": 11,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16700844755888059",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9270831189338613
+      }
+    },
+    {
+      "h": 12,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233820475027903005",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9271174107313191
+      }
+    },
+    {
+      "h": 12,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58465362239271947",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9272798757298559
+      }
+    },
+    {
+      "h": 13,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29238661314462825",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9274695714438135
+      }
+    },
+    {
+      "h": 13,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29238661314462825",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9274695714438135
+      }
+    },
+    {
+      "h": 14,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116964599289386407",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.927548508550943
+      }
+    },
+    {
+      "h": 14,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29244257211807979",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9276470769888429
+      }
+    },
+    {
+      "h": 15,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "29249348551515759",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9278085776336934
+      }
+    },
+    {
+      "h": 15,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29249348551515759",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9278085776336934
+      }
+    },
+    {
+      "h": 16,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58510820989344561",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9280008664584459
+      }
+    },
+    {
+      "h": 16,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29253678141393873",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9279459150728324
+      }
+    },
+    {
+      "h": 17,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58514309093393103",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9280561889359742
+      }
+    },
+    {
+      "h": 17,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58514309093393103",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9280561889359742
+      }
+    },
+    {
+      "h": 18,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33450593944917001",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9284404896258425
+      }
+    },
+    {
+      "h": 18,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33443244040970293",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.928236488811082
+      }
+    },
+    {
+      "h": 19,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234158452743688575",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9284575201665882
+      }
+    },
+    {
+      "h": 19,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234158452743688575",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9284575201665882
+      }
+    },
+    {
+      "h": 20,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117122749847988805",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9288026684903552
+      }
+    },
+    {
+      "h": 20,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234220446363004417",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9287033299649607
+      }
+    },
+    {
+      "h": 21,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234284140621180907",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9289558829362606
+      }
+    },
+    {
+      "h": 21,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234284140621180907",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9289558829362606
+      }
+    },
+    {
+      "h": 22,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117146124955529321",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9289880369374592
+      }
+    },
+    {
+      "h": 22,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234346294669925447",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9292023288505101
+      }
+    },
+    {
+      "h": 23,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117200735689558517",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9294211090396799
+      }
+    },
+    {
+      "h": 23,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117200735689558517",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9294211090396799
+      }
+    },
+    {
+      "h": 24,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117205757069755905",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9294609294104694
+      }
+    },
+    {
+      "h": 24,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234442466704086231",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9295836588742613
+      }
+    },
+    {
+      "h": 25,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "4186800210071977",
+        "denominator": "4503599627370496",
+        "decimal_for_display_only": 0.9296563985454702
+      }
+    },
+    {
+      "h": 25,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "4186800210071977",
+        "denominator": "4503599627370496",
+        "decimal_for_display_only": 0.9296563985454702
+      }
+    },
+    {
+      "h": 26,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "3664799862414205",
+        "denominator": "3940649673949184",
+        "decimal_for_display_only": 0.9299989000903671
+      }
+    },
+    {
+      "h": 26,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234480127513588849",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9297329870808179
+      }
+    },
+    {
+      "h": 27,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "58637358041497153",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9300077857265602
+      }
+    },
+    {
+      "h": 27,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58637358041497153",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9300077857265602
+      }
+    },
+    {
+      "h": 28,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234607657130294593",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.930238652497919
+      }
+    },
+    {
+      "h": 28,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234628256705499067",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9303203315075245
+      }
+    },
+    {
+      "h": 29,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117346917255557221",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9305803528993051
+      }
+    },
+    {
+      "h": 29,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117346917255557221",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9305803528993051
+      }
+    },
+    {
+      "h": 30,
+      "j": 31,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117352392031740617",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9306237687748299
+      }
+    },
+    {
+      "h": 30,
+      "j": 31,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "7335311293405667",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9307235989407896
+      }
+    },
+    {
+      "h": 1,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116670541262782167",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9252165800387153
+      }
+    },
+    {
+      "h": 1,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116687025810362045",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.925347305212099
+      }
+    },
+    {
+      "h": 3,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33348417344905313",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9256045192780702
+      }
+    },
+    {
+      "h": 3,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16676492891679403",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9257313189170115
+      }
+    },
+    {
+      "h": 5,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116769031661457109",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.925997625098097
+      }
+    },
+    {
+      "h": 5,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "116783501895923223",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9261123764372113
+      }
+    },
+    {
+      "h": 7,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116819571894726513",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9263984174598514
+      }
+    },
+    {
+      "h": 7,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233661797643271321",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9264882418530855
+      }
+    },
+    {
+      "h": 9,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116871447476699543",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9268097993564391
+      }
+    },
+    {
+      "h": 9,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233752925393623163",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9268495708767388
+      }
+    },
+    {
+      "h": 11,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "233847925317060583",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9272262533850882
+      }
+    },
+    {
+      "h": 11,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "29229636910319913",
+        "denominator": "31525197391593472",
+        "decimal_for_display_only": 0.9271833114077283
+      }
+    },
+    {
+      "h": 13,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "116976655885090917",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9276441193377268
+      }
+    },
+    {
+      "h": 13,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "233915075188146693",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9274925081457326
+      }
+    },
+    {
+      "h": 15,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234054309426619079",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.928044583350619
+      }
+    },
+    {
+      "h": 15,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117007572298571279",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9278892915811892
+      }
+    },
+    {
+      "h": 17,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33449088646671099",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9283987092065543
+      }
+    },
+    {
+      "h": 17,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "16723386441945833",
+        "denominator": "18014398509481984",
+        "decimal_for_display_only": 0.9283344338776218
+      }
+    },
+    {
+      "h": 19,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "7318928307440185",
+        "denominator": "7881299347898368",
+        "decimal_for_display_only": 0.9286448825715337
+      }
+    },
+    {
+      "h": 19,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117121669287015943",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9287940994641296
+      }
+    },
+    {
+      "h": 21,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117152638049758053",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.929039686845847
+      }
+    },
+    {
+      "h": 21,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58586990649912435",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9292089423290222
+      }
+    },
+    {
+      "h": 23,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234432206941573525",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.92954297807223
+      }
+    },
+    {
+      "h": 23,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117206787470372899",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9294691006568235
+      }
+    },
+    {
+      "h": 25,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234544178690836501",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9299869552655846
+      }
+    },
+    {
+      "h": 25,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "58624055433270335",
+        "denominator": "63050394783186944",
+        "decimal_for_display_only": 0.9297968019845462
+      }
+    },
+    {
+      "h": 27,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "234584624215324451",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9301473250960474
+      }
+    },
+    {
+      "h": 27,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "234635750032493213",
+        "denominator": "252201579132747776",
+        "decimal_for_display_only": 0.9303500431652385
+      }
+    },
+    {
+      "h": 29,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "117355695112677241",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9306499627498873
+      }
+    },
+    {
+      "h": 29,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "117361673502637623",
+        "denominator": "126100789566373888",
+        "decimal_for_display_only": 0.9306973723654888
+      }
+    },
+    {
+      "h": 31,
+      "j": 32,
+      "gamma_twice": -1,
+      "l1_upper": {
+        "numerator": "33547643952293815",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.931134168444087
+      }
+    },
+    {
+      "h": 31,
+      "j": 32,
+      "gamma_twice": 1,
+      "l1_upper": {
+        "numerator": "33541276929963109",
+        "denominator": "36028797018963968",
+        "decimal_for_display_only": 0.9309574480743407
+      }
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dm}{\,dm}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\supp}{supp}
+\title[Integer stability and finite spectral edges]{Integer stability, positive companions, and finite spectral edges\newline for binary cosine sums}
+\date{October 4, 2026 --- research in progress}
+\begin{document}
+\begin{abstract}
+We record auxiliary mechanisms for Littlewood's cosine problem: a single exponential separation from a Fej\'er equality face, an explicit binomial construction of positive Fourier companions, and a finite spectral edge obstruction to atomic low frequency models. The determinant mechanism yields $s(F_A)\gg\sqrt{M/\log(M+2)}$ whenever $|\{1,\ldots,M\}\setminus A|\le2$ and $M\ge4$, with arbitrary higher binary frequencies. The two missing frequency extension uses a finite exact arithmetic certificate. These results are conditional or structural. They do not establish an improved universal lower bound depending only on $|A|$.
+\end{abstract}
+\maketitle
+
+Let $A\subset\Z_{\ge0}$ be finite, $N=|A|$, and
+\[
+ F_A(x)=\sum_{a\in A}\cos(ax),\qquad dm=\frac{dx}{2\pi}.
+\]
+Write $Z(F_A)$ for distinct zeros on $[0,2\pi)$, and $s(F_A)$ for sign changes. These counts need not agree. Our target is a universal improvement over the known bound of order $\log\log N/\log\log\log N$ \cite{Bedert}; no such improvement is claimed here.
+
+\section{Monic integer division and a quantitative positivity gap}
+For a polynomial, $\|\cdot\|_{\mathrm{coef},\infty}$ denotes the largest coefficient modulus.
+
+\begin{lemma}\label{lem:division}
+Let $U,P\in\Z[z]$ be monic, with $\deg P=\deg U+r$, and suppose every coefficient of $U$ has modulus at most $B\ge1$. Let $V\in\mathbb R[z]$ be monic of degree $r$. If
+\[
+ \|UV-P\|_{\mathrm{coef},\infty}<(B+1)^{-r},
+\]
+then $U$ divides $P$ in $\Z[z]$.
+\end{lemma}
+\begin{proof}
+Long division using the highest $r+1$ coefficients produces a monic integer polynomial $V_{\Z}$ of degree $r$ whose product with $U$ agrees with $P$ in those coefficients. This does not assume that the remaining coefficients agree. Put $\varepsilon=\|UV-P\|_{\mathrm{coef},\infty}$ and write $\Delta_j$ for the coefficients of $V-V_{\Z}$ in descending order. Then $\Delta_0=0$ and
+\[
+ |\Delta_j|\le\varepsilon+B\sum_{i<j}|\Delta_i|,
+ \qquad \sum_{j=0}^r|\Delta_j|\le
+ \varepsilon\frac{(B+1)^r-1}{B}.
+\]
+Consequently $\|UV_{\Z}-P\|_{\mathrm{coef},\infty}\le\varepsilon(B+1)^r<1$. This is an integer polynomial, so it vanishes identically.
+\end{proof}
+
+\begin{theorem}\label{thm:gap}
+Let $N\ge3$, and let $Q(x)=q_0+\sum_{j=1}^kq_j\cos(jx)$ have $q_k=1$, $k\ge1$. If $H=F_AQ\ge0$ on the circle, then
+\[
+ \widehat H(0)-\frac12\ge\frac{81^{-k}}{144}.
+\]
+If $0\notin A$, $81^{-k}$ can be replaced by $16^{-k}$.
+\end{theorem}
+\begin{proof}
+Set $d=\max A$ and $D=d+k$. The top Fourier coefficient is $\widehat H(D)=1/4$. Fej\'er--Riesz factorization gives $H=|\sum_{j=0}^Dr_jz^j|^2$, $z=e^{ix}$. If $g=\widehat H(0)-1/2$, the two endpoint coefficients have energy at least $1/2$, so $g\ge0$ and the internal coefficients have energy at most $g$. Splitting each intermediate autocorrelation into its endpoint and internal contributions gives
+\[
+ |\widehat H(j)|\le g+\sqrt{2(1/2+g)g}\le3\sqrt g,
+ \quad 1\le j<D,
+\]
+where the last inequality assumes $g\le1$. The factor $2$ covers coincident internal indices.
+
+The polynomials $U=2z^dF_A$ and $V=2z^kQ$ are monic, $U$ is integral, and its coefficient height is $B=2$ (or $B=1$ if $0\notin A$). With $P=(1+z^D)^2$, the identity $UV=4z^DH$ shows
+\[
+ \|UV-P\|_{\mathrm{coef},\infty}\le12\sqrt g.
+\]
+If this norm were less than $(B+1)^{-2k}$, Lemma~\ref{lem:division} would give $UV_{\Z}=P$ for an integer polynomial $V_{\Z}$. Evaluation at $1$ gives $2N V_{\Z}(1)=4$, which is impossible for $N\ge3$. Thus $12\sqrt g\ge(B+1)^{-2k}$, as required. For $g>1$ the asserted bounds are immediate.
+\end{proof}
+
+\section{A positive companion construction retaining its degree}
+\begin{lemma}\label{lem:binomial}
+For $-1<\alpha<1$ and an integer $L\ge\max(0,\alpha/(1-\alpha))$, all coefficients of
+\[
+ (1+z)^{2L}(z^2-2\alpha z+1)
+\]
+are nonnegative.
+\end{lemma}
+\begin{proof}
+After division by $\binom{2L}{j-1}$, an internal coefficient is
+\[
+ \frac{2L-j+1}{j}+\frac{j-1}{2L-j+2}-2\alpha
+ \ge\frac{2L}{L+1}-2\alpha\ge0.
+\]
+The first inequality follows by maximizing the product of the two denominators, whose sum is $2L+2$. The endpoint coefficients are $1$. For $\alpha\le0$, the quadratic already has nonnegative coefficients.
+\end{proof}
+
+If $s(F_A)=2k>0$, reflection symmetry pairs its sign change points. Let their cosines in $(0,\pi)$ be $\alpha_1,\ldots,\alpha_k$ and normalize
+\[
+ Q(x)=2^{k-1}\prod_{j=1}^k(\cos x-\alpha_j).
+\]
+Then $F_AQ\ge0$ and the top cosine coefficient of $Q$ is $1$. Put
+\[
+ L_j=\begin{cases}0,&\alpha_j\le0,\\
+ \lceil\alpha_j/(1-\alpha_j)\rceil,&\alpha_j>0,
+ \end{cases}\qquad L=\sum_jL_j.
+\]
+Lemma~\ref{lem:binomial} and reciprocity show that
+\[
+ G(x)=(2+2\cos x)^LQ(x)
+\]
+has nonnegative cosine coefficients. Its degree satisfies
+\begin{equation}\label{eq:degree}
+ K=k+L\le k+\sum_{\alpha_j>0}(1-\alpha_j)^{-1},
+\end{equation}
+and $F_AG\ge0$.
+
+\begin{proposition}\label{prop:bridge}
+Suppose $G=\sum_{b\in B}\beta_b\cos(bx)$, with $B\subset\{0,\ldots,K\}$, all $\beta_b>0$, $m=|B|$, and $F_AG\ge0$. Then
+\[
+ \log\left(1+\frac{N}{K+1}\right)\le C m^2
+\]
+for an absolute constant $C$. In particular $\log(N+1)\le C'(K+1)^2$.
+\end{proposition}
+\begin{proof}
+Put $M=G(0)$. List $S=A\cup(-A)$ as $n_1<\cdots<n_J$, where $J\ge N$, and let $T=\supp\widehat G$, so $|T|\le2m$. Some $t_*\in T$ has $\widehat G(t_*)\ge M/(2m)$. All product coefficients are nonnegative, and at $\lambda_j=n_j+t_*$ they are at least $M/(4m)$.
+
+If $n+t\le\lambda_j$, then $n\le n_j+2K$. Distinct integer frequencies imply that at most $j+2K$ members of $S$ satisfy this bound. Thus the rank of $\lambda_j$ in $S+T$ is at most $2m(j+2K)$. The weighted McGehee--Pigno--Smith inequality \cite{MPS} gives
+\[
+ \|F_AG\|_1\ge\frac{cM}{m^2}\sum_{j=1}^J\frac1{j+2K}.
+\]
+Nonnegativity and $\widehat F_A\le1$ give $\|F_AG\|_1=\widehat{F_AG}(0)\le M$. Integral comparison proves the result, including $K=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:distance}
+If the true sign change roots satisfy $1-\max_j\alpha_j\ge e^{-C_0k}$, then $Z(F_A)\ge c\log\log N-O(1)$, with $c$ depending on $C_0$.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:degree} gives $K\le e^{C_1(k+1)}$; apply Proposition~\ref{prop:bridge} and $Z\ge2k$.
+\end{proof}
+\begin{remark}
+The root distance hypothesis in Corollary~\ref{cor:distance} is not proved for arbitrary $A$. Theorem~\ref{thm:gap} alone does not provide it in general. For example a root approaching $1$ does not necessarily make the product mean approach $1/2$ when $k\ge3$.
+\end{remark}
+
+\section{An atomic low frequency model and the finite edge}
+\begin{theorem}\label{thm:atomic}
+Let $0\notin A$, and let $u$ be a nonzero even periodic binary sequence with $u_0=0$. Suppose its discrete Fourier support has $t$ atoms, and
+\[
+ \mathbf1_{n\in A}=u_n\quad(1\le n\le T).
+\]
+If $s(F_A)=2k>0$, then
+\[
+ k\ge T-t+1.
+\]
+At the critical matching length $T=k+t-1$, the normalized true sign companion above satisfies
+\[
+ Q(0)\ge4^{1-t},\qquad
+ 1-\max_j\alpha_j\ge2^{4-2k-2t}.
+\]
+Here $Q(0)$ means evaluation at angular variable $0$.
+\end{theorem}
+\begin{proof}
+Write $\mu=\frac12\sum_\ell c_\ell\delta_{x_\ell}$ for the real signed atomic measure with $\widehat\mu(n)=u_n/2$. Its atom at $0$ has weight $\rho/2>0$, where $\rho$ is the density of $1$'s in a period. Since $u_0=0$ and $0\notin A$, the Fourier moments of $F_A\,dm$ and $\mu$ agree for $|n|\le T$.
+
+Let $C(z)$ vanish at all $t$ atomic locations. If $T\ge k+t$, moment matching gives
+\[
+ \int F_AQ|C(e^{ix})|^2\dm
+ =\int Q|C(e^{ix})|^2\,d\mu=0.
+\]
+The left integrand is a nonzero nonnegative continuous trigonometric polynomial. Its integral cannot vanish. This proves $k+t>T$.
+
+For the critical case let $B(z)=\prod_{x_\ell\ne0}(z-e^{ix_\ell})$. Evenness pairs nonreal roots; possible root $-1$ also has constant factor $1$. Therefore $B$ is real reciprocal, monic, of degree $t-1$, with constant coefficient $1$. The top cosine coefficient of $Q|B|^2$ is $1$, including $t=1$. Nonnegativity of the finite product and its top Fourier coefficient $1/4$ give
+\[
+ \frac12\le\int F_AQ|B|^2\dm
+ =\frac\rho2 Q(0)|B(1)|^2.
+\]
+Since $\rho\le1$ and $|B(1)|\le2^{t-1}$, the first bound follows. Finally
+\[
+ Q(0)=2^{k-1}\prod_j(1-\alpha_j)
+ \le2^{2k-2}(1-\max_j\alpha_j),
+\]
+giving the second bound.
+\end{proof}
+
+\begin{remark}
+This theorem needs exact low frequency matching including the constant moment. If $0\in A$, or a model has $u_0=1$, an extra uniform measure is present and the displayed atomic identities acquire a constant offset. Discarding that offset is invalid. Nor has an atomic model with $t=O(k)$ been extracted from arbitrary $A$.
+\end{remark}
+
+\section{A Toeplitz determinant obstruction retaining the finite edge}
+For a Laurent symbol $w$, write $D_n(w)=\det(\widehat w(i-j))_{0\le i,j<n}$.
+
+\begin{lemma}\label{lem:detedge}
+If $H\not\equiv0$ is nonnegative, of degree $D\ge1$ and top Fourier coefficient $h_D\ne0$, then
+\[
+ D_n(H)\ge(2|h_D|)^n,\qquad 1\le n\le D.
+\]
+\end{lemma}
+\begin{proof}
+The matrix $T_n(H)$ is positive definite. Test positivity at frequencies $jD+i$, $0\le j<L$, $0\le i<n$. Its block diagonal is $T=T_n(H)$ and the adjacent block is $B=(h_{D+i-j})$, which is triangular with diagonal $h_D$. All other blocks vanish. Vectors with consecutive block phases $e^{ij\theta}$, followed by $L\to\infty$, give $T+e^{i\theta}B+e^{-i\theta}B^*\ge0$ for every $\theta$. Therefore $C=T^{-1/2}BT^{-1/2}$ has numerical radius at most $1/2$, so all its eigenvalues have modulus at most $1/2$. Taking determinants gives $|h_D|^n/\det T\le2^{-n}$.
+\end{proof}
+
+\begin{lemma}\label{lem:schur}
+If $R(z)=c z^{-K}\prod_{j=1}^{2K}(z-\xi_j)$, $|\xi_j|=1$, then
+\[
+ |D_n(R)|\le |c|^n(n+1)^{K^2}.
+\]
+\end{lemma}
+\begin{proof}
+Expanding coefficients into elementary symmetric functions identifies the determinant, up to the factor $c^n$ and a sign, with the rectangular Schur polynomial $s_{(n^K)}(\xi_1,\ldots,\xi_{2K})$ by the dual Jacobi--Trudi formula (see also \cite{Alexandersson}). Its nonnegative integer coefficients bound its modulus by $s_{(n^K)}(1^{2K})$. The latter is
+\[
+ \prod_{i=1}^K\prod_{j=K+1}^{2K}\frac{n+j-i}{j-i}\le(n+1)^{K^2}.
+\]
+Repeated unit roots are included by polynomial continuity.
+\end{proof}
+
+\begin{theorem}\label{thm:perioddet}
+Let $s(F_A)=2k>0$, $d=\max A$, and let a nonzero even periodic binary sequence $u$, of period $P$, match $\mathbf1_{n\in A}$ for $1\le n\le T\le d$. If
+\[
+ \gamma=\mathbf1_{0\in A}-\frac{u_0}{2}\quad\text{satisfies}\quad|\gamma|=\frac12,
+\]
+then
+\[
+ T< k+P+\left\lceil64\bigl(P+k^2\log(k+2)\bigr)\right\rceil-1.
+\]
+\end{theorem}
+\begin{proof}
+Let $Q$ be the normalized true sign companion, $C(z)=1-z^P$, $R=Q|C|^2$, $K=k+P$, and $H=F_AR\ge0$. Multiplication by $R$ kills every atom of the periodic model. Exact moment matching, including its uniform offset, gives
+\[
+ \widehat H(l)=\gamma\widehat R(l),\quad |l|\le T-K.
+\]
+The finite product has degree $d+K$ and top Fourier coefficient of modulus $1/4$. Thus for $n\le T-K+1$, Lemma~\ref{lem:detedge} gives $D_n(H)\ge2^{-n}$.
+
+Heine's determinant integral and Cauchy--Schwarz imply
+\[
+ |D_n(Q|C|^2)|\le\bigl[D_n(|Q|^2)D_n(|C|^4)\bigr]^{1/2}.
+\]
+The first determinant is at most $4^{-n}(n+1)^{4k^2}$ by Lemma~\ref{lem:schur}. Sorting the second matrix by residues modulo $P$ gives blocks of sizes $m_1,\ldots,m_P$, whose sum is $n$. Each satisfies
+\[
+ D_m(|1-z|^4)=\frac{(m+1)(m+2)^2(m+3)}{12}\le(m+1)^4.
+\]
+Hence $D_n(|C|^4)\le(1+n/P)^{4P}$, and
+\[
+ 2^n\le(n+1)^{2k^2}(1+n/P)^{2P}.
+\]
+Put $B_0=P+k^2\log(k+2)$ and $n_0=\lceil64B_0\rceil$. The right hand side has logarithm at most $28B_0$: indeed $n_0+1\le66B_0$, $k^2\log B_0\le4B_0$, $\log66<4\log(k+2)$, and $P\log(1+n_0/P)\le6B_0$. Its left hand logarithm is at least $64\log2\,B_0>28B_0$. Thus $T\ge K+n_0-1$ is impossible. Our assumption $T\le d$ ensures $n_0\le d+K$ whenever this matching range is available.
+\end{proof}
+
+\begin{corollary}\label{cor:initial}
+There is an absolute $c>0$ such that, if $M\ge2$ and $\{1,\ldots,M\}\subset A$, then
+\[
+ s(F_A)\ge c\sqrt{\frac{M}{\log(M+2)}}.
+\]
+The statement allows arbitrary higher integer frequencies and either choice concerning $0\in A$.
+\end{corollary}
+\begin{proof}
+There is at least one sign change pair. Without the constant term this follows from the zero mean. With the constant term, nonnegativity would attain the Fej\'er endpoint bound and force $F_A=1+\cos(dx)$, contradicting the two distinct positive frequencies. Apply Theorem~\ref{thm:perioddet} to $u_n\equiv1$, $P=1$, and $T=M$. Then $|\gamma|=1/2$ and $M\le C(k+1)^2\log(k+2)$. If $k<M$, use $k+1\le2k$ and $\log(k+2)\le\log(M+2)$; otherwise the conclusion is immediate.
+\end{proof}
+
+The determinant argument removes the constant offset obstacle for $\gamma=\pm1/2$. It does not cover $\gamma=1$, and does not extract an appropriate periodic model from arbitrary $A$. The initial interval corollary is a subclass result; its priority has not been established.
+
+
+\section{One missing initial frequency and a small defect model}
+Write $R=Q|1-z|^2$, $K=k+1$, and $H=F_AR$. Its top Fourier coefficient has modulus $1/4$. If $\widehat H(l)=\widehat{ER}(l)$ for $|l|\le L$, then for every even integer $p\ge2$, $q=p/(p-1)$, and $1\le n\le\min(d+K,L+1)$, Heine's formula and H\"older give
+\[
+ |D_n(ER)|\le D_n(|R|^p)^{1/p}D_n(|E|^q)^{1/q}
+ \le\bigl(\tfrac12\|E\|_q\bigr)^n(n+1)^{pK^2}.
+\]
+Indeed $|R|^p=R^p$ has degree $pK$, all roots on the unit circle, and top coefficient of modulus $2^{-p}$; Lemma~\ref{lem:schur} applies. Hadamard's inequality bounds the second determinant by $(\int|E|^q\dm)^n$. Lemma~\ref{lem:detedge} therefore forces
+\begin{equation}\label{eq:defect}
+ 1\le\|E\|_q^n(n+1)^{pK^2}.
+\end{equation}
+The degree of $E$ does not enter this estimate.
+
+\begin{corollary}\label{cor:onehole}
+There is an absolute $c>0$ such that, if $M\ge3$, $1\le h\le M$, $h\notin A$, and $\{1,\ldots,M\}\setminus\{h\}\subset A$, then
+\[
+ s(F_A),\ Z(F_A)\ge c\sqrt{\frac{M}{\log(M+2)}}.
+\]
+Arbitrary higher binary frequencies and either choice of $0\in A$ are allowed.
+\end{corollary}
+\begin{proof}
+There are at least two positive frequencies, so $k\ge1$ by the same Fej\'er equality argument as above. Put $\gamma=\mathbf1_{0\in A}-1/2$, $E=\gamma-\cos(hx)$, and $\nu=\tfrac12\delta_0+E\,dm$. Its Fourier coefficients agree with those of $F_A\,dm$ for $|l|\le M$. Multiplication by $R$ kills the atom, giving $\widehat H(l)=\widehat{ER}(l)$ for $|l|\le M-K$. Since $\|E\|_2^2=3/4$, equation~\eqref{eq:defect} with $p=q=2$ yields
+\[
+ (2/\sqrt3)^n\le(n+1)^{2(k+1)^2},\qquad1\le n\le M-k.
+\]
+Here $d\ge M-1$ ensures the endpoint lemma's degree condition, including $h=M$. Taking $n=\lceil1000(k+1)^2\log(k+3)\rceil$ violates this inequality whenever the matching range allows it. Thus $M\le C(k+1)^2\log(k+3)$, which implies the claim as in Corollary~\ref{cor:initial}.
+\end{proof}
+This extends the initial interval result to one arbitrary missing frequency. A universal small defect model is still unavailable; for two missing frequencies the direct $L^2$ norm is already greater than $1$.
+\section{Two missing initial frequencies}
+The same lower bound survives two missing frequencies. One auxiliary integral estimate below uses a reproducible certificate in integer and rational arithmetic.
+
+\begin{lemma}\label{lem:twocos}
+For distinct positive integers $h<j$ and $\gamma=\pm1/2$, except when $\gamma=1/2$ and $j=2h$,
+\[
+ \|\gamma-\cos(hx)-\cos(jx)\|_1\le49/50.
+\]
+\end{lemma}
+\begin{proof}
+Divide $h,j$ by their greatest common divisor. On $[-5/2,5/2]$ the absolutely convergent Chebyshev series for the absolute value gives the majorant
+\[
+ P(t)=\frac5\pi\left[1+\frac1{33}
+ +2\sum_{\nu=1}^{16}\frac{(-1)^{\nu+1}}{4\nu^2-1}
+ T_{2\nu}(2t/5)\right]\ge|t|.
+\]
+The tail estimate is $\sum_{\nu>16}(4\nu^2-1)^{-1}=1/66$. This majorant has degree $32$. If $j>32$, no nontrivial relation $ah+bj=0$ occurs among its Fourier terms. Its average is therefore the two variable average for independent uniform angles. Writing $X=2\cos U$, $Y=2\cos V$, $Z=1-X-Y$, the moments are the exact integers
+\[
+ \mathbb E Z^m=\sum_{\substack{a,b\text{ even}\\a+b\le m}}
+ \frac{m!}{a!b!(m-a-b)!}\binom a{a/2}\binom b{b/2}.
+\]
+Substitution into the majorant and $\pi>223/71$ give
+\[
+ \int P(\gamma-\cos hx-\cos jx)\dm
+ \le\frac{5180857780621237685480173229087122}
+ {5355436137889511883258819580078125}<\frac{49}{50}.
+\]
+The two signs of $\gamma$ have the same independent average.
+
+For the remaining $645$ cases with $1\le h<j\le32$ and $\gcd(h,j)=1$, excluding $(1,2,1/2)$, take a grid of size $J=2^{14}$ and integer scale $S=2^{42}$. Repeated exact half angle identities and integer square roots enclose every grid cosine between integers divided by $S$. At a grid point let $U_t/S$ be the resulting upper bound for the absolute value of the defect. Its Lipschitz constant is at most $h+j$, so
+\[
+ \|\gamma-\cos hx-\cos jx\|_1
+ \le\frac{\sum_tU_t}{JS}+\frac{22(h+j)}{7J}.
+\]
+All these rational upper bounds are smaller than $49/50$; the largest is
+\[
+ \frac{242113277472440765}{252201579132747776},
+\]
+attained by $(h,j,\gamma)=(2,3,-1/2)$. The accompanying script
+\path{binary_idempotent_route/two_hole_l1_certificate.py}
+and its JSON output give every individual bound, the half angle interval construction, and exact integer sums. No floating point comparison enters the certificate; $(5/2)SJ<2^{63}$ also excludes integer overflow in the sums.
+\end{proof}
+
+For a real valued Laurent symbol $W$ of degree $L$, Lemma~\ref{lem:schur} has the extension
+\begin{equation}\label{eq:mahlerdet}
+ |D_n(W)|\le\mathcal M(W)^n(n+1)^{L^2},\qquad
+ \mathcal M(W)=\exp\int\log|W|\dm.
+\end{equation}
+Indeed each variable exponent in a rectangular Schur tableau is at most $n$, and the total degree is $nL$. Every monomial modulus is bounded by the $n$th power of the product of the $L$ largest root moduli. Reciprocal conjugate pairing identifies that product, times the top coefficient modulus, with $\mathcal M(W)$.
+
+\begin{corollary}\label{cor:twoholes}
+There is an absolute $c>0$ such that, if $M\ge4$ and
+$|\{1,\ldots,M\}\setminus A|\le2$, then
+\[
+ s(F_A),\ Z(F_A)\ge c\sqrt{\frac{M}{\log(M+2)}}.
+\]
+Arbitrary higher binary frequencies and either choice of $0\in A$ are allowed.
+\end{corollary}
+\begin{proof}
+Zero or one missing frequency has already been treated. Otherwise let the two missing frequencies be $h<j$ and put $E=\gamma-\cos hx-\cos jx$, $\gamma=\mathbf1_{0\in A}-1/2$. As before, $R=Q|1-z|^2$ has degree $K=k+1$ and $\widehat{F_AR}(l)=\widehat{ER}(l)$ for $|l|\le M-K$. There are at least two positive frequencies, so $k\ge1$; $d\ge M-2$ ensures the endpoint condition for every $n\le M-k$.
+
+In the nonexceptional case take $p=128$, $q=128/127$. Lemma~\ref{lem:twocos} and $|E|\le5/2$ give
+\[
+ \|E\|_q^{128}\le(5/2)(49/50)^{127}<1,
+\]
+since $(50/49)^{127}\ge1+127/49>5/2$. Equation~\eqref{eq:defect} gives $M\le C K^2\log(K+2)$.
+
+In the exceptional case $j=2h$, $\gamma=1/2$, write
+$E=E_0(hx)$, $E_0=1/2-\cos x-\cos2x$. Its two roots in the cosine variable are $(\sqrt{13}-1)/4\in(0,1)$ and $-(\sqrt{13}+1)/4<-1$. If $\rho>1$ is the corresponding outside algebraic root modulus, then
+\[
+ \mathcal M(E_0)=\rho/2<7/8.
+\]
+To verify the strict bound, $(1+\sqrt{13})/4<65/56=(7/4+4/7)/2$ is equivalent to $2548<2601$. By~\eqref{eq:mahlerdet} applied to $E_0^2$, followed by splitting indices modulo $h$,
+\[
+ D_n(E^2)\le(7/8)^{2n}(1+n/h)^{16h}.
+\]
+Heine Cauchy--Schwarz and the unit root bound for $R^2$ therefore force
+\[
+ (8/7)^n\le(n+1)^{2K^2}(1+n/h)^{8h},\quad1\le n\le M-k.
+\]
+Taking $n=\lceil1024[h+K^2\log(K+2)]\rceil$ violates this inequality whenever that range is available, giving $M\le C[h+K^2\log(K+2)]$. The initial interval $1,\ldots,h-1$ is complete; Corollary~\ref{cor:initial} bounds $h\le C'K^2\log(K+2)$ when $h\ge3$, while $h=1,2$ are absorbed directly. Hence the same bound on $M$ holds. Inverting it and using $Z\ge s=2k$ completes the proof.
+\end{proof}
+These statements remain subclass results. No initial interval with at most two missing frequencies and length controlled by $|A|$ has been established for arbitrary $A$.
+\section{Status of the universal problem}
+The completed steps are quantitative integer stability, explicit positive coefficient construction, and finite atomic moment obstruction. Two open bridges remain: obtaining an exponential bound for the nearest true sign root, or producing an appropriately matching atomic model of controlled rank. Infinite periodic models can pass every local positivity test while allowing arbitrarily large periods and roots arbitrarily close to $0$; the actual finite endpoint must be retained. These auxiliary results should not be reported as a new universal lower bound.
+
+\begin{thebibliography}{9}
+\bibitem{Bedert} B. Bedert, \emph{An improved lower bound for a problem of Littlewood on the zeros of cosine polynomials}, arXiv:2407.16075, 2024, revised 2025. \url{https://arxiv.org/abs/2407.16075}.
+\bibitem{MPS} O. C. McGehee, L. Pigno, and B. Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. (2) \textbf{113} (1981), 613--618. \url{https://annals.math.princeton.edu/1981/113-3/p09}.
+\bibitem{Alexandersson} P. Alexandersson, \emph{Schur polynomials, banded Toeplitz matrices and Widom's formula}, Electron. J. Combin. \textbf{19}(4) (2012), P22. \url{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v19i4p22}.
+\end{thebibliography}
+\end{document}

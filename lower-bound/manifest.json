@@ -1,0 +1,77 @@
+{
+  "source_date": "2026-10-04",
+  "publication_date": "2026-10-08",
+  "algorithm": "SHA-256",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 8,
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "path": "binary_idempotent_route/two_hole_l1_certificate.json",
+      "bytes": 160545,
+      "sha256": "78add1ee08be90d6579914c1ffbda77ee750e378e7d8b979d30bf1c15b69fd96"
+    },
+    {
+      "path": "binary_idempotent_route/two_hole_l1_certificate.py",
+      "bytes": 5295,
+      "sha256": "9d96a4b17a56588a3ef0416612fc3a110568344443e43bd60fb53c12b9547bad"
+    },
+    {
+      "path": "finite_positivity_constraints.pdf",
+      "bytes": 277704,
+      "sha256": "f6de4c599ead3b4d8e073a5405f6759da5123a504737096aafb212bc5957f0a7"
+    },
+    {
+      "path": "finite_positivity_constraints.tex",
+      "bytes": 10786,
+      "sha256": "bf5e5079e0f4d5c61bf0cb345d3dacc736e7247fab84271295bb64a62a4720d4"
+    },
+    {
+      "path": "fixed_integer_alphabet_extension.pdf",
+      "bytes": 285527,
+      "sha256": "f553f1603a72f07add400671ff8f4f23c4b36110a3f26a4fd27834de11d1f2c4"
+    },
+    {
+      "path": "fixed_integer_alphabet_extension.tex",
+      "bytes": 15954,
+      "sha256": "8058b861cfb85ed4783b3613d09ac2cab12e8cff4c7caaacd379218c28acd93f"
+    },
+    {
+      "path": "integer_stability_positive_companions.pdf",
+      "bytes": 320194,
+      "sha256": "276822cfdefefeb4f5e755152de48071ec51369a3877a57a3383b2307d558e93"
+    },
+    {
+      "path": "integer_stability_positive_companions.tex",
+      "bytes": 22072,
+      "sha256": "ad15a1d1820732b18ed08277ae16bda1c280c52527532a10be3ba116ccd1080e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3928,
+      "sha256": "614320f1cd16c40e23b50045c1027aa6e76bd31822420066ef1c13258ee4b45f"
+    },
+    {
+      "path": "sign_route/positive_proxy_mass_rank_bridge.md",
+      "bytes": 3977,
+      "sha256": "409dadcb96b6a59e63cb518ba85cef8966af7e26adf73874fabe2acb73bfb4cf"
+    },
+    {
+      "path": "universal_superloglog_lower_bound.pdf",
+      "bytes": 311068,
+      "sha256": "e1d3e56e1e3915b4c68dd52025d02c770b7e03ff6c340fabe083c8a5e87c73ba"
+    },
+    {
+      "path": "universal_superloglog_lower_bound.tex",
+      "bytes": 22791,
+      "sha256": "a253f7635c7ecd2ed85dae99fcbaf8a9f313b11331b1ee8cfe97a4ef0944c18c"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 2190,
+      "sha256": "9e464b28ce273ea91ac66b891f3e9155e4d150cfa091021d939e641dedb3d310"
+    }
+  ]
+}

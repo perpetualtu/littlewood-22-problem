@@ -1,0 +1,214 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\T}{\mathbb T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cnorm}[1]{\|#1\|_{\mathrm c,1}}
+\title[A fixed integer alphabet]{A squared double logarithm for cosine polynomials\\with a fixed integer coefficient bound}
+\date{October 4, 2026 --- research draft for independent verification}
+\begin{document}
+\begin{abstract}
+We extend the companion manuscript's binary result to every fixed integer coefficient bound $H$. If $F(x)=\sum_j a_j\cos(jx)$, $a_j\in\mathbb Z$, $|a_j|\le H$, then its number $s(F)$ of actual sign changes satisfies
+\[
+ \log\log(|F(0)|+3)\le C_H\sqrt{s(F)+1}\log(s(F)+2).
+\]
+The finite-word extension uses a symmetric tensor test for the whole integer alphabet. A signed version of the periodic-piece estimate is proved explicitly. The parameter is $|F(0)|$, not the number of nonzero coefficients. The constants are allowed to depend on fixed $H$.
+\end{abstract}
+\maketitle
+
+Integrals and $L^1$ norms use normalized Haar measure $dx/(2\pi)$. We count actual sign changes on $[0,2\pi)$ and denote their number by $s(F)$; the number of distinct zeros is at least $s(F)$. All logarithms are natural. For a polynomial $p$, $\cnorm p$ is its coefficient $\ell^1$ norm. Constants with subscript $H$ depend only on $H$.
+
+\begin{theorem}\label{thm:main}
+For each fixed integer $H\ge1$ there is a constant $C_H$ such that every nonzero polynomial
+\[
+ F(x)=\sum_{j=0}^d a_j\cos(jx),\qquad a_j\in\mathbb Z,\quad |a_j|\le H,
+\]
+satisfies
+\begin{equation}\label{eq:main}
+ \log\log(|F(0)|+3)\le C_H\sqrt{s(F)+1}\log(s(F)+2).
+\end{equation}
+Thus, with $L=\log\log(|F(0)|+3)$,
+\[
+ s(F)+1\ge c_H\left(\frac{L}{\log(2+L)}\right)^2.
+\]
+For sufficiently large $|F(0)|$, with threshold depending only on $H$, the left side can be replaced by $s(F)$ after decreasing $c_H$.
+\end{theorem}
+
+For example, $2+\cos x$ is strictly positive, so a statement with no additive $1$ cannot hold for all small parameters. Signed coefficients may cancel at zero: the theorem does not replace $|F(0)|$ by their support size. The prior general finite-integer-coefficient bound is due to Bedert \cite{Bedert}; the weighted-small-coefficient framework has the earlier antecedents described in \cite{Erdelyi,Companion}. We make no priority claim.
+
+\section{Two inputs and the bounded integer family}
+We use the weighted inequality of McGehee--Pigno--Smith \cite{MPS} in the following full-order form:
+\begin{equation}\label{eq:MPS}
+ \left\|\sum_{j=1}^v b_je^{in_jx}\right\|_1
+ \ge c\sum_{j=1}^v\frac{|b_j|}{j},\qquad n_1<\cdots<n_v.
+\end{equation}
+The coefficients are arbitrary complex numbers; ranks refer to all nonzero frequencies.
+
+We also use the relative convolution-volume lemma proved in the companion manuscript \cite[Section 1]{Companion}. If $q$ is of degree $D\ge1$, $M=\|q\|_\infty$, $1\le n\le D$ and $m=D+n$, let $W_q$ be the $n\times m$ matrix of $n$ consecutive shifts of its coefficient row. Then
+\begin{equation}\label{eq:volume}
+ \det(W_qW_q^*)^{1/(2n)}\ge M\exp\{-A_0n\log(Dn+2)\}.
+\end{equation}
+This is independent of coefficient integrality: Cauchy's estimate gives a peak arc of length $c/D$, and the Heine identity restricted to separated subarcs gives \eqref{eq:volume}. The companion proof includes all constants needed for an absolute $A_0$.
+
+Write $Eu_j=u_{j+1}$. Fix a monic $q$ of degree $D$, and set
+\[
+ n=\lceil\sqrt D\rceil,\quad m=D+n\le2D,\quad
+ \delta=M\exp\{-L_H\sqrt D\log(D+2)\},
+\]
+with $L_H$ sufficiently large. Consider, before making any choice of annihilator, the entire family of bi-infinite integer sequences
+\[
+ \mathcal W=\{w: |w_j|\le4H,\ \sup_j|q(E)w_j|\le\delta\}.
+\]
+There is a common monic square-free cyclotomic polynomial $C$ of degree $r<m$ annihilating every member of $\mathcal W$. Indeed, take an integer matrix $A$ of any $m$ length-$m$ shift columns from arbitrary family members. Its entries have modulus at most $4H$, whereas those of $W_qA$ have modulus at most $\delta$. Let $V$ have orthonormal rows spanning the orthogonal complement of the row space of $W_q$. Then
+\[
+ |\det[V;W_q]|=\det(W_qW_q^*)^{1/2},\qquad
+ \|\text{row of }VA\|_2\le4Hm.
+\]
+Hadamard and \eqref{eq:volume} give
+\[
+ \log|\det A|\le n\log(\delta/M)+D\log(4H)
+ +(D+n/2)\log m+A_0n^2\log(Dn+2)<0.
+\]
+Thus every such integer determinant is zero. The whole mixed column family has rank below $m$, so admits a common exact row relation. Trim its initial and final zero coefficients. Each finite-alphabet bi-infinite solution of the resulting recurrence is periodic: every state has a unique successor and predecessor and there are finitely many states. The union of the active Fourier roots over all members has fewer than $m$ points. Rationality makes it a union of full Galois orbits, whose distinct cyclotomic factors form $C$. The zero family permits $C=1$.
+
+Let $P$ be the least common multiple of the orders of its roots, and put $P=1$ if $C=1$. The elementary period estimate in \cite[Section 2]{Companion} gives
+\begin{equation}\label{eq:P}
+ \log P\le A\sqrt{D+1}\log(D+2).
+\end{equation}
+Only the degree is used here. Briefly, $\#\{d:\varphi(d)\le t\}=O(t)$ and $\varphi(d)\ge\sqrt{d/2}$; splitting selected orders at $\varphi(d)=\sqrt r$ shows that there are $O(\sqrt r)$ orders, each at most $2r^2$, since $\sum\varphi(d)=r$. The companion manuscript proves the totient counting estimate elementarily.
+
+\section{The finite integer-alphabet extension}
+Put $S=z^P-1$, $p=qS^2$ and $B=D+2P$. If $u:\mathbb Z\to\{-H,\ldots,H\}$ has $\|p(E)u\|_\infty\le\delta$, then $w=S(E)^2u$ belongs to the family fixed above, since $|w_j|\le4H$. Therefore $C(E)S(E)^2u=0$. This exact finite-alphabet recurrence makes $u$ periodic; all its active roots belong to $CS^2$, hence to $S$ because $C\mid S$. Consequently $S(E)u=0$.
+
+For the finite version let
+\begin{equation}\label{eq:finite}
+ l=2H+1,\quad J=2D+2P+1,\quad
+ T_*=10^6(l+1)^l(J+1)^{\max(5,l)},\quad
+ \varepsilon=\frac{\delta}{10\sqrt J}.
+\end{equation}
+Suppose a word $u_0,\ldots,u_{T-1}\in\{-H,\ldots,H\}$, $T\ge T_*$, has all complete $p$-residuals bounded by $\varepsilon$. The word $w=S(E)^2u$ has length $T-2P$, height at most $4H$ and small complete $q$-residuals. The same integer determinant argument on its length-$m$ Hankel columns yields a row relation with first and last nonzero positions $a,b$, $0\le a\le b<m$. Trim it to a polynomial $h$ of degree $r_h=b-a$. On
+\[
+ I=[a,T-m+b]
+\]
+the original word satisfies the exact recurrence $hS^2$ of degree $R=r_h+2P<J$, with nonzero endpoints. The omitted number of letters is precisely $m-1-r_h<2D$.
+
+Extend this middle word uniquely in both directions by the exact recurrence, obtaining $v$. If $A_h$ is its invertible companion matrix, then
+\[
+ \chi(v_j),\qquad \chi(X)=\prod_{t=-H}^H(X-t),
+\]
+is a linear observation of $\bigoplus_{b=0}^l\operatorname{Sym}^b(A_h)$, whose dimension is
+\[
+ \sum_{b=0}^l\binom{R+b-1}{b}=\binom{R+l}{l}\le(R+l)^l.
+\]
+All summands are invertible, including the one-dimensional constant summand. Cayley--Hamilton gives an exact recurrence of at most this order, with nonzero endpoints, for $\chi(v_j)$. It vanishes on $I$, which is longer than this order by \eqref{eq:finite}, and hence vanishes everywhere. Thus $v$ stays in the integer alphabet and is periodic. Its active spectrum has at most $R$ roots. Full Galois orbits imply that each root has order at most $2R^2$, and distinct roots have chordal separation at least $1/R^4$.
+
+The error $e=p(E)v$ has the same or a smaller spectrum. On at least
+\[
+ T-m+r_h-B+1\ge T-2J+1>8R^5
+\]
+consecutive complete windows inside $I$, it has modulus at most $\varepsilon$. The character Gram matrix on these windows has diagonal equal to their number and off-diagonal modulus at most $2R^4$. Its smallest eigenvalue is at least half the number of windows. Writing $e_j=\sum_\zeta t_\zeta\zeta^j$ gives
+\[
+ \sum_\zeta|t_\zeta|^2\le2\varepsilon^2,\qquad
+ \|e\|_\infty\le\sqrt{2R}\,\varepsilon<\delta.
+\]
+The preceding global stability now gives $Sv=0$. Hence all the original complete residuals vanish except for precisely the possible $m-1-r_h<2D$ end windows. No approximate uniqueness is used to restore discarded original letters, and $\delta$ need not be less than $1/2$.
+
+\section{The positive product and its full ordered spectrum}
+Assume first that $F(0)\ne0$ and $s(F)=2k\ge2$, changing $F$ to $-F$ if necessary so $F(0)>0$. For its sign changes $\theta_j\in(0,\pi)$ let
+\[
+ Q(x)=2^{k-1}\prod_{j=1}^k(\cos x-\cos\theta_j),\qquad
+ q(z)=2z^kQ(x),\quad z=e^{ix},\quad D=2k.
+\]
+Then $FQ\ge0$, and $q$ is monic, real and self-reciprocal with degree $D$ and unit-circle roots. Apply the previous sections to this $q$.
+
+Let $U=2z^dF$ and $T=pU$. All coefficients of $U$ belong to the integer alphabet except possibly the central coefficient $2a_0$, whose modulus is at most $2H$. On the circle,
+\[
+ T=-4z^{d+k+P}G,\qquad G=FQ|S|^2\ge0.
+\]
+The middle coefficient of $T$ has modulus $\|T\|_1$, so, using $\cnorm{S^2}=4$ and Parseval,
+\[
+ \|T\|_1\le2H\cnorm p\le8H\cnorm q\le8H\sqrt{D+1}\,M.
+\]
+Together with \eqref{eq:P} and \eqref{eq:finite}, this yields
+\begin{equation}\label{eq:cost}
+ \frac{\|T\|_1}{\varepsilon}\le\exp\{C_H\sqrt D\log(D+2)\},\qquad
+ \log(T_*+B+J+2)\le C_H\sqrt D\log(D+2).
+\end{equation}
+The peak $M$ cancels between the mean and the relative threshold.
+
+Extend the coefficients $u_j$ of $U$ by zero. Reciprocity gives $[z^j]T=p(E)u_{j-B}$; only $j\in[d,d+B]$ can involve the exceptional central letter. In a consecutive block of the \emph{full nonzero ordering} of coefficients of $T$, each of modulus below $\varepsilon$, every physical coefficient between the endpoints is also small or zero. Split at $[d,d+B]$. A side containing at least $T_*$ nonzero entries would yield an integer-alphabet word to which the finite result applies, making all but fewer than $2D$ residuals zero, a contradiction. Every such small block therefore has length at most $L_*=2T_*+B$.
+
+Writing $v=|\supp T|$, \eqref{eq:MPS} applied to the full spectrum, one large coefficient per $L_*+1$ ranks, gives
+\[
+ \log(v+1)\le\log(L_*+2)+C(L_*+1)\|T\|_1/\varepsilon
+ \le\exp\{C_H\sqrt D\log(D+2)\}.
+\]
+Recover the original coefficients from the positive-frequency half of $U$. Delete letters covered by nonzero complete $p$-windows, at most $(B+1)v$ letters. There remain at most $v+1$ zero-residual intervals. Long intervals have $P$-periodic middle portions with fewer than $2D$ omitted end letters; short intervals, deleted letters and ends can be singletons. Include $a_0$ as one singleton. This yields a partition of the original coefficient word into $K$ intervals, each agreeing with an integer-alphabet sequence of the same period $P$, where
+\begin{equation}\label{eq:K}
+ K\le C(v+1)(T_*+B),\qquad
+ \log(K+2)\le\exp\{C_H\sqrt D\log(D+2)\}.
+\end{equation}
+If $d<B$, splitting into singletons gives the same bound directly.
+
+\section{Signed periodic pieces and completion}
+\begin{proposition}\label{prop:signed}
+If a height-$H$ integer cosine coefficient word is partitioned into $K$ intervals agreeing with sequences of common period $P$, then
+\[
+ \log(|F(0)|+3)\le C_H(s(F)+1)P\log(2+KP).
+\]
+\end{proposition}
+\begin{proof}
+Put
+\[
+ H_P(x)=P^{-2}\left|\sum_{j=0}^{P-1}e^{ijx}\right|^2,
+ \qquad V=FH_P.
+\]
+Its Fourier weights are nonnegative and sum to one, so $|\widehat V(n)|\le H$. Its cosine coefficients satisfy $|c_n|\le2H$, $|c_0|\le H$. Also $V(0)=F(0)$ and $s(V)=s(F)$ since the multiplier has only even-order zeros.
+
+Except at $R_0=O(KP)$ boundary output positions, a positive index is interior to one periodic block. At each such index, triangular weights in each residue class sum to $P$, giving $c_n=P^{-1}\sum_{r=0}^{P-1}a_r$. Each nonzero interior coefficient consequently has modulus at least $1/P$. If there are $J_1$ such positive positions, then
+\[
+ |F(0)|\le H+2HJ_1+2HR_0.
+\]
+Select \emph{both} frequency halves, all $2J_1$ interior Fourier coefficients, each of modulus at least $1/(2P)$. There are at most $2R_0+1$ exceptional nonzero frequencies. The $j$th selected coefficient has full rank at most $j+2R_0+1$, so \eqref{eq:MPS} gives
+\[
+ \|V\|_1\ge\frac cP\log\left(1+\frac{J_1}{2R_0+2}\right).
+\]
+For $|F(0)|\ge C_H(2+KP)^2$ this is at least $c_HP^{-1}\log(|F(0)|+3)$. The complementary case already implies the proposition.
+
+The positive-frequency cosine coefficient word of $V$ is constant on $J_0=O(KP)$ intervals, with signed values of modulus at most $2H$. Its primitive satisfies
+\[
+ \sup_{0\le x\le\pi}\left|\int_0^xV(t)\,dt\right|\le C H\log(2+J_0).
+\]
+For clarity, no coefficient positivity is needed. Write each interval as a difference of $D_n^*=1/2+\sum_{j=1}^n\cos(jx)$. Uniformly on $[0,\pi]$,
+\[
+ \int_0^xD_n^*(t)\,dt=\operatorname{Si}(nx)+O(1/n),\qquad n\ge1,
+\]
+by integrating $\tfrac12\cot(t/2)\sin(nt)+\tfrac12\cos(nt)$ and using the bounded variation of $\tfrac12\cot(t/2)-1/t$. Distinct endpoints contribute a harmonic sum $O(\log(2+J_0))$. The remaining disjoint frequency intervals give absolute integrals of $\sin u/u$: below $J_0+1$ their sum is logarithmic, and above it each interval is $O(1/(J_0+1))$ by integration by parts. Multiply by $2H$ and include the bounded constant term. This proves the primitive bound with signed coefficients.
+
+Integration on each constant-sign interval of $V$, and reflection, now gives $\|V\|_1\le C H(s(F)+1)\log(2+KP)$. Combining the bounds proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $F(0)\ne0$ and $s(F)\ge2$, Proposition~\ref{prop:signed}, \eqref{eq:P} and \eqref{eq:K} give
+\[
+ \log(|F(0)|+3)\le\exp\{C_H\sqrt D\log(D+2)\},\qquad D=s(F),
+\]
+and hence \eqref{eq:main}. If $F(0)=0$, its left side is an absolute constant. If $s(F)=0$, then $F$ has constant sign and $\|F\|_1=|a_0|\le H$. Every nonzero Fourier coefficient has modulus at least $1/2$, so \eqref{eq:MPS} implies $\log(v+1)=O(H)$ for the full support size $v$. Thus $|F(0)|\le Hv\le H\exp(O(H))$, also giving \eqref{eq:main}.
+
+To invert the estimate, if $s+1\ge L^2$ there is nothing to prove; otherwise $\log(s+2)\le C\log(L+2)$. Finally, once the resulting lower bound for $s+1$ exceeds two, $s\ge(s+1)/2$ permits the stated large-parameter version.
+\end{proof}
+
+\section*{Verification scope}
+The detailed extension notes, including the alphabet tensor test, zero-sign-change case and signed full-spectrum ranks, have passed separate internal reviews by three research agents. This typeset version is for further independent verification. It uses the companion manuscript's explicit convolution-volume and totient estimates; no external project file is needed for compilation. External expert review, formal verification and a complete priority check remain unfinished. No numerical experiment is a proof premise, and dependence on variable $H$ is not optimized.
+
+\begin{thebibliography}{9}
+\bibitem{Companion} \emph{Beyond a double logarithm for the zeros of binary cosine sums}, companion research manuscript, October 4, 2026, Sections 1--2. Project source: \texttt{universal\_superloglog\_lower\_bound.tex}.
+\bibitem{Bedert} B.~Bedert, \emph{An improved lower bound for a problem of Littlewood on the zeros of cosine polynomials}, Israel J. Math. \textbf{274} (2026), 483--500. \url{https://doi.org/10.1007/s11856-025-2872-5}.
+\bibitem{MPS} O.~C.~McGehee, L.~Pigno, and B.~Smith, \emph{Hardy's inequality and the $L^1$ norm of exponential sums}, Ann. of Math. \textbf{113} (1981), 613--618. \url{https://annals.math.princeton.edu/1981/113-3/p09}.
+\bibitem{Erdelyi} T.~Erd\'elyi, \emph{Improved lower bound for the number of unimodular zeros of self-reciprocal polynomials with coefficients in a finite set}, Acta Arith. \textbf{192} (2020), 189--210.
+\end{thebibliography}
+\end{document}

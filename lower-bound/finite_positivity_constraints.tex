@@ -1,0 +1,272 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Finite positivity constraints]{Finite positivity constraints for binary cosine sums}
+\date{October 4, 2026 --- auxiliary research draft}
+\begin{document}
+\begin{abstract}
+For a binary cosine sum with actual sign-change angles
+\(0<\theta_1<\cdots<\theta_k<\pi\), we prove
+\(\log(N+2)\le C(1+\sum_j\theta_j^{-1})\).
+An explicit classical positive multiple of each quadratic factor gives a
+nonnegative-Fourier-coefficient proxy preserving the full sign condition.
+We also prove a finite positive-quotient endpoint gap of
+\(1/[100(k+1)]\) above its elementary minimum mean.
+These are auxiliary restrictions, not a stronger uniform lower bound in \(N\).
+\end{abstract}
+\maketitle
+
+All integrals use \(dx/(2\pi)\). Let
+\[
+ F(x)=\sum_{a\in A}\cos(ax),\qquad
+ A\subset\mathbb Z_{\ge0},\qquad |A|=N,\qquad d=\max A.
+\]
+Assume \(F\) has \(2k\ge2\) actual sign changes, with angles
+\(0<\theta_1<\cdots<\theta_k<\pi\) in the upper half-circle. Even-order
+contact zeros are not included in this list. Set
+\[
+ Q(x)=2^{k-1}\prod_{j=1}^k(\cos x-\cos\theta_j),\qquad
+ q(z)=2z^kQ(x)=\prod_{j=1}^k(z^2-2\cos\theta_j\,z+1),
+ \quad z=e^{ix}.
+\]
+Thus \(Q\) has leading cosine coefficient one, \(q\) is monic reciprocal,
+and \(FQ\ge0\). Since \(F\) is a polynomial in \(\cos x\), exact division gives
+\begin{equation}\label{eq:quotient}
+ F=QR,\qquad R\ge0,\qquad e:=\deg R=d-k,\qquad
+ U:=2z^dF=qV,\quad V=z^eR.
+\end{equation}
+Indeed, each actual sign change removes one odd-order root and the quotient
+has the same nonnegative sign everywhere. The polynomial \(V\) has first and
+last coefficients one. In particular, for \(e\ge1\), the highest Fourier
+coefficient of \(R\) is one. Every Toeplitz matrix
+\((\widehat R(i-j))_{0\le i,j\le L}\) is positive semidefinite.
+
+\section{A full-mass positive proxy estimate}
+We use the full-order McGehee--Pigno--Smith inequality \cite{MPS}:
+\[
+ \left\|\sum_{j=1}^v b_je^{in_jx}\right\|_1
+ \ge c\sum_{j=1}^v\frac{|b_j|}{j},
+ \qquad n_1<\cdots<n_v.
+\]
+The following lemma retains the entire coefficient mass of the proxy.
+Its project source is \cite{Proxy}; the proof is included.
+
+\begin{lemma}\label{lem:proxy}
+Suppose a nonzero real trigonometric polynomial \(G\) has nonnegative
+Fourier coefficients, support in \([-K,K]\cap\mathbb Z\), and exactly \(m\)
+nonzero Fourier coefficients. If \(FG\ge0\), then
+\[
+ \log\left(1+\frac{N}{2K+1}\right)\le Cm.
+\]
+\end{lemma}
+\begin{proof}
+Write \(\supp\widehat F=\{n_1<\cdots<n_v\}\), where
+\(v=2N-\mathbf1_{0\in A}\ge N\) and
+\(f_j=\widehat F(n_j)\in\{1/2,1\}\).
+Let \(T=\supp\widehat G\), \(g_t=\widehat G(t)>0\), and
+\(M_G=\sum_{t\in T}g_t>0\).
+The full nonzero support of \(\widehat{FG}\) is exactly
+\(\{n_j\}+T\), because all contributions are nonnegative.
+Denote the rank of an output \(\lambda\) in this complete ordering by
+\(\rho(\lambda)\).
+If \(n_i+t'\le n_j+t\), then \(n_i\le n_j+2K\). At most \(j+2K\)
+input positions satisfy this inequality, and there are \(m\) choices for \(t'\).
+Consequently \(\rho(n_j+t)\le m(j+2K)\).
+MPS and the exact convolution expansion give
+\[
+ \|FG\|_1
+ \ge c\sum_j\sum_{t\in T}\frac{f_jg_t}{\rho(n_j+t)}
+ \ge \frac{cM_G}{2m}\sum_{j=1}^v\frac1{j+2K}.
+\]
+Contributions sharing an output frequency share the same denominator and
+sum to its actual coefficient; no output is falsely counted as several
+Fourier terms. Since \(FG\ge0\),
+\[
+ \|FG\|_1=\widehat{FG}(0)
+ =\sum_{t\in T}\widehat F(-t)g_t\le M_G.
+\]
+Cancel \(M_G\) and use
+\(\sum_{j=1}^v(j+2K)^{-1}\ge\log(1+v/(2K+1))\).
+\end{proof}
+
+\section{Explicit positive multiples and the angle constraint}
+The quadratic positive-multiple construction below is classical; see
+Motzkin--Straus \cite[Theorem 2.1]{MS}. We include the exact identity and its
+sign-preserving symmetrization.
+
+For \(0<\theta<\pi\), let
+\[
+ n=\left\lceil\frac{\pi}{\theta}\right\rceil,\qquad m=n-2,\qquad
+ S_\theta(z)=\sum_{j=0}^m
+ \frac{\sin((j+1)\theta)}{\sin\theta}z^j,\qquad
+ q_\theta(z)=z^2-2\cos\theta\,z+1.
+\]
+The inequalities
+\((m+1)\theta<\pi\le(m+2)\theta<\pi+\theta<2\pi\)
+show that every coefficient of \(S_\theta\) is strictly positive.
+The sine recurrence yields
+\begin{equation}\label{eq:sine}
+ q_\theta S_\theta
+ =1-\frac{\sin((m+2)\theta)}{\sin\theta}z^{m+1}
+ +\frac{\sin((m+1)\theta)}{\sin\theta}z^{m+2}.
+\end{equation}
+All displayed coefficients are nonnegative, and the last is positive.
+The middle coefficient may vanish when \(\theta=\pi/n\), with no change
+in the argument. Put \(S_\theta^*(z)=z^mS_\theta(z^{-1})\).
+Both \(q_\theta S_\theta\) and \(S_\theta^*\) have nonnegative coefficients,
+whereas on the circle
+\[
+ q_\theta S_\theta S_\theta^*
+ =2z^{m+1}(\cos x-\cos\theta)|S_\theta(e^{ix})|^2.
+\]
+It follows that the real trigonometric polynomial
+\[
+ G_\theta(x)=(\cos x-\cos\theta)|S_\theta(e^{ix})|^2
+\]
+has nonnegative Fourier coefficients and degree \(m+1=n-1<\pi/\theta\).
+
+\begin{theorem}\label{thm:angle}
+With the sign-change angles fixed above,
+\[
+ \log(N+2)\le C\left(1+\sum_{j=1}^k\frac1{\theta_j}\right).
+\]
+In particular
+\(\theta_1\le Ck/\log(N+2)\).
+If all \(\theta_j\ge\delta>0\), then
+\(\log(N+2)\le C(1+k/\delta)\).
+\end{theorem}
+\begin{proof}
+Define
+\[
+ G=Q\prod_{j=1}^k|S_{\theta_j}|^2
+   =2^{k-1}\prod_{j=1}^kG_{\theta_j}.
+\]
+It has nonnegative Fourier coefficients and satisfies \(FG\ge0\).
+Its degree is
+\[
+ K=\sum_{j=1}^k
+ \left(\left\lceil\frac{\pi}{\theta_j}\right\rceil-1\right)
+ <\pi\sum_{j=1}^k\theta_j^{-1}.
+\]
+Its nonzero support has at most \(2K+1\) terms, so Lemma~\ref{lem:proxy}
+implies \(\log(N+2)\le C(K+1)\). This proves the first assertion.
+The others follow from \(\sum_j\theta_j^{-1}\le k/\theta_1\);
+the additive one is absorbed since \(k/\theta_1\ge1/\pi\).
+\end{proof}
+
+A basic limitation is explicit. If a nonzero real trigonometric polynomial
+\(G\) has nonnegative Fourier coefficients, degree \(K\), and
+\(G(\theta)=0\) for \(0<\theta<\pi\), then \(K\theta\ge\pi/2\).
+Otherwise every cosine in
+\(\widehat G(0)+2\sum_{n=1}^K\widehat G(n)\cos(n\theta)\) is positive.
+Thus the inverse-angle degree cost cannot simply be removed.
+This does not exclude a sparse, high-degree proxy with a better support cost.
+
+\section{A finite positive-quotient endpoint gap}
+The next proposition uses the finite termination in \eqref{eq:quotient}.
+The scalar Fej\'er--Riesz theorem \cite{FR} factors every nonnegative
+trigonometric polynomial of degree \(e\) as the squared modulus of a
+polynomial of degree at most \(e\).
+
+\begin{proposition}\label{prop:gap}
+If \(e=d-k>2k\), then
+\[
+ \widehat R(0)\ge2+\frac1{100(k+1)}.
+\]
+\end{proposition}
+\begin{proof}
+Write \(R=|P|^2\), \(P(z)=\sum_{j=0}^e p_jz^j\).
+The top Fourier coefficient \(\widehat R(e)=1\) gives
+\(p_e\overline{p_0}=1\). Set
+\[
+ A_0(z)=p_0+p_ez^e,\quad B_0=P-A_0,\quad
+ c_0=|p_0|^2+|p_e|^2\ge2,\quad \tau=\|B_0\|_2^2.
+\]
+Then \(|A_0|^2=c_0+2\cos(ex)\) and
+\(\mu:=\widehat R(0)=c_0+\tau\).
+Write \(Q=\sum_{\ell=0}^k b_\ell\cos(\ell x)\), where \(b_k=1\), and put
+\(B=\max_\ell|b_\ell|\ge1\), \(M=2\|Q\|_\infty\le2(k+1)B\).
+Because \(e>2k\), the polynomial \(2Q\cos(ex)\) has no frequencies
+\(0,\ldots,k\).
+Choose \(\ell\) with \(|b_\ell|=B\). The corresponding binary coefficient
+\(a_\ell=\mathbf1_{\ell\in A}\) obeys
+\[
+ |c_0b_\ell-a_\ell|\ge B:
+\]
+for \(b_\ell>0\) use \(c_0B-a_\ell\ge2B-1\ge B\), and for \(b_\ell<0\)
+use the same-sign absolute values. The constant coefficient functional
+has norm one and every nonconstant cosine coefficient functional has
+norm at most two on \(L^1\). For the cross term, coefficient extraction
+and Cauchy--Schwarz give the sharper uniform bound
+\[
+ |[\cos(\ell x)]\,Q(2\operatorname{Re}(A_0\overline{B_0})
+                         +|B_0|^2)|
+ \le4\|QA_0\|_2\sqrt\tau+2\|Q\|_\infty\tau.
+\]
+Because \(e>2k\), the frequency bands of \(p_0Q\) and \(p_ez^eQ\)
+are disjoint. Thus
+\[
+ \|QA_0\|_2^2=c_0\|Q\|_2^2,\qquad
+ \|Q\|_2\le\sqrt{k+1}\,B,\qquad \|Q\|_\infty\le(k+1)B.
+\]
+Cancel \(B\) in the preceding coefficient discrepancy to obtain
+\[
+ 1\le4\sqrt{c_0(k+1)\tau}+2(k+1)\tau.
+\]
+Let \(\eta=\mu-2\ge\tau\). If \(\eta>1\), the conclusion is immediate.
+Otherwise \(c_0\le3\). Put \(t=(k+1)\eta\). If \(t>1\), the conclusion
+again follows immediately; if \(t\le1\), then
+\[
+ 1\le4\sqrt{3t}+2t\le(4\sqrt3+2)\sqrt t<9\sqrt t.
+\]
+Hence \(\eta\ge1/[81(k+1)]\), which implies the stated conservative gap.
+\end{proof}
+
+The maximal-cosine-coefficient normalization in this proof improves the
+initial bound \(\widehat R(0)\ge2+1/(25\|q\|_\infty^2)\).
+It was proposed during the independent audit and removes the possibly
+exponential height loss. Disjoint endpoint frequency bands strengthen the initial polynomial gap from order \((k+1)^{-2}\) to order \((k+1)^{-1}\). It still supplies only one endpoint gap.
+Indeed, removing \(A_0\) replaces the output by
+\[
+ F-Q|A_0|^2
+ =Q\{2\operatorname{Re}(A_0\overline{B_0})+|B_0|^2\}.
+\]
+Its coefficients need not be integers or binary, and the expression in
+braces need not be nonnegative. Thus one cannot iterate
+Proposition~\ref{prop:gap} by unproved endpoint peeling.
+
+\section*{Scope and verification}
+The arguments use the complete frequency set, not a subset zero-transfer
+principle. They give an angle restriction and a finite-quotient constraint.
+No estimate bounding \(\sum_j\theta_j^{-1}\) by \(k\) alone, or accumulating
+the endpoint gap into a stronger uniform \(N\)-only bound, is proved here.
+This integrated typeset draft has passed full line-by-line internal review
+by the root researcher and two independent research agents.
+External expert review, formal verification, and a complete priority check
+remain unfinished. The classical quadratic positive-multiple ingredient
+is expressly attributed above.
+
+\begin{thebibliography}{9}
+\bibitem{MPS} O.~C.~McGehee, L.~Pigno, and B.~Smith,
+\emph{Hardy's inequality and the \(L^1\) norm of exponential sums},
+Ann. of Math. \textbf{113} (1981), 613--618.
+\url{https://annals.math.princeton.edu/1981/113-3/p09}.
+\bibitem{MS} T.~S.~Motzkin and E.~G.~Straus,
+\emph{Divisors of polynomials and power series with positive coefficients},
+Pacific J. Math. \textbf{29} (1969), 641--652, Theorem 2.1.
+\url{https://msp.org/pjm/1969/29-3/pjm-v29-n3-p13-s.pdf}.
+\bibitem{FR} M.~A.~Dritschel and J.~Rovnyak,
+\emph{The operator Fej\'er--Riesz theorem}, 2009 survey,
+scalar case and Theorem 2.1. \url{https://arxiv.org/abs/0903.3639}.
+\bibitem{Proxy} \raggedright\emph{Positive proxy mass rank bridge},
+project research note, October 4, 2026,
+\texttt{sign\_route/positive\_proxy\_mass\_rank\_bridge.md}.
+\end{thebibliography}
+\end{document}
+
+
