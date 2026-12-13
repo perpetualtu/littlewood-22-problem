@@ -11,7 +11,7 @@ Writing $L=\log\log(N+2)$, the manuscripts assert, with absolute constants,
 $$c\left(\frac{L}{\log(2+L)}\right)^2\le Z(N)\le C N^{2/3}.$$
 
 The lower bound holds for every $N\ge3$ and also bounds $s(F_A)$ uniformly over all such frequency sets. The upper construction applies to every integer $N\ge2^{42}$ and uses exactly $N$ distinct nonnegative integer frequencies. The lower expression grows faster than $\log\log N$, while a substantial gap between the two bounds remains.
-(12.13 With the help of 6.3 Astra, we get $Z(N)\le C N^{2/3-1/25000}$ in one hour. Actually, it's mainly because I ran out of money, otherwise Astra could have achieved much better results. So I didn’t release the draft, after all, it should only take like $2 to get this result.)
+(12.13 With the help of 6.3 Astra, we get $Z(N)\le C N^{2/3-1/25000}$ during one hour. Actually, it's mainly because I ran out of money, otherwise Astra could have achieved much better results. So I didn’t release the draft, after all, it should only take like $2 to get this result.)
 
 | Package | Dated source | Documents |
 |:--|:--|:--|
