@@ -1,0 +1,573 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{173754}
+\definecolor{ocean}{HTML}{15665F}
+\usepackage[unicode,colorlinks=true,linkcolor=ocean,urlcolor=ocean,citecolor=ocean,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Littlewood 第 22 问题的幂次节省上界},pdfsubject={单谐波频段、旋转量化与加权舍入误差，候选证明}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Littlewood 第 22 问题\quad 余弦和的零点}
+\fancyhead[R]{\small\color{navy}上界研究手稿\quad 候选证明}
+\fancyfoot[C]{\small\thepage}
+\ctexset{section={format=\large\bfseries\color{navy},name={,},number=\arabic{section},aftername=\quad},subsection={format=\normalsize\bfseries\color{ocean},aftername=\quad}}
+\newtheoremstyle{cn}{6pt}{6pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.65em}{}
+\theoremstyle{cn}
+\newtheorem{thm}{定理}
+\newtheorem{lem}{引理}[section]
+\newtheorem{prop}[lem]{命题}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\dd}{\,d\mu}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\avg}{avg}
+\DeclareMathOperator{\Var}{Var}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\small\color{ocean}2026 年 12 月 13 日研究稿\quad / \quad 12 月 23 日整理}\\[8pt]
+{\LARGE\bfseries\color{navy}Littlewood 第 22 问题的幂次节省上界}\\[6pt]
+{\large 单谐波频段、旋转量化与加权舍入误差}\\[5pt]
+{\small 候选证明\quad ·\quad 待独立审读}
+\end{center}
+\begin{abstract}
+考虑 $N$ 个不同非负整数频率的余弦和。我们给出一种构造方案，尝试把最少不同零点数的上界从 $O(N^{2/3})$ 降至 $O(N^{2/3-1/25000})$。在高频部分，每个频率只对应一个活跃谐波。先对二次相位作旋转量化，再用独立随机门限将实系数变成二值系数。混合进位展开给出加权 Fourier 误差界。低频部分由两份独立随机块组成，用以控制小带的测度。最后按相位分段计算全部不同零点。本文由人工智能辅助推导和整理，相关结论尚待独立复核，未作形式化验证或首创性认定。
+\end{abstract}
+
+\section{命题与构造参数}
+对 $A\subset\Z_{\ge0}$、$|A|=N$，记
+\[
+ F_A(x)=\sum_{a\in A}\cos(ax),\qquad Z(N)=\min_{|A|=N} Z(F_A).
+\]
+这里 $Z(F_A)$ 计 $[0,2\pi)$ 内不同零点，包含接触点。二值余弦多项式是指各系数取 $0,1$ 的余弦和，$\supp g$ 表示非零系数的非负频率集合。文中 $\log$ 为自然对数，隐常数与 $N$ 无关。
+\begin{thm}[候选上界]
+对每个充分大的整数 $N$，存在恰含 $N$ 个不同非负整数的集合 $A$，使
+\[
+ Z(F_A)\ll N^{\,2/3-1/25000},\qquad \boxed{Z(N)\ll N^{\,2/3-1/25000}.}
+ \tag{W1}
+\]
+\end{thm}
+记 $e(t)=\exp(2\pi i t)$，$\mathbb T=\mathbb R/\mathbb Z$ 取归一化积分。用 $x=2\pi t$ 联系两个角变量。对充分大的整数 $J$ 令
+\[
+\ell=\log J,\quad \lambda=J^{-1/5},\quad
+B=\lceil\ell^8\rceil,\quad R=T^2,\qquad T\in\mathbb N,\quad T\ge J^{1640}.
+\]
+
+取 $m=2J(B+2)R$。我们证明存在频率在 $[0,m)$ 的二值 $g$，使
+
+\[
+|E(g)|\ll1/(\lambda J\sqrt R),\qquad
+E(g)=\{0<x<\pi:|2\sin(x/2)(g(x)-1/2)|\le1\}.
+\tag{W2}
+\]
+这里 $|E(g)|$ 使用 $x$ 变量的长度。我们的最终余弦和将从完整的连续频率和中减去 $g$。先在 $[R,m)$ 做实系数近似与二值舍入，然后在 $[0,R)$ 添加随机块。第 7 节说明小带界如何给出所需零点数。
+
+\section{每个频率只有一个活跃谐波}
+\subsection*{一个平方波估计}
+\[
+S_J(y)=\sum_{\substack{1\le j<2J\\j\ {\rm odd}}}\frac{\sin(2\pi j y)}{j}.
+\]
+对全部 $y\in\mathbb R$，有
+\[
+|S_J(y)|\ge c\min(1,J\,\operatorname{dist}(y,\tfrac12\mathbb Z)).
+\tag{A}
+\]
+证明。用奇性、平移半周期变号及关于 $\pi/2$ 的反射，只需在 $0\le u=2\pi y\le\pi/2$ 上考虑 $S_J(u/(2\pi))$。微分求和得
+
+\[
+S_J(u/(2\pi))=\int_0^u\frac{\sin(2Js)}{2\sin s}\,ds.
+\]
+
+置 $a=\pi/(2J)$。在 $0\le s\le a/2$，被积函数至少 $2J/\pi$。在 $[a/2,a]$ 上它非负。到 $2a$ 为止前两个半波的净贡献是
+
+\[
+\int_0^a\frac{\sin(2Js)}{2\sin s}
+\left(1-\frac{\sin s}{\sin(s+a)}\right)ds.
+\]
+
+因 $J\ge2$，有 $2a\le\pi/2$，故括号非负，且在 $[0,a/2]$ 上至少 $1-\pi/6$，这里用 $\sin(s+a)\ge 2(s+a)/\pi$。所以前两个半波的净贡献至少 $(1-\pi/6)/2$。以后每个正半波都足以抵消其后的负半波，因为 $1/\sin s$ 在该区间递减。任意截断点的积分均满足 (A)。
+\subsection*{稀疏抽样与间隔}
+取 $B_0=\lceil C_B\ell^2\rceil$，在每个非空组 $[a,a(1+1/B_0))$ 中按 $1/j$ 比例抽一个奇数 $1\le j<2J$，给它该组 $1/j$ 之和 $c_j$。各组独立，$a$ 遍历 $(1+1/B_0)^r$。这里 $r$ 从零开始取非负整数，$C_B$ 是充分大的绝对常数。记被选中的奇数集合为 $\mathcal J$。我们证明，以概率 $1-o(1)$ 有
+
+\[
+\begin{gathered}
+S(y)=\sum_{j\in\mathcal J} c_j\sin(2\pi jy),
+\qquad |S(y)|\gg\min(1,J\operatorname{dist}(y,\tfrac12\mathbb Z)),
+\\ |\mathcal J|\ll\ell^3,\quad c_j\le1.
+\end{gathered}\tag{W3}
+\]
+
+单元素组没有抽样误差。含至少两个奇数的组起点 $a$ 满足 $a/B_0\ge2$，组权重 $v\le(a/B_0+1)/a\le2/B_0$。总权重为 $O(\ell)$，非单元素组的权重平方和为 $O(\ell/B_0)$。由于 $\E S(y)=S_J(y)$，对固定的 $y$ 与任意固定 $\eta>0$，
+\[
+ \PP(|S(y)-S_J(y)|>\eta)\le2\exp(-c\eta^2 B_0/\ell).
+\]
+确实，每组的随机项先减去独立副本，用 Jensen 不等式、差的对称性及 $\cosh(u)\le e^{u^2/2}$ 控制指数矩，再优化指数参数。两函数的导数均为 $O(J\ell)$。在 $J^3$ 个等距点用并合界，先固定充分小的 $\eta$，再取 $C_B$ 足够大，得 $\|S-S_J\|_\infty\le2\eta$ 的概率为 $1-o(1)$。由 (A)，距半整数至少 $b=1/(8J)$ 时 $|S|\gg1$。在 $[0,b]$ 中，各正弦的自变量均在 $[0,\pi/2]$ 中，凹性给 $S(y)\ge y S(b)/b\gg Jy$。由奇性及平移半周期变号得 (W3)。所取组数至多 $O(B_0\ell)$。
+
+还可同时要求任意选中 $j<j'$ 均满足 $j'/j\ge1+1/B$。若失败，因两者之差至少二，有 $j>2B$。于是 $j$ 所在组的左端点 $a>B$，其右端点不超过 $j'$，所以 $j$ 落在组末长度至多 $2a/B$ 的部分。在任一左端 $a>B$ 且可能有更后选中者的组内，组未被 $2J$ 截短。组中奇数个数 $\gg a/B_0$，末段奇数个数 $\ll a/B$。权重在组内相差至多二倍，因此抽中末段的概率 $\ll B_0/B$。全部 $O(B_0\ell)$ 组求和为 $o(1)$。固定同时满足两项要求的选择。
+
+用 $B=\lceil\ell^8\rceil$ 定义
+
+\[
+u_l=2^{-3l-4},\quad v_l=2^{-3l-1},\quad I_l=(u_l,v_l),\quad
+\alpha_l=4^l,\quad b_l=B+1+3\cdot2^{-l-3},
+\]
+
+其中 $0\le l\le l_*$，$l_*$ 是使 $u_{l_*}\le J^{-8}$ 的最小非负整数。令
+
+\[
+K_l=[b_l+\alpha_l u_l,b_l+\alpha_l v_l)
+=[B+1+7\cdot2^{-l}/16,\ B+1+7\cdot2^{-l}/8),
+\qquad \phi_l(t)=b_l t+\alpha_l t^2/2 .
+\]
+
+$K_l$ 两两不交且包含在 $(B+1,B+2)$。在每个 $n/R$ 上至多有一个活跃对 $(j,l)$，即 $n/(jR)\in K_l$。否则两个不同 $j$ 的比值小于 $(B+2)/(B+1)<1+1/B$。故所有活跃区间
+
+\[
+\mathcal I_{j,l}=\{n:n/(jR)\in K_l\}
+\]
+
+互不重叠，均在 $[R,m)$ 内，长度 $\ll jR$。总数为 $O(\ell^4)$。
+还将用到 $J^{-8}/8<u_{l_*}\le J^{-8}$、$l_*+1\ll\ell$ 以及 $t\in I_l$ 时 $\alpha_l t^{2/3}\asymp1$。
+
+\section{实系数与二次相位}
+在单个活跃区间上记
+
+\[
+\begin{gathered}
+\theta(n)=\frac{(n-jRb_l)^2}{2jR\alpha_l}+\frac18
+=\frac{n^2}{q_* R}+\beta n+\gamma,\\
+q_*=2j\alpha_l\le J^8,\qquad
+A=\frac{2c_*\lambda c_j}{\sqrt j},\quad c_*=1/128 .
+\end{gathered}
+\]
+
+取下表的整数参数 $q$ 和 $d$，并记
+
+\[
+\rho=\frac{\sin(\pi/q)}{\pi/q},\qquad a=A\rho^{-d},\qquad
+a_n=a+A\cos(2\pi\theta(n)).
+\tag{W4}
+\]
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+条件 & $q$ & $d$ & $\rho^{-d}$ 上界 & $(\sqrt{1-1/q}+\eta_P)^d$ 上界\\
+\midrule
+$j\le J^{3/10}$ & 23 & $\lceil63\ell\rceil$ & $J^{0.198}$ & $J^{-1.30}$\\
+$j>J^{3/10}$ & 16 & $\lceil50\ell\rceil$ & $J^{0.325}$ & $J^{-1.52}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+这里 $\eta_P=(2+28\log2)/2^{14}$。另外设 $d'=\lceil28\ell\rceil$，$\eta_H=(2+20\log2)/2^{10}$，则
+
+\[
+(\sqrt{7/8}+\eta_H)^{d'}\le J^{-1.37}.
+\tag{W5}
+\]
+
+逐项校验可以只用有理数界。由 $\sin x\ge x-x^3/6$、$-\log(1-z)\le z/(1-z)$ 和 $\pi<22/7$，
+
+\[
+-\log\rho\le\frac{(22/7)^2}{6q^2-(22/7)^2}.
+\]
+
+右边乘 63 和 50 后分别小于 $0.198$ 和 $0.325$，余量可吸收上取整。用 $\log2<0.694$、$\sqrt{22/23}<0.97802$、$\sqrt{15/16}<0.96825$、$\sqrt{7/8}<0.93542$，得到
+
+\[
+\begin{gathered}
+63(1-\sqrt{22/23}-\eta_P)>1.30,\quad
+50(1-\sqrt{15/16}-\eta_P)>1.52,\\
+28(1-\sqrt{7/8}-\eta_H)>1.37.
+\end{gathered}
+\]
+
+再用 $1-x\le e^{-x}$ 即得表格及 (W5)。在第一行 $a\le(1/64)J^{-0.002}$，第二行 $a\le(1/64)J^{-0.025}$，所以 $0\le a_n\le2a\le1$。不活跃的频率取零。
+
+在 $[0,1/2)$ 中剔除 $(0,u_{l_*}]$ 及所有 $I_l$ 端点的 $J^{-10}$ 邻域，合计记作 $\mathcal C$，$|\mathcal C|\ll J^{-8}$，包含 $1/2$ 的左邻域。我们主张
+
+\[
+\frac1{\sqrt R}\sum_n a_n\cos(2\pi nt)
+=c_*\lambda\sqrt{\alpha_l}\,S(R\phi_l(t))+O(J^{-10})
+\qquad(t\in I_l\setminus\mathcal C).
+\tag{W6}
+\]
+
+\subsection*{二次求和的一致误差}
+先记录一个初等指数和界。在一段连续整数上，若相邻相位差 $\Delta_n=f(n+1)-f(n)$ 单调且位于 $[d+\delta,d+1-\delta]$，其中 $d$ 为整数，$0<\delta<1/2$，则
+
+\[
+\left|\sum_n e(f(n))\right|\le C/\delta.
+\]
+
+这是因为对末项以外的每项可写 $e(f(n))=(e(f(n+1))-e(f(n)))/(e(\Delta_n)-1)$，用分部求和即可。分母的倒数实部固定，虚部是 $-\tfrac12\cot(\pi\Delta_n)$，总变差和端点绝对值均为 $O(1/\delta)$。
+
+固定一个活跃频段 $(j,k)$，置 $z_n=(n-jRb_k)^2/(2jR\alpha_k)$，$V=\sqrt{jR\alpha_k}$。对 $t\in I_l\setminus\mathcal C$，两类指数和 $\sum e(nt\pm z_n)$ 中，相邻相位差分别处于 $[t+u_k,t+v_k]$ 与 $[t-v_k,t-u_k]$。第一类以及 $k\ne l$ 时的第二类，相位差距最近整数至少 $J^{-10}$，故和为 $O(J^{10})$。这里 $t$ 与 $1/2$ 的距离也在剔除条件内。
+
+在 $k=l$ 的第二类和中，令 $n_*=jR(b_l+\alpha_l t)$。完成平方给
+\[
+ nt-z_n=jR\phi_l(t)-(n-n_*)^2/(2V^2).
+\]
+驻点至两个频段端点的距离至少 $J^{-10}V^2-O(1)$。取 $D=J^{20}$，则 $|n-n_*|\le DV$ 的整数均在该频段中。去掉常相位并除以 $V$，这段是步长 $1/V$ 的 Riemann 和，与 $\int_{-D}^D e(-y^2/2)\,dy$ 的差为 $O((1+D^2)/V)$，可由被积函数的总变差估计。两侧剩余整数段相位差单调、同号且距整数至少 $D/(2V)$，故除以 $V$ 后为 $O(1/D)$。经典 Fresnel 积分给出
+\[
+ \int_{\mathbb R} e(-y^2/2)\,dy=e(-1/8).
+\]
+可先引入衰减因子 $\exp(-\pi\epsilon y^2)$，由实高斯公式在右半平面解析延拓得到 $(\epsilon+i)^{-1/2}$，取正实部平方根。分部积分给两侧尾项一致为 $O(1/D)$，令 $\epsilon\downarrow0$ 即得。
+
+由 $\sqrt R\le V\le J^4\sqrt R$ 及 $R\ge J^{3280}$，除以 $\sqrt R$ 后，第二类驻点主项为 $\sqrt{j\alpha_l}\,e(jR\phi_l(t)-1/8)$，单段余项为 $O(J^{-16})$。将主项乘以 $(A/2)e(-1/8)$ 再取实部，得到
+$c_*\lambda c_j\sqrt{\alpha_l}\sin(2\pi jR\phi_l(t))$。每段的常数项 $a\le1$，几何级数给出它们的总贡献 $O(\ell^4/(t\sqrt R))$。频段共 $O(\ell^4)$ 个，这就证明了 (W6)。
+
+\section{混合进位与加权 Fourier 范数}
+\subsection*{不依赖部分数字的向量和}
+本节的核心是一个有限维 Hilbert 空间值的估计。设正整数 $Q$ 写成有序因子乘积 $Q=b_0b_1\cdots b_{k-1}$，相应地
+
+\[
+n=x_0+b_0x_1+b_0b_1 x_2+\cdots,\qquad 0\le x_i<b_i,\qquad 0\le n<Q.
+\]
+
+这里各 $b_i$ 不必互素。对每个数字取均匀概率，用 $\|\cdot\|_{\rm av,2}$ 表示在这些数字乘积上归一化的均方根。若向量值函数 $f(n)$ 完全不依赖于集合 $D$ 中的数字，则
+
+\[
+\int_0^1\left\|\sum_{n=0}^{Q-1} f(n)e(nt)\right\|\,dt
+\le \sqrt Q\,\|f\|_{\rm av,2}
+\prod_{i\in D}\frac{2+\log b_i}{\sqrt{b_i}} .
+\tag{V8}
+\]
+
+证明。对数字个数作归纳，零个数字时为单项。设最低位的进制为 $b$，依其值 $r$ 把其余 Fourier 和记为 $F_r(y)$，则总和为 $\sum_{r<b} e(rt)F_r(bt)$。固定 $y=bt\bmod1$。若最低位不在 $D$ 中，则在 $b$ 个逆像 $t=(y+a)/b$ 上，由 Cauchy--Schwarz 和离散正交性，模长平均至多
+
+\[
+\left(\sum_{r<b}\|F_r(y)\|^2\right)^{1/2}.
+\]
+
+对 $y$ 积分，对向量 $(F_r(y))_{r<b}$ 在直和 Hilbert 空间中用归纳假设，其系数平方和正是原来系数平方和。若最低位在 $D$ 中，则所有 $F_r$ 相等，记为 $F$。此时逆像上的模长平均至多 $(2+\log b)\|F(y)\|$。事实上，$\left|\sum_{r<b}e(rt)\right|\le\min(b,(2\|t\|_{\mathbb T})^{-1})$，把逆像按距最近整数的距离递增排列，第 $j$ 个的距离至少 $(j-1)/(2b)$，所以平均至多 $1+\sum_{a=1}^{b-1}1/a\le2+\log b$。对 $F$ 用归纳假设，其系数的未归一化平方和是原来的 $1/b$。两种情形都给 (V8)。证毕。
+\subsection*{加权范数}
+记 $w(t)=\mathbf1_{\{J^{-8}/8\le t\le1/2\}}t^{-1/3}$，在全圆的其余部分取零。对任何整数 $S_0\ge J^{1640}$ 及 $y\in[0,1)$，
+
+\[
+\frac1{S_0}\sum_{a=0}^{S_0-1} w((y+a)/S_0)^2
+\le\frac{4J^{16/3}}{S_0}+S_0^{-1/3}\sum_{a=1}^{S_0-1}a^{-2/3}
+\ll1.
+\tag{W7}
+\]
+
+因此在 (V8) 中，当最低位进制为 $S_0$，且该位不被列为丢失数字时，左边可加权 $w(t)$，右边只多绝对常数。具体地，最低位逆像上，对权重和向量范数作 Cauchy--Schwarz。第一因子由 (W7) 有界，第二因子按最低位离散正交等于所有低位值对应向量构成的直和范数。其余各位按前面的无权归纳即可。
+
+以下形式是所需推论。假设在某个矩形数字集合中，有 $D_0$ 个进制为 $b$ 的被投影数字，不包括最低位。若对这组的每个子集 $P'$ 都有
+
+\[
+\mathbb E\left\|\prod_{p\in P'}(I-\mathcal E_p)f\right\|_{\rm av,2}^2
+\le C_f^2\,\tau^{|P'|},
+\]
+
+其中 $\mathcal E_p$ 仅对第 $p$ 位求均值，$\|\cdot\|_{\rm av,2}$ 是全部数字均匀平均的均方根，且 $\mathbb E$ 对外部随机变量取平均，则对完整矩形 $0\le n<Q$，
+
+\[
+\mathbb E\int_{\mathbb T}w(t)
+\left|\sum_{n<Q} f(n)e(nt)\right|dt
+\ll C_f\sqrt Q
+\left(\sqrt\tau+\frac{2+\log b}{\sqrt b}\right)^{D_0}.
+\tag{W8}
+\]
+
+这里 $n<Q$ 指 $0\le n<Q$。证明是将恒等算子展开为 $\prod_p(\mathcal E_p+(I-\mathcal E_p))$。取 $\mathcal E_p$ 的位置不再依赖相应数字，按 (W7) 的加权版本及未加权 (V8)，每个这样的数字产生 $(2+\log b)/\sqrt b$ 的因子。其他位置用假定的投影均方界，二项式求和得 (W8)。
+
+\subsection*{有限标签的投影}
+在有限概率空间的乘积 $X=\prod_{p\in\mathcal P}X_p$ 上，令 $\mathcal E_p$ 是只对第 $p$ 个坐标求均值的算子，$\mathcal P_0=\prod_{p\in\mathcal P}(I-\mathcal E_p)$。每个 $X_p$ 有一个有限分划，标签函数记为 $b_p$，另给单位模函数 $z_p$。对 $x=(x_p)$ 写 $b(x)=(b_p(x_p))_p$。设外部随机变量 $Y_b$ 满足
+
+\[
+\mathbb E |Y_b|^2\le C_0,\qquad
+\mathbb E Y_b\overline{Y_{b'}}=0\quad (b\ne b').
+\]
+
+若 $f(x)=Y_{b(x)}\prod_p z_p(x_p)$，则
+
+\[
+\mathbb E\|\mathcal P_0f\|_{L^2(X)}^2
+\le C_0\prod_p\left(1-\sum_a
+\left|\int_{X_p}\mathbf1_{\{b_p=a\}}z_p\right|^2\right).
+\tag{V12}
+\]
+
+证明。把 $f$ 按标签元组展开成张量积的和。每项作用 $\mathcal P_0$ 后仍是各因子扣掉均值的张量积。外部期望消去不同标签元组的交叉项，每项平方范数是各因子方差的乘积。对所有元组求和，利用 $\sum_a\|\mathbf1_{\{b_p=a\}}z_p\|_2^2=1$ 即得。
+当 $z_p=1$ 且标签数至多为 $q$ 时，每个因子至多为 $1-1/q$。若投影集合为空，乘积按 1 计，结论直接来自二阶矩界。
+
+\section{分频段的二值舍入}
+对固定的 $\mathcal I_{j,l}$，取
+
+\[
+b_P=2^{28},\qquad b_H=2^{20},\qquad
+S_0=Tq_*,\qquad L=S_0 b_P^d b_H^{d'}.
+\]
+
+由 $(28\cdot63+20\cdot28)\log2<1613$，上取整后有 $b_P^d b_H^{d'}\le J^{1614}$。于是
+
+\[
+L/R\le J^{1622}/T\le J^{-18}.
+\tag{W9}
+\]
+
+从本段左端起取长度为 $L$ 的最大整数倍的完整初段。若长度零，则只按余段处理。余段直接将二值系数置零，归一化加权 $L^1$ 误差由 $\|w\|_2\ll1$ 和 Parseval 至多 $C\sqrt{L/R}\ll J^{-9}$。
+
+对完整初段设起点为 $N_0$，长度为 $Q=H L$。表示
+
+\[
+n=N_0+n_0+S_0 r,\qquad 0\le n_0<S_0.
+\]
+
+这里 $r$ 按混合进位表示，含 $d$ 个进制 $b_P$ 的位置 $\mathcal P$、$d'$ 个进制 $b_H$ 的位置 $\mathcal H$ 以及最高位进制 $H$。$n_0$ 是最低位。因 $S_0^2/(q_*R)=q_*$ 为整数，固定 $n_0$ 和最高位后
+
+\[
+\theta(n)\equiv\theta_{\rm base}+\sum_{p\in\mathcal P\cup\mathcal H} y_p(x_p)\pmod1,
+\tag{W10}
+\]
+
+其中 $x_p$ 是第 $p$ 位数字，记其在 $r$ 中的位权为 $M_p$，用 $\{z\}$ 表示实数 $z$ 的小数部分。具体取
+\[
+ y_p(x_p)=\left\{\left(\frac{2(N_0+n_0)S_0}{q_*R}+\beta S_0\right) M_p x_p\right\}.
+\]
+这里 $y_p$ 可以依赖 $n_0$。
+
+\subsection*{均匀旋转量化}
+
+对 $U\in[0,1)$ 定义
+
+\[
+B_*(y,U)=\lfloor qy-U+1/2\rfloor\bmod q,\qquad
+Q_*(y,U)=(B_*(y,U)+U)/q.
+\]
+
+当 $U$ 均匀时，$Q_*(y,U)-y$ 模一等价于 $[-1/(2q),1/(2q)]$ 上的均匀误差，因而
+
+\[
+\mathbb E e(Q_*(y,U))=\rho e(y).
+\tag{W11}
+\]
+
+对 $r\in\mathcal H$ 取标签 $c_r=\lfloor4y_r(x_r)\rfloor$。取相互独立的均匀圆变量 $\xi_{p,r,a}$，$p\in\mathcal P$、$r\in\mathcal H$、$0\le a<4$。设
+
+\[
+\begin{gathered}
+U_p=\sum_{r\in\mathcal H}\xi_{p,r,c_r}\bmod1,\qquad
+B_p=B_*(y_p(x_p),U_p),\\
+\widetilde\theta(n)=\theta(n)-\sum_{p\in\mathcal P}y_p(x_p)
++\sum_{p\in\mathcal P}Q_*(y_p(x_p),U_p).
+\end{gathered}
+\]
+
+令 $r(n)=a(1+\cos(2\pi\widetilde\theta(n)))\in[0,2a]\subset[0,1]$。由 (W11) 和固定标签下各 $U_p$ 独立，$\mathbb E r(n)=a_n$。对 $\mathcal H$ 的任意子集 $P'$，先固定其余全部数字。两个不同剩余标签元组给出独立的 $U_p$ 向量，因在一个不同位置留下的两组独立均匀平移足以使两组向量独立。复误差
+
+\[
+e(\widetilde\theta)-\rho^d e(\theta)
+=e\left(\theta-\sum_{p\in\mathcal P} y_p\right)
+\left[\prod_{p\in\mathcal P} e(Q_*(y_p,U_p))
+-\rho^d\prod_{p\in\mathcal P}e(y_p)\right]
+\]
+
+方括号内的量均值为零，模长至多为二，对不同标签元组两两正交。括号外的因子等于一个常数乘以 $\prod_{r\in P'}e(y_r)$。应用 (V12) 时，每位标签对应圆周的四分之一。记四个区间的概率为 $p_0,\dots,p_3$。在每个区间投影到中点的方向，所得相位积分的模至少为 $p_k\cos(\pi/4)$。因此每位的投影因子至多为
+\[
+ 1-\cos^2(\pi/4)\sum_{k=0}^{3}p_k^2\le 1-\tfrac18=\tfrac78.
+\]
+取实部、乘以 $a$ 并平均其余数字即得
+
+\[
+\mathbb E\left\|\prod_{p\in P'}(I-\mathcal E_p)(r-a_n)\right\|_{\rm av,2}^2
+\le4a^2(7/8)^{|P'|}.
+\tag{W12}
+\]
+
+\subsection*{二值门限}
+
+另取独立的均匀圆变量 $\zeta_{p,u}$，$p\in\mathcal P$、$0\le u<q$，并独立于上一层变量。取
+
+\[
+d_n=\mathbf1_{\{\{\sum_{p\in\mathcal P}\zeta_{p,B_p}\}<r(n)\}}.
+\]
+
+对 $\mathcal P$ 的任意子集 $P'$，固定其余全部数字及上一层抽样。此时 $U_p$ 都已固定，$r(n)$ 对 $P'$ 的依赖仅经过这些数字的字母 $B_p$，每个字母至多 $q$ 种。不同字母元组对应的门限均匀且两两独立。确实，在一个字母不同的位置，条件于其他位置的随机量后，该处两个独立的均匀平移给出独立均匀的结果。门限误差条件方差 $r(n)(1-r(n))\le2a$。故 (V12) 取外部平方上界 $2a$ 和每位因子 $1-1/q$，再平均得到
+
+\[
+\mathbb E\left\|\prod_{p\in P'}(I-\mathcal E_p)(d_n-r(n))\right\|_{\rm av,2}^2
+\le2a(1-1/q)^{|P'|}.
+\tag{W13}
+\]
+
+\subsection*{实际加权误差}
+
+分别对 (W12)、(W13) 使用 (W8)，注意 $\sqrt{Q/R}\ll\sqrt j$，起点 $N_0$ 只多一个单位模因子。完整初段的归一化加权误差期望至多
+
+\[
+C\sqrt j\left(a J^{-1.37}+\sqrt a\,
+(\sqrt{1-1/q}+\eta_P)^d\right).
+\]
+
+第一项由 $\sqrt j\,a\ll J^{-0.2+0.325}$ 控制为 $O(J^{-1.245})$。第二项对 $j\le J^{3/10}$ 为
+
+\[
+\ll j^{1/4}J^{(-0.2+0.198)/2-1.30}\le J^{-1.226},
+\]
+
+对 $j>J^{3/10}$ 为
+
+\[
+\ll j^{1/4}J^{(-0.2+0.325)/2-1.52}\ll J^{-1.2075},
+\]
+
+因为 $j<2J$。计入余段，求和 $O(\ell^4)$ 个活跃区间，并在未活跃处把系数置零。可选一个二值实现使
+
+\[
+\mathcal E(t)=\frac1{\sqrt R}\sum_{R\le n<m}(d_n-a_n)e(nt),\qquad
+\int w(t)|\mathcal E(t)|dt\ll J^{-1.205}.
+\tag{W14}
+\]
+
+\section{低频随机块与小带测度}
+\subsection*{两份独立随机和}
+设 $G(x)=\sum_{R\le n<m}d_n\cos(nx)$，取 $\sigma_0=\kappa/\sqrt\ell$、$\sigma=\lambda\sigma_0$，其中 $\kappa\in(0,1)$ 是稍后选取的绝对常数。置
+\[
+ P=\sigma^2R,\quad q_U=\left\lfloor\frac{P}{16U^{4/3}}\right\rfloor,
+ \quad U=2^r\le(P/1024)^{3/4},\quad r=0,1,\ldots.
+\]
+令 $U_{\max}$ 为最大的上述二进幂。每个 $q_U\ge64$，并且 $q_U\ge P/(32U^{4/3})$。从频率零开始，无间隙地排布两份互不重叠的块。每份中每个 $U$ 有 $q_U$ 个相邻的长度 $U$ 的整频率区间，同长度块放在一起。总长度
+\[
+ T'=2\sum_U q_U U\le\frac P8\sum_{r\ge0}2^{-r/3}<P<R.
+\]
+对每个块 $D$，独立抽取公平 Bernoulli 变量 $\xi_D$，令
+\[
+ b_D(x)=\sum_{n\in D}\cos(nx),\qquad
+ g(x)=G(x)+\sum_D\xi_D b_D(x),\qquad
+ X_i(x)=\sum_{D\text{ 属第 } i\text{ 份}}(\xi_D-\tfrac12)b_D(x).
+\]
+故 $g$ 是合法的二值余弦多项式，且 $g(x)-1/2=\mu(x)+X_1(x)+X_2(x)$，其中
+\[
+ \mu(x)=G(x)+\tfrac12\sum_{n=0}^{T'-1}\cos(nx)-\tfrac12,\qquad
+ w_{\rm band}(x)=1/(2\sin(x/2)),\qquad x=2\pi t\in(0,\pi).
+\]
+除 $t$ 测度为 $O(P^{-3/4})$ 的集合 $\mathcal R$ 外，我们有
+\[
+ \Pr(x\in E(g))\le
+ \frac{C t^{-2/3}}{\sigma\sqrt R}
+ \exp\!\left(-c\frac{(|\mu|-w_{\rm band})_+^2 t^{2/3}}{P}\right),
+ \qquad y_+=\max(y,0).
+ \tag{Q12}
+\]
+
+证明。起点为 $p$ 的长度 $U$ 块满足
+
+\[
+2\sin(x/2)b_D(x)=
+2\sin(Ux/2)\cos((p+(U-1)/2)x).
+\]
+
+当 $1/(4U)<x\le1/(2U)$，同组余弦相位的步长为 $Ux\in(1/4,1/2]$。由几何级数
+
+\[
+\frac1q\sum_{r=0}^{q-1}\cos^2(\theta+rd)
+\ge\frac12-\frac1{2q|\sin d|},
+\]
+
+对 $q=q_U$，$d=Ux$ 得平均至少 $3/8$。因而至少 $q_U/6$ 个余弦绝对值不小于 $1/2$，相应变换后权重绝对值不小于 $\sin(1/8)$。在 $x>1/2$ 用 $U=1$，只需剔除 $|\sin x|\le4/q_1$ 的集合，其 $x$ 长度为 $O(P^{-1})$。在其外上述平均仍至少 $3/8$，相应变换后权重绝对值不小于 $\sin(1/4)$。再剔除 $x\le1/(4U_{\max})$，由 $U_{\max}\asymp P^{3/4}$ 得到上述 $\mathcal R$。
+
+对绝对值有统一正下界的 $q'$ 个变换后权重，其他随机变量全条件化，事件成为落在某个长度 $2$ 的区间中。将负号对应的 Bernoulli 变量换成其补数并平移中心，用固定数目的半开短区间覆盖。每个短区间长度严格小于权重下界，其对应子集族是反链。Sperner 不等式给概率至多 $C/\sqrt{q'}$。这里反链界也可由取等概率随机排列、其初段链至多命中一个成员直接得到，再用中央二项式系数估计。代入 $q'\ge q_U/6$，当 $x\le1/2$ 时选取 $U\asymp1/t$，大角度时取 $U=1$。对每一份和任意中心 $a$ 均得
+\[
+ \PP(|X_i-a|\le w_{\rm band})\ll P^{-1/2}t^{-2/3}.
+\]
+另一方面，由几何级数及 $|b_D|\le\min(U,C/t)$，在 $U=1/t$ 处分开求和给出
+\[
+ \sum_{D\text{ 属第 }i\text{ 份}}b_D(x)^2
+ \ll P\sum_U U^{-4/3}\min(U^2,t^{-2})\ll P t^{-2/3}.
+\]
+由独立性和 $\cosh v\le e^{v^2/2}$，得 $\E\exp(sX_i)\le\exp(Cs^2Pt^{-2/3})$。优化正负尾得
+$\PP(|X_i|\ge u)\le 2\exp(-c u^2t^{2/3}/P)$，$u\ge0$。
+若 $x\in E(g)$，则 $|\mu+X_1+X_2|\le w_{\rm band}$，至少一个 $|X_i|\ge (|\mu|-w_{\rm band})_+/2$。对固定的 $i$，先给定该份随机变量并用另一份的反集中，再对该份用尾界。将两种可能的概率相加，便得 (Q12)。
+
+\subsection*{从加权误差到小带}
+对 (W6) 的实系数，在不属于 $\mathcal C$ 的角度，若 $|\mathcal E(t)|\le\sigma t^{-1/3}$，则归一化二值和与主项误差至多 $2\sigma t^{-1/3}$。其余角度有
+
+\[
+\int_{\{|\mathcal E|>\sigma t^{-1/3}\}\setminus\mathcal C}t^{-2/3}dt
+\le\sigma^{-1}\int w(t)|\mathcal E(t)|dt
+\ll J^{-1.005}\sqrt{\ell}\ll\sigma_0/J .
+\]
+
+这里限制 $0<t<1/2$。又 $\int_\mathcal C t^{-2/3}dt\ll J^{-8/3}$，因为 $|\mathcal C|\ll J^{-8}$。在上述两个例外集合中扣去 $\mathcal R$ 后，对 (Q12) 直接去掉指数因子。其余好角度满足 $t\ge J^{-8}/8$。几何级数项和 $w_{\rm band}$ 合计为 $O(1/t)\le\sigma\sqrt R$，故
+\[
+(|\mu|-w_{\rm band})_+/\sqrt R
+\ge\left(c_*\lambda\sqrt{\alpha_l}|S(R\phi_l(t))|-3\sigma t^{-1/3}\right)_+,
+\]
+
+由 $\alpha_l t^{2/3}\asymp1$ 与 $(x-y)_+^2\ge x^2/2-y^2$（$x,y\ge0$），指数因子至多为 $C V(R\phi_l(t))$，其中 $V(y)=\exp(-c_0 S(y)^2/\sigma_0^2)$，$c_0>0$ 与 $\kappa$ 无关。由 (W3)，在距半整数至多 $1/J$ 的部分积分高斯函数，在其余部分取指数上界，得
+\[
+ \int_0^1 V(y)\,dy\ll \sigma_0/J+\exp(-c'/\sigma_0^2)\ll\sigma_0/J,
+\]
+最后一步只需将 $\kappa$ 固定得充分小。由 $B+1\le\phi_l'\le B+2$，以 $R\phi_l(t)$ 为变量并覆盖完整周期，
+\[
+\int_{I_l} t^{-2/3}V(R\phi_l(t))\,dt
+\ll u_l^{-2/3}\left(|I_l|+\frac1{R(B+1)}\right)
+\int_0^1 V(y)\,dy
+\ll u_l^{1/3}\sigma_0/J.
+\]
+这里 $R(B+1)u_l\gg1$。利用 $\sum_lu_l^{1/3}\ll1$，在 $\mathcal R$ 上用平凡概率界 1，其余部分合并上述积分，得到
+\[
+ \E|E(g)|\ll P^{-3/4}+\frac{\sigma_0}{J\sigma\sqrt R}
+ \ll \frac1{\lambda J\sqrt R}.
+\]
+最后一步用 $R\ge J^{3280}$。取一个不超过期望的实现，即得 (W2)。
+
+\section[全部不同零点和恰好 N 项]{全部不同零点和恰好 $N$ 项}
+令 $g$ 为次数至多 $m$ 的二值余弦多项式，$n>m$，$D_n=\sum_{k=0}^n\cos(kx)$，$M=n+1/2$，$h=2\sin(x/2)(g-1/2)$。有
+
+\[
+2\sin(x/2)(D_n(x)-g(x))=\sin(Mx)-h(x).
+\]
+
+非零整频率三角多项式次数 $d$ 在半开整周期上至多 $2d$ 个不同零点，非零半整频率多项式的频率绝对值至多 $d+1/2$ 时相应为 $2d+1$ 个。证明为乘上去掉最低负频率的指数后用代数多项式次数界。
+
+$h$ 只含绝对值至多 $m+1/2$ 的半整频率。$h^2-1$ 在 $x=0$ 处取值 $-1$，故集合 $\{x\in(0,\pi):|h(x)|=1\}$ 只有 $O(m+1)$ 个点，开集 $U=\{|h|<1\}\cap(0,\pi)$ 有 $O(m+1)$ 个分支。在 $U$ 上令 $\alpha=\arcsin h$。按 $h'$ 的零点分割得到 $O(m+1)$ 段单调分支，$h'\equiv0$ 时直接取常数。各段 $\alpha$ 的变差至多 $\pi$，故在 $U$ 上的分支变差总和为 $O(m+1)$。
+
+根条件化为 $Mx-\alpha\in 2\pi\mathbb Z$ 或 $Mx+\alpha\in(2\mathbb Z+1)\pi$。两相位临界点都满足
+
+\[
+M^2(1-h^2)-(h')^2=0.
+\]
+
+左边是次数至多 $2m+1$ 的整频率多项式，因 $|h'(0)|=|g(0)-1/2|\le m+1/2<M$，其在 $0$ 处严格正。再次切割这 $O(m+1)$ 个点后各相位均严格单调，其格点命中数至多各段变差除以 $2\pi$ 再加一。总变差不超过每相位 $M|U|+O(m+1)$。加回所有切点和 $|h|=1$ 的点，在 $\pi$ 处最多再加一个根，$x=0$ 处 $D_n-g>0$，按对称性得
+
+\[
+Z(D_n-g)\le C(n|E(g)|+m+1).
+\tag{Z}
+\]
+
+最后令
+
+\[
+J=\lfloor N^{1/4950}\rfloor,\qquad
+T=\left\lceil\left(\frac{N}{\lambda J^2(B+2)}\right)^{1/3}\right\rceil,\qquad R=T^2.
+\]
+
+因 $\log T/\log J\to(4950-2+1/5)/3=1649.4$，所需 $T\ge J^{1640}$ 成立，且 $m<N-1$。令 $n=N+|\operatorname{supp}g|-1$，从 $\{0,\ldots,n\}$ 删除 $\operatorname{supp}g$。这给出 $m<n\le2N$ 且剩余项数恰为 $N$，相应余弦和就是 $D_n-g$。由 (Z) 及 (W2)，
+
+\[
+\begin{aligned}
+Z(N)&\ll\frac N{\lambda J\sqrt R}+J(B+2)R+1\\
+&\ll N^{2/3}(\log J)^{8/3}J^{-1/5}
+\ll N^{2/3-1/25000}.
+\end{aligned}
+\]
+
+最后用了 $1/(5\cdot4950)=1/24750>1/25000$。证毕。
+
+\section*{版本说明}
+本稿整理自 2026 年 12 月 13 日的单谐波频段笔记，保留 (W1) 至 (W14) 的编号。平方波、离散求和、混合进位投影、双随机块和确定性计数均在本文中给出。为便于与早期论证核对，保留了 (V8)、(V12) 和 (Q12) 的记号。本文所述候选上界适用于允许零频的情形。对不允许零频的变体及最优渐近阶不作断言。
+\end{document}
