@@ -1,0 +1,708 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{navy}{HTML}{173754}
+\definecolor{ocean}{HTML}{15665F}
+\usepackage[unicode,colorlinks=true,linkcolor=ocean,urlcolor=ocean,citecolor=ocean,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Littlewood 第 22 问题的对数下界},pdfsubject={普适变号下界，候选证明}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Littlewood 第 22 问题\quad 余弦和的变号点}
+\fancyhead[R]{\small\color{navy}对数下界\quad 候选证明}
+\fancyfoot[C]{\small\thepage}
+\ctexset{section={format=\large\bfseries\color{navy},name={,},number=\arabic{section},aftername=\quad},subsection={format=\normalsize\bfseries\color{ocean},aftername=\quad}}
+\newtheoremstyle{cn}{6pt}{6pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.65em}{}
+\theoremstyle{cn}
+\newtheorem{thm}{定理}
+\newtheorem{lem}{引理}[section]
+\newtheorem{prop}[lem]{命题}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\dd}{\,d\mu}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\avg}{avg}
+\DeclareMathOperator{\Var}{Var}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\small\color{ocean}数学研究笔记\quad / \quad 2026 年 12 月 23 日}\\[8pt]
+{\LARGE\bfseries\color{navy}Littlewood 第 22 问题的对数下界}\\[6pt]
+{\small 供毕业论文研究与复核使用\quad ·\quad 候选证明}
+\end{center}
+\begin{abstract}
+设 $A$ 是任意 $N$ 元整数集，考虑余弦和 $\sum_{a\in A}\cos(ax)$。本文提出一个普适的 $c\log N$ 变号点下界。证明分为三步。先对变号角附近的取值作离散记录，利用低阶单位根和局部秩限制公共例外集。再用多重矩估计和逐轮删点控制各尺度的局部密度。最后递乘非负的 Fejér 型核，通过相对误差估计和整步长差分外推，累加相邻尺度间振幅的变化。以下为待人工审读的完整推导，未作形式化验证或首创性认定。
+\end{abstract}
+
+\section{命题和预备估计}
+\begin{thm}\label{thm:main}
+存在绝对常数 $c>0,N_0$，使每个整数 $N\ge N_0$ 和每个有 $N$ 个元素的集合 $A\subset\Z$ 都满足
+\[
+ f_A(x)=\sum_{a\in A}\cos(ax),\qquad
+ \boxed{\quad Z(f_A)\ \ge\ d(f_A)\ \ge\ c\log N .\quad}
+\]
+这里 $d$ 计圆周上实际变号的不同点，$Z$ 计 $[0,2\pi)$ 上全部不同零点，包含相切点。允许 $0\in A$ 以及正负相反的两个频率同时出现，不限制 $\max_{a\in A}|a|$。
+\end{thm}
+特别地，对非负整数集合取极小得到相同的 $Z(N)$ 下界。Korsky 预印本 \cite[定理 1.1]{K} 给出的比较基准为 $(\log N/\log\log N)^{1/3}$。本文采用该文对变号点进行离散记录的思想，重新证明所需的估计。全文使用自然对数，常数与频率集无关。
+
+在 $\T=\mathbb R/(2\pi\Z)$ 上取 $d\mu=dx/(2\pi)$，用 $|x|$ 表示到零的圆周距离，采用 $\widehat U(j)=\int U(x)e^{-ijx}\dd(x)$。置
+\[
+ X=\log(2N),\quad D=1+d(f_A),\quad F=2f_A=\sum_j b_j e^{ijx},
+ \qquad b_j=\mathbf1_A(j)+\mathbf1_A(-j).
+\]
+故 $b_{-j}=b_j\in\{0,1,2\}$ 且 $\sum b_j=2N$。$F(0)=2N$，所以零点有限。令 $s$ 为变号点之间的符号，非变号零点处按相邻符号延拓。跳跃至多 $D$ 次，分部积分给 $|\widehat s(k)|\ll D/|k|$（$k\ne0$）。非零系数至多 $2N$ 个，故
+\begin{equation}\label{eq:basic}
+ \|F\|_1=\int Fs\dd\ll 1+D\sum_{k\ne0,\ b_k\ne0}|k|^{-1}\ll DX .
+\end{equation}
+只需讨论 $X$ 足够大且 $D\le X$。使用 McGehee、Pigno 与 Smith 的有序 Littlewood 不等式 \cite{MPS,JK}。若 $n_1<\dots<n_s$ 为整数、$v_j$ 为复数，则
+\begin{equation}\label{eq:mps}
+ \sum_{j=1}^s |v_j|/j\ll\left\|\sum_{j=1}^s v_j e^{in_jx}\right\|_1 .
+\end{equation}
+可在完整支撑列表中插入零项，这只会增大后续分母。下文凡用此式均说明列表覆盖所有非零项。
+
+\clearpage
+\section{在变号点附近抽取高熵整数乘子}\label{sec:mult}
+记 $\ell_*=\log X$。取 $m=\lceil C_0D\ell_*\rceil$，$C_0$ 为充分大的绝对常数，$M=m+1$。以下对固定角度的期望都指随机乘子的平均。
+\begin{lem}\label{lem:q}
+在均匀二元向量 $R=(\varepsilon_0,\ldots,\varepsilon_m)$ 上存在一个记录 $Y=Y(R)$，$H(Y)\le0.04M$。对任意细化记录 $T=T(R)$（由 $T$ 能确定 $Y$），给定 $T$ 取条件独立同分布的副本 $\widetilde R$。记 $q=R-\widetilde R$，视作多项式 $q(z)=\sum_{j=0}^m q_jz^j$，$q_j\in\{-1,0,1\}$。仍用 $q$ 表示 $q(e^{ix})$。有
+\begin{equation}\label{eq:q}
+ \E\|qF\|_1\ll\sqrt{mD},\quad
+ q(1)=0,\qquad H(q)\ge H(R\mid T).
+\end{equation}
+凡 $H(R\mid T)\ge0.60M$，记所有正概率实现的集合为 $\cQ$，则对任意 $|\mathcal U|\le2^{m/3}$ 有 $\PP(q\notin\mathcal U)\ge1/10$。此时存在非零实现，公共例外集 $S=\bigcup_{q\in\cQ}\supp\widehat{qF}$ 有限非空。
+\end{lem}
+\begin{proof}
+设 $\Xi$ 为变号点与零角的并集，$|\Xi|=D$。令 $R(x)=\sum_{j=0}^m\varepsilon_j e^{ijx}$，各 $\varepsilon_j$ 独立且等概率取 $0,1$。取充分小的固定 $\eta>0$，令 $J_0=\lfloor \eta m/D\rfloor$。当 $X$ 充分大时 $J_0\asymp m/D$。对每个 $\xi\in\Xi$，在下表各点把 $R$ 的实部与虚部分别除以步长并向下取整，记录所有格号为 $Y$。
+\[
+\begin{array}{c|c}
+ \text{采样点}&\text{步长}\\ \hline
+ \xi &1/(2X)\\
+ \xi\pm j^2/(J_0m),\quad 1\le j\le J_0 &\sqrt m\,(j/J_0)^2
+\end{array}
+\]
+重复的记录无需独立。记 $H$ 为自然对数的 Shannon 熵。每个中心坐标的格号有 $O(MX)$ 种可能，其熵为 $O(\log X)$。在辅助采样点的任一实坐标 $V$ 有 $\Var V\le M/4$，故对步长 $h$，
+\[
+ L=\lfloor V/h\rfloor-\lfloor\E V/h\rfloor,\qquad
+ \E|L|\le 1+\sqrt M/(2h).
+\]
+若整数变量的绝对值期望至多 $A_*\ge1$，用概率正比于 $\exp(-|l|/A_*)$ 的分布作比较，非负相对熵给出 $H(L)\le\log\sum_{l\in\Z}e^{-|l|/A_*}+1\le C+\log A_*$。辅助坐标熵因此为 $O(1+\log(J_0/j))$。由 $\sum_{j\le J_0}\log(J_0/j)\le J_0$ 和熵的次可加性，
+\[
+ H(Y)\le C D(\log X+J_0)\le 0.04M .
+\]
+这里先取 $\eta$ 小，再取 $C_0$ 大，之后令 $X$ 充分大，中心估计的常数可取绝对常数。
+
+取任意这样的细化，给定 $T$ 在同一记录类独立均匀重抽 $\widetilde R$。每个实现均在 $\xi\in\Xi$ 满足 $|q(e^{i\xi})|\le1/X$，故整数 $q(1)$ 为零。由条件独立，$H(q)\ge H(q\mid T,\widetilde R)=H(R\mid T)$。若后者至少为 $0.60M$，则按是否落入 $\mathcal U$ 分解熵可得
+\[
+ 0.60M\le \log 2+(m/3)\log 2+\PP(q\notin\mathcal U)M\log 3.
+\]
+这给出所述概率下界。非零三角多项式的乘积非零，故 $S$ 非空。
+
+两个样本的无条件边缘分布相同。各自减去共同均值，三角不等式与独立坐标方差给出
+\[
+ \E|q(x)|\ll\sqrt m,\qquad \E|\partial_x^2 q(x)|\ll m^{5/2}.
+\]
+下式中 $r=\dist(x,\Xi)$ 取圆周距离，
+\begin{equation}\label{eq:envelope}
+ \E|q(x)|\le X^{-1}+C\sqrt m\,w(x),\qquad
+ w(x)=\min(1,mr/J_0).
+\end{equation}
+对 $r\ge J_0/m$ 已得。其余情形，从最近的 $\xi$ 朝 $x$ 取距离 $r_j=j^2/(J_0m)$，选 $r_j\le r\le r_{j+1}$。两端格号相同给出所需线性上界。线性插值余项核的绝对积分为 $(r-r_j)(r_{j+1}-r)/2$，这是将二阶导数积分两次的结果。取期望后的误差至多
+\[
+ C m^{5/2}(r-r_j)(r_{j+1}-r)\ll m^{3/2}r/J_0 .
+\]
+确实 $j=0$ 时两因子乘积至多 $r/(J_0m)$，$j\ge1$ 时至多 $(2j+1)^2/(J_0m)^2\le9r/(J_0m)$。这证明 \eqref{eq:envelope}。
+
+函数 $v=sw$ 连续、分段 Lipschitz，$\|v\|_2\le1$ 且 $\|v'\|_2\ll D$。由 Parseval 和 Cauchy--Schwarz，
+\[
+ \sum_k|\widehat v(k)|\ll\sqrt D+D^{-1/2}\|v'\|_2\ll\sqrt D .
+\]
+于是 $\int w|F|\dd=\int vF\dd\ll\sqrt D$。与 \eqref{eq:basic}、\eqref{eq:envelope} 合用给出平均范数上界。
+
+\end{proof}
+
+\section{递推区间上的周期序列与局部信息}\label{sec:local}
+在此节中 $q*b$ 表示系数卷积，即 $(q*b)_j=\widehat{qF}(j)$。固定 $L=100M^3$。取任意满足 $H(R\mid T)\ge0.60M$ 的细化，定义 $\cQ,S$ 如引理~\ref{lem:q}。
+
+\begin{lem}\label{lem:rec}
+若整数区间 $[u,v]$ 与 $S$ 不交且长度至少 $L$，则 $b_j$ 在 $[u,v-m]$ 上与某个双向周期序列 $c_j\in\{0,1,2\}$ 一致。它的周期至多 $3^m$，且 $q*c=0$ 对所有 $q\in\cQ$ 成立。若 $c$ 非零，其周期均值至少为 $1/m$。
+\end{lem}
+\begin{proof}
+从 $\cQ$ 取非零 $q_*$，除去最低次单项式得 $p$，其首尾系数非零，$1\le\ell=\deg p\le m$，因为 $q_*(1)=0$。在 $[u,v-m]$ 上有 $p*b=0$，右端少 $m$ 项补偿平移。取区间内最左 $\ell$ 项作初值，将 $p*c=0$ 向两端唯一延拓，按递推有 $c=b$ 于整个 $[u,v-m]$。
+
+令 $z_j=(1,c_j,\ldots,c_{j-\ell+1})^\mathsf{T}$，则 $z_{j+1}=Tz_j$，$T$ 可逆。$c_j(c_j-1)(c_j-2)$ 是 $z_j^{\otimes3}$ 的一个固定线性泛函。由 $T^{\otimes3}$ 的 Cayley--Hamilton 定理，该标量满足阶数 $(\ell+1)^3$、首尾系数非零的递推。在 $[u,v-m]$ 连续为零的项足够多，故双向恒为零。于是 $c_j\in\{0,1,2\}$，且可逆状态有至多 $3^\ell$ 种，出现重复即全局周期。非零序列中不能有 $\ell$ 个连续零，否则全零。故均值至少 $1/\ell$。最后，$q*c$ 也满足 $p$ 递推，并在 $[u+m,v-m]$ 等于 $q*b=0$，所以处处为零。
+\end{proof}
+
+\subsection*{周期序列的频率}
+展开 $c_j=\sum_{\theta\in\Omega}\gamma_\theta e^{-ij\theta}$，计入零角（可以有 $\gamma_0=0$）。因 $q_* *c=0$ 且 $q_*(1)=0$，这些 $e^{i\theta}$ 都是 $q_*$ 的根，$|\Omega|\le m$，$|\gamma_\theta|\le2$。对阶数为 $n$ 的单位根，圆分多项式在有理数上不可约，故 $\varphi(n)\le m$。又
+\[
+ \frac{\varphi(n)^2}{n}=\prod_{p^\nu\parallel n}p^{\nu-2}(p-1)^2\ge\tfrac12,
+\]
+因为只有 $p=2,\nu=1$ 的因子可能小于 1。于是 $n\le2m^2$，所有非零角到零的距离至少 $m^{-4}$。这里无需周期本身受 $m$ 的多项式控制。
+
+\clearpage
+还需一个变体。若在长度至少 $L$ 的整数区间 $[u,v]$ 上有 $p*b=0$，其中 $p$ 为任一非零有理系数多项式、$\deg p\le m$，则同一双向递推与三次张量幂论证给出 $[u,v-m]$ 上的周期延拓。若去掉最低次幂后为常数，则这段上 $b$ 恒为零。一般情形下延拓的每个非零傅里叶系数都对应于 $p$ 的根。
+
+\begin{lem}\label{lem:inject}
+对每个 $j_0\in S$ 有一个整数 $r$，$|r-j_0|\le L|S|+m$，使
+\[
+ q\longmapsto ((q*b)_{r+t})_{0\le t\le m}
+\]
+在 $\cQ$ 上单射。
+\end{lem}
+\begin{proof}
+从 $j_0$ 沿 $S$ 向左，当前一项距离不超过 $L$ 时继续，直到不存在这样的前一项，记终点为 $j_*$。则 $j_0-j_*\le L|S|$ 且 $[j_*-L,j_*-1]$ 不交 $S$。引理 \ref{lem:rec} 给出 $c=b$ 于 $[j_*-L,j_*-1-m]$，并且所有 $q*c$ 都为零。由于某个 $q*b$ 在 $j_*$ 非零，$[j_*-m,j_*]$ 上存在差异。令 $r$ 为此区间第一个差异处，则
+\[
+ (q*b)_{r+t}=\sum_{i=0}^t q_i(b_{r+t-i}-c_{r+t-i}),\qquad 0\le t\le m.
+\]
+这是对角元 $b_r-c_r\ne0$ 的下三角线性映射。$r$ 与模板 $c$ 均在抽取待测试的 $q$ 之前固定。
+\end{proof}
+
+\begin{lem}\label{lem:count}
+存在绝对常数 $\kappa>0$，使当 $m$ 充分大时，所有满足 $\|U\|_1\le\kappa\sqrt m$ 的三角多项式能产生的整数向量
+$(\widehat U(r),\ldots,\widehat U(r+m))\in\Z^{m+1}$ 至多有 $2^{m/3}$ 种。其他频率的系数任意。
+\end{lem}
+\begin{proof}
+调制后设 $r=0$。令 $K_s=s^{-1}|\sum_{\nu=0}^{s-1}e^{i\nu x}|^2$，其傅里叶系数为 $(1-|k|/s)_+$。置 $V=U*(2K_{2m}-K_m)$，此处为圆周卷积。则 $V$ 次数小于 $2m$，目标系数保持。取 $n=8m$ 与 $v_j=V(2\pi j/n)$。因 $K_m,K_{2m}$ 非负且在任意平移的 $n$ 点等距网格上均值均为 1，有
+\[
+ n^{-1}\sum_{j=0}^{n-1}|v_j|\le3\|U\|_1 .
+\]
+将 $v_j$ 的实、虚部分别除以 $\delta\sqrt m$ 后向零取整，得到 $2n$ 个整数，总绝对值至多 $C\kappa m/\delta$。维数为 $l$、总绝对值至多整数 $s$ 的整数向量有至多 $2^s\binom{l+s}{s}$ 种，按绝对值分拆与符号选择可知。若 $l\le16m$ 且 $s\le\varepsilon m$，此上界对充分小的绝对 $\varepsilon$ 不超过 $2^{m/6}$，由 $\binom{l+s}{s}\le(e(l+s)/s)^s$ 即得，$s=0$ 单独显然。
+
+同一记录对应的两套样本逐点相差至多 $2\sqrt2\delta\sqrt m$。取归一化离散傅里叶变换，因为 $n=8m$ 无混叠，任意两个目标整数向量的差 $w$ 满足
+$\sum|w_j|\le\sum|w_j|^2\le8\delta^2m$。先取 $\delta$ 充分小，再取 $\kappa$ 充分小，使两次整数向量计数各至多 $2^{m/6}$。相乘得证。
+\end{proof}
+
+\section{利用局部秩缩小公共例外集}\label{sec:small}
+\begin{prop}\label{prop:small}
+存在引理~\ref{lem:q} 中的细化记录 $T$，使 $H(R\mid T)\ge0.60M$，且相应的支撑并集满足
+\begin{equation}\label{eq:smallS}
+ \log(2+|S|)\ll \sqrt{mD}\,m^{-1/20}+\log m
+ \ll D^{19/20}\ell_*^{9/20}+\ell_*\ll D+\ell_*^9 .
+\end{equation}
+\end{prop}
+最后一步由加权算术几何平均不等式给出。下面证明第一步。
+
+\subsection*{初始记录与线性空间}
+
+从引理~\ref{lem:q} 的 $Y$ 开始，将所用的全部记录记为 $T$。把 $R$ 的坐标同时记为 $R_i=\varepsilon_i$，将对应副本写为 $R'=\widetilde R$。此后允许向 $T$ 加入精确整数线性形式。每次细分后均按新记录重新抽取副本，令 $q=R-R'$。选择加入哪些形式只依赖于整个有限分布，不能根据抽到的单一样本决定。引理~\ref{lem:q} 说明 \eqref{eq:q} 在每次更新后仍成立。
+
+把已经加入的确切线性形式的行向量在复数上的张成空间记为 \(E\subseteq\mathbb C^M\)。不把初始格号当作线性等式。则 \(E\) 由整数向量生成，且 \(q\) 落在 \(E\) 的代数零化子上，即 \(e\cdot q=0\) 对所有 \(e\in E\) 成立，此处不是厄米内积。
+
+记
+\[
+ r=\lceil m^{1/5}\rceil,\quad K=m^{1/20},\quad B_0=m^6,\qquad
+ v(\zeta)=(1,\zeta,\ldots,\zeta^m).
+\]
+预先把全部线性形式
+\[
+ \sum_{0\le i\le m,\ i\equiv j\pmod d} R_i,\qquad
+ 1\le d\le 2r^2,\quad 0\le j<d
+\]
+加入 \(T\)。这至多花费 \(O(r^4\log m)=o(m)\) 熵。离散傅里叶反演给出 \(E\) 恰由这批阶数的所有 \(v(\zeta)\) 张成，模态集对圆分共轭封闭。以下始终保持这一不变量，允许增加更高阶的完整共轭轨道。
+
+定义整数行向量 \(w_j=(b_j,b_{j-1},\ldots,b_{j-m})\)，给定有限整数区间 \(I\)，记
+\[
+ Y_I(u)=(w_l\cdot u)_{l\in I},\qquad
+ s(I)=\dim(E+\operatorname{span}\{w_l:l\in I\})-\dim E .
+\]
+若 \(w_j\cdot q\) 有正概率非零，则称 \(j\) 是当前活跃位置。它必满足 \(w_j\notin E\)。
+
+\subsection*{活跃位置的相对秩}
+
+\textbf{断言一。} 假定 \(\dim E\le M-r\)，且 \(E\) 满足模态不变量。若 \(j\) 是活跃位置，\(I=[j-h,j+h]\) 且 \(h\ge B_0/3\)，则 \(s(I)\ge r\)。
+
+假设反之 \(s(I)<r\)，则 \(E+\operatorname{span}\{w_l:l\in I\}\) 为真子空间。因行向量可以取为整数，存在非零有理系数多项式 \(p\)，次数至多 \(m\)，使 \(p*b\) 在 \(I\) 为零，且 \(p(\zeta)=0\) 对 \(E\) 已含模态均成立。除去最低次幂因子后，用第~\ref{sec:local} 节的递推变体，\(b\) 于 \([\min I,\max I-m]\) 上等于一个 \(\{0,1,2\}\) 值双向周期序列。该论证只需去幂后首尾系数非零和区间长度大于 \((m+1)^3+m\)，不要求系数绝对值有统一上界。若去幂后 \(p\) 为常数，则该段 \(b\) 全零，也成立。
+
+写该周期序列为 \(c_l=\sum_{\zeta\in\Omega'}\gamma_\zeta\zeta^{-l}\)，只列非零模态。其模态都为 \(p\) 的非零根，至多有 \(m\) 个。又各 \(c_l\) 为有理数，对周期 $P$，系数为 $P^{-1}\sum_{l=1}^{P}c_l\zeta^l$，故圆分域自同构将非零系数映到非零系数。这保证 \(\Omega'\) 对圆分共轭封闭。对每个 \(l\in[\min I+m,\max I-m]\)，
+\[
+ w_l=\sum_{\zeta\in\Omega'}\gamma_\zeta\zeta^{-l}v(\zeta).
+\]
+连续 \(|\Omega'|\) 项的 Vandermonde 矩阵可逆，故所有这些模态向量都属于 \(E+\operatorname{span}\{w_l:l\in I\}\)。若原有模态与新增模态合并后的不同模态数至少为 \(M\)，其任取 \(M\) 个的向量构成可逆 Vandermonde 矩阵，与真子空间矛盾。故所有这些向量线性无关，新增模态至多 \(s(I)<r\) 个。
+
+任何新增的阶数 \(d\) 必有全套 \(\varphi(d)\) 个共轭模态同时新增。故 \(\varphi(d)<r\)，由 \(\varphi(d)\ge\sqrt{d/2}\) 得 \(d<2r^2\)，这已在预先记录的清单中。于是根本没有新模态，特别 \(w_j\in E\)，与活跃性矛盾。断言一得证。
+
+在后续过程中，\(\dim E\le M-r\) 可由熵预算保证。若当前空间维数为 \(e\)，给定行记录后固定 \(e\) 个主元坐标外的 \(M-e\) 个二元坐标，就可唯一确定其余坐标。因此
+\[
+ H(R\mid T)\le(M-e)\log2.
+ \tag{C3}
+\]
+
+\subsection*{小范数窗口的熵代价}
+
+\textbf{断言二。}设 \(I\) 长度不超过 \(2B_0+1\)，且 \(s(I)\ge r\)。假如存在随机三角多项式 \(U\)，其在 \(I\) 上的系数逐个等于 \(Y_I(q)\)，并有 \(\mathbf E\|U\|_1\le K\)，则对充分大的 \(m\) 有
+\[
+ H(Y_I(R)\mid T)\le 0.01\,s(I).
+ \tag{C4}
+\]
+以下证明不要求 \(U\) 在 \(I\) 外的系数取整或被同一个列表控制。
+
+先由条件独立得
+\[
+ H(Y_I(R)\mid T)
+ =H(Y_I(R)\mid T,Y_I(R'))\le H(Y_I(q)).
+\]
+所有 \(Y_I(q)\) 取值总数至多 \((4M+1)^{s(I)}\)，因为模去 \(E\) 以后选 \(s(I)\) 个独立行即可确定整个向量，而单个系数是 \([-2M,2M]\) 内的整数。
+
+令 \(K'=1000 K\log(4M+1)\)。坏事件 \(\|U\|_1>K'\) 的概率至多 \(1/(1000\log(4M+1))\)。其余事件内可出现的整数向量数至多
+\[
+ \exp(C(K')^2(\log m)^2).
+ \tag{C5}
+\]
+证明如下。调制 \(U\) 令所考察频率始于 0，记所需向量长度 \(n\le2B_0+1\)。对任一 \(\|U\|_1\le K'\)，其目标向量除以 \(K'\) 可表示为随机向量
+\[
+ (e^{i\phi-i l x})_{0\le l<n}\quad\text{或全零向量}
+\]
+的期望。只需按密度 \(|U|/K'\) 取样并令 \(e^{i\phi}=U/|U|\)，剩余概率放在零向量。令 \(J=\lceil C(K')^2\log(2n)\rceil\)，独立抽取 \(J\) 个样本。由实部、虚部的有界随机变量 Hoeffding 不等式和并合界，某一套样本的平均乘回 \(K'\) 后在每个坐标上误差都小于 \(1/5\)。再将 \(x,\phi\) 各自在圆周上舍入到最近的格点，两套网格各取 \(\lceil200\pi nK'\rceil\) 个等距点，步长不超过 \(1/(100nK')\)，额外误差小于 \(1/20\)。每个样本至多 \(1+(C n K')^2\) 种舍入结果。舍入后的平均确定唯一整数目标向量，因为每一坐标总误差小于 \(1/2\)。这证明 (C5)。
+具体地，对任意单个实部或虚部样本 $Z\in[-1,1]$ 及独立副本 $Z'$，有
+\[
+ \E e^{t(Z-\E Z)}\le\E e^{t(Z-Z')}=\E\cosh(t(Z-Z'))\le e^{2t^2}.
+\]
+对样本平均用指数 Markov 不等式，偏差超过 $1/(10K')$ 的概率至多 $2\exp(-J/(800(K')^2))$，可对 $2n$ 项求和。
+按事件指示变量分解熵，上述两种界给出
+\[
+ H(Y_I(q))\le\log2 + C(K')^2(\log m)^2 + s(I)/1000.
+\]
+因 \(K=m^{1/20}\) 且 \(s(I)\ge r\ge m^{1/5}\)，第二项为 \(O(m^{1/10}(\log m)^4)=o(r)\)。这给出 (C4)。
+
+\subsection*{迭代消去低代价位置}
+
+若某个活跃 \(j\) 存在一个 \(\mathbf E\|U\|_1\le K\) 的窗口多项式，其在
+\(I=[j-B_0,j+B_0]\) 上的系数等于 \(Y_I(q)\)，则按如下方式更新记录。
+
+第一步试算加入整段的代价。由断言一，\(s(I)\ge r\)。由 (C4)，假如加入整段 \(Y_I(R)\)，总条件熵仍不低于 \(0.60M\)，具体预算见下段。故由 (C3) 知 \(E+\operatorname{span}\{w_l:l\in I\}\) 仍是真子空间。取其非零有理零化子，按断言一中的延拓论证，\(b\) 的整个中央部分为周期序列。这里无需假定 \(s(I)<r\)，只需要真子空间来取得非零零化子。
+
+第二步实际只加入中央子段 \(J=[j-\lfloor B_0/2\rfloor,j+\lfloor B_0/2\rfloor]\) 的 \(Y_J(R)\)。由断言一仍有 \(s(J)\ge r\)，用同一个 \(U\) 应用 (C4) 给实际耗熵至多 \(0.01 s(J)\)。上一步延拓使 \(J\) 的全部行来自周期序列，且连续长度远大于其模态数。故这些行张成完整模态空间，更新后的 \(E\) 继续保持共轭封闭的模态不变量。只取中央子段避免了将边缘可能不满足周期式的行加入 \(E\)。
+
+每次更新的维数增长恰为 \(s(J)\)，已加入的总增量至多 \(M\)。在任一阶段连同当次假设加入整段的增量也至多 \(M\)。加上原有记录与预先记录，整个条件熵始终至少为
+\[
+ M\log2-0.04M-o(M)-0.01M\ge0.60M .
+\]
+故 (C3) 一直保证 \(\dim E\le M-r\) 对充分大 \(m\) 成立。每次实际增加的维数至少为 \(r\)，故至多 \(M/r\) 次终止。为了保持有限分布，只需在下文使用的有限个实际截断窗口中寻找符合条件者，所有活跃位置都在初始可能的 \(\operatorname{supp} b+[0,m]\) 中。
+
+\subsection*{由终止条件估计支撑并集}
+固定 $0\le\chi\le1$ 为光滑函数，支撑于 $(-1/4,1/4)$，在 $[-1/8,1/8]$ 等于 1。对任意正整数宽度 $a$，令 $\mathcal B_a=\{\lfloor j/a\rfloor:j\in S\}$，$B=|\mathcal B_a|$，$\mathcal M_a=\mathcal B_a+\{-1,0,1\}$，并定义
+\[
+ U_{k,d}^{(a)}(x)=\sum_j\chi(j/a-d/8-k)\widehat{qF}(j)e^{ijx},\qquad d=0,\ldots,8 .
+\]
+令 $\beta_1<\ldots<\beta_B$ 为 $\mathcal B_a$ 的列表。对每个 $d$ 有
+\begin{equation}\label{eq:ordered}
+ \sum_{l=1}^B \frac{\E\|U_{\beta_l,d}^{(a)}\|_1}{3l+1}
+ \ll\E_q\int_\T\!\!\int_\T\left|\sum_k U_{k,d}^{(a)}(x)e^{iky}\right|\dd(x)\dd(y)
+ \ll \E\|qF\|_1.
+\end{equation}
+第一步对 $y$ 用 \eqref{eq:mps}，在包含全部非零项的 $\mathcal M_a$ 递增列表中 $\beta_l$ 的秩至多 $3l+1$。第二步用下节命题~\ref{prop:bands} 证明的首段平移恒等式，将其中 $a_0$ 换成任意 $a$ 即得。该恒等式只涉及光滑截断，与命题~\ref{prop:small} 及 $S$ 的大小无关。
+
+现在取 $a=100B_0$。对每一非空格选 $j\in S$，选取九种偏移中的一个，使 $j$ 与截断中心的距离至多 $a/16$。于是 $[j-B_0,j+B_0]$ 全部位于 $\chi=1$ 的范围。上述迭代只需考虑这九种偏移和所有可能的非空格，故所测试的窗口有限。终止后，相应的块必有 $\E\|U_{k,d}^{(a)}\|_1>K$。将 \eqref{eq:ordered} 对九种偏移求和，即得
+\[
+ K\log(2+B)\ll\mathbf E\|qF\|_1\ll\sqrt{mD}.
+\]
+又 $|S|\le aB$，由 $a=100m^6$ 即得 \eqref{eq:smallS}，命题~\ref{prop:small} 证毕。\hfill$\square$
+
+以下固定该最终记录、分布、$\cQ$ 与 $S$。本节中的局部阈值 $K$、模态空间 $E$ 和区间 $I$ 不再使用。
+
+\section{把频率分块转化成辅助变量上的三角和}\label{sec:bands}
+使用第~\ref{sec:small} 节中的 $\chi$。令
+\[
+ a_0=\left\lceil \exp\!\big(C_2(D+\ell_*^9)\big)\right\rceil,\qquad
+ \cB=\{\lfloor j/a_0\rfloor:j\in S\},\qquad B=|\cB|,\quad
+ \cM=\cB+\{-1,0,1\}.
+\]
+常数 $C_2$ 取充分大，使 $L|S|+2m\le a_0/100$、$a_0\ge X^{100}$ 和 $(1+|S|)^{10}\le a_0$，这可由 \eqref{eq:smallS} 保证。对 $d=0,\ldots,8$ 定义
+\[
+ U_{k,d}(x)=\sum_j \chi(j/a_0-d/8-k)\widehat{qF}(j)e^{ijx},\qquad
+ u_{k,d}=\frac{U_{k,d}(x)}{\sqrt m},\qquad
+ h_d(y)=\sum_k u_{k,d}e^{iky}.
+\]
+以后 $\E$ 对 $q$ 和独立均匀的 $x$ 取平均，$\|h_d\|_p$ 只对 $y$ 积分。$h_d$ 的频率都属于 $\cM$。
+
+\begin{prop}\label{prop:bands}
+存在绝对常数 $c_*>0$ 和 $W=C_3\sqrt D\ge2$ 使
+\begin{equation}\label{eq:bands}
+ \log(2+B)\le W,\quad \max_d\E\|h_d\|_1\le W,\quad
+ \min_{b\in\cB}\max_d\E|u_{b,d}|\ge c_* .
+\end{equation}
+\end{prop}
+\begin{proof}
+先固定 $q$ 和 $y\in[0,2\pi]$。令 $p_y(u)=\sum_k\chi(u-k)e^{-iy(u-k)}$。这是周期为 1 的光滑函数，前两阶导数一致有界，所以傅里叶系数 $c_n(y)$ 满足 $\sum_n|c_n(y)|\ll1$。代入 $u=j/a_0-d/8$ 得
+\[
+ \sum_k e^{iky}U_{k,d}(x)=
+ \sum_n c_n(y)e^{-i(y+2\pi n)d/8}
+ (qF)\big(x+(y+2\pi n)/a_0\big).
+\]
+对 $x$ 用平移不变性并对 $q,y$ 平均，以 \eqref{eq:q} 得第二个估计。
+
+对 $b\in\cB$ 选 $j_0\in S\cap[a_0b,a_0(b+1))$，以及 $d\in\{0,\dots,8\}$ 使 $|j_0-a_0(b+d/8)|\le a_0/16$。依引理 \ref{lem:inject} 和 $a_0$ 的选取，整个 $[r,r+m]$ 上 $\chi$ 等于 1。于是 $\widehat U_{b,d}$ 包含能区分全部 $q$ 的整数向量。由引理 \ref{lem:count}，至多 $2^{m/3}$ 个不同的 $q$ 能使 $\|U_{b,d}\|_1\le\kappa\sqrt m$。由引理~\ref{lem:q}，其余实现的总概率至少为 $1/10$。这给出第三个估计。
+
+将 $\cB$ 递增列为 $b_1,\ldots,b_B$。在 $\cM$ 的递增去重表中，$b_i$ 的秩至多 $3i+1$，因为更大的 $b_j$ 中只有 $b_i+1$ 经平移可能落到 $b_i$。对每个 $h_d$ 用 \eqref{eq:mps}，取期望并对九种偏移求和，每个 $i$ 保留对应好偏移，得
+$c_*\sum_{i=1}^B(3i+1)^{-1}\ll\sum_d\E\|h_d\|_1\ll\sqrt D$。增大 $C_3$ 得证。
+\end{proof}
+
+\section{稀疏频率列的长度}\label{sec:thin}
+本节的命题单独成立。它只用到 \eqref{eq:bands}，允许随机系数相互依赖，允许在某些实现上部分系数为零。
+\begin{prop}\label{prop:thin}
+设 $\cB\subset\Z$ 有限非空，$B=|\cB|$，$\cM=\cB+\{-1,0,1\}$。若频率在 $\cM$ 的九个随机三角多项式满足 \eqref{eq:bands}，则对于 $\lambda_1,\ldots,\lambda_J\in\cB$，只要不存在非平凡关系 $\sum_i e_i\lambda_i=0$，$e_i\in\{-2,-1,0,1,2\}$，就有
+\[
+ J\ll_{c_*} W^2 .
+\]
+\end{prop}
+\begin{proof}
+可设 $J\ge W^2$。数字和 $\epsilon\cdot\lambda$，$\epsilon\in\{-1,0,1\}^J$，具有唯一表示。这是因为两种表示相减将导致上述关系。对顶点子集 $V\subseteq\{1,\dots,J\}$ 和 $1\le k\le J$ 定义
+\[
+ E_k(V)=\{\epsilon\cdot\lambda\in\cM:
+     \supp\epsilon\subseteq V,\ |\supp\epsilon|=k\},\qquad N_k(V)=|E_k(V)|.
+\]
+一个顶点的次数指该层中使用此顶点的频率数。次数总和是 $kN_k(V)$，最大次数记为 $\Delta_k(V)$，空层取零。
+
+\subsection*{各层的矩估计}
+对 $E\subseteq E_k(V)$，设 $N_*=|E|$，$\Delta$ 为 $E$ 的最大顶点次数。对 $p\ge2$、$|\gamma_n|\le1$ 和 $G(y)=\sum_{n\in E}\gamma_ne^{-iny}$，我们证明
+\begin{align}
+ \|G\|_p&\le(C\sqrt p)^k\sqrt{N_*},\label{eq:basicmom}\\
+ \|G\|_p&\le(C\sqrt p)^k\big(\sqrt{N_*/p}+\Delta^{\alpha_k}\big),
+ \qquad \alpha_k=\frac{k}{2(k-1)}\quad(k\ge2).\label{eq:refmom}
+\end{align}
+空集可直接略去。先转到 $\T^J$ 上的多项式
+$\widetilde G(z)=\sum_{\epsilon\cdot\lambda\in E}\gamma_{\epsilon\cdot\lambda} e^{-i\epsilon\cdot z}$。
+非负核 $\prod_i(1+\cos(z_i-\lambda_i y))$ 分别对 $z$ 或 $y$ 的积分都为 1，后者用零表示唯一。以此核对 $z$ 积分，由 Jensen 得 $L^p$ 压缩算子，它将 $\widetilde G$ 变为 $2^{-k}G$。
+
+将顶点独立均匀染成 $k$ 色，保留每色恰好使用一次的项。每项保留概率 $k!/k^k\ge e^{-k}$。由平均和三角不等式，只需证明固定染色的估计，损失至多 $e^k$。保留下的项构成一个 $k$ 维数组，每一坐标是该色的一个带符号顶点 $(i,\epsilon_i)$。不同项占用不同位置。对一组独立均匀圆周变量有
+\begin{equation}\label{eq:khin}
+ \left\|\sum_j(a_j e^{iz_j}+b_j e^{-iz_j})\right\|_p
+ \le C\sqrt p\,\left(\sum_j(|a_j|^2+|b_j|^2)\right)^{1/2}.
+\end{equation}
+正负号分别处理。单一正号和的 $2s$ 次矩为
+$\sum_{|\nu|=s}(s!/\nu!)^2\prod_j|a_j|^{2\nu_j}\le s!(\sum_j|a_j|^2)^s$。
+取 $s=\lceil p/2\rceil$ 得证。由
+$\|(\sum|f_j|^2)^{1/2}\|_p\le(\sum\|f_j\|_p^2)^{1/2}$，
+对各颜色依次使用 \eqref{eq:khin} 给出 \eqref{eq:basicmom}。
+
+为改进估计，置 $q_*=\Delta^{1/(k-1)}$。每次选择数组中含 $1$ 至 $q_*$ 项的一条坐标线，将线上全部现存项取出，归入该线变化坐标对应的组。该过程必能清空数组。否则固定某个残留位置的第一个坐标，依次改变第 $2,\ldots,k$ 个坐标，每一步从每个位置有严格多于 $q_*$ 种选择。由于以后不再改动已选坐标，不同选择不会合并，得到严格多于 $q_*^{k-1}=\Delta$ 个具有同一第一坐标的项，矛盾。
+
+在第 $s$ 组以变化坐标为行，其余坐标合并为列，构成矩阵 $A$。每行至多 $\Delta$ 个非零项，每列至多 $q_*$ 个，因为一条线被取空后不再有项加入。按行中顶点所带符号拆成两组，则同一组的行相位独立。对每个子矩阵仍有
+\[
+ \|A\|_{\mathrm F}\le\sqrt{N_*},\qquad
+ \|A\|_{\mathrm{op}}\le\sqrt{\Delta q_*}=\Delta^{\alpha_k}
+\]
+（用绝对行和与列和的乘积）。对独立均匀单位复相位向量 $\zeta$，
+\begin{equation}\label{eq:vector}
+ (\E\|A^\mathsf{T}\zeta\|_2^p)^{1/p}
+ \le C(\|A\|_{\mathrm F}+\sqrt p\,\|A\|_{\mathrm{op}}).
+\end{equation}
+确实，令 $g$ 的各坐标独立且复密度为 $\pi^{-1}e^{-|z|^2}$。给定各坐标相位 $\zeta$，条件均值为 $(\sqrt\pi/2)\zeta$。由 Jensen 可转而估计 $g$。若奇异值为 $s_j$，$s=\max s_j>0$，由酉不变性，
+\[
+ \E\exp(\|A^\mathsf{T}g\|_2^2/(2s^2))
+   =\prod_j(1-s_j^2/(2s^2))^{-1}
+   \le\exp(\|A\|_{\mathrm F}^2/s^2).
+\]
+于是超过 $\sqrt2\|A\|_{\mathrm F}+t$ 的尾概率至多 $e^{-t^2/(2s^2)}$，尾积分即得 \eqref{eq:vector}。零矩阵显然。固定第 $s$ 色的相位，对其余 $k-1$ 色使用 \eqref{eq:khin}，得到 $(C\sqrt p)^{k-1}\|A^\mathsf{T}\zeta\|_2$ 的上界。再用 \eqref{eq:vector}，将至多 $2k$ 个子组的损失与先前的 $2^ke^k$ 吸收进 $C^k$，即证 \eqref{eq:refmom}。
+
+\subsection*{由矩估计控制出现的项}
+置 $p=\max(2,\log(3B))\ll W$。对 $E=E_k(V)$ 以及 $r=-1,0,1$，将 $e^{iry}h_d$ 与 $G$ 配对，逐项选择相位。由 Hölder 及 $\|h_d\|_\infty\le3B\|h_d\|_1$，
+\[
+ \sum_{n\in E}|u_{n-r,d}|
+ \le (3B)^{1/p}\|h_d\|_1\sup_{|\gamma_n|\le1}\|G\|_p.
+\]
+对样本取期望并令 $T_k(V)=\sum_{r=-1}^1\sum_{d=0}^8\sum_{n\in E}\E|u_{n-r,d}|$。各 $n\in\cM$ 可写成 $b+r$，$b\in\cB$，故 \eqref{eq:bands} 给出 $T_k(V)\ge c_*N_k(V)$。由 \eqref{eq:basicmom}，
+\[
+ c_* N_k(V)\le T_k(V)\le CW(C\sqrt p)^k\sqrt{N_k(V)},
+ \qquad N_k(V)\le C^kW^{k+2}.
+\]
+若 $k\ge2$，由 \eqref{eq:refmom} 又有
+\begin{equation}\label{eq:Tk}
+ T_k(V)\le C^k\big(W^{(k+1)/2}\sqrt{N_k(V)}
+             +W^{1+k/2}\Delta_k(V)^{\alpha_k}\big).
+\end{equation}
+以下 $C$ 仅依赖 $c_*$。
+
+\subsection*{逐轮删去次数过高的顶点}
+令 $R=\lceil\log_{4/3}\log(eW)\rceil$，$\delta_{r,k}=2^{r-R}/(100k^2)$。从全部顶点 $V_0$ 开始。第 $r$ 轮对所有 $3\le k\le J$ 均按旧集合 $V_{r-1}$ 计算次数。在任何一层次数严格超过 $kN_k(V_{r-1})/(\delta_{r,k}J)$ 即删去此顶点，其余组成 $V_r$。每层每轮至多删除 $\delta_{r,k}J$ 个顶点，因而
+\[
+ |V_R|\ge J/2,\qquad
+ \Delta_k(V_r)\le kN_k(V_{r-1})/(\delta_{r,k}J).
+\]
+这使用 $\sum_{r,k}\delta_{r,k}<1/2$。空层的次数均为零。
+
+固定 $k\ge3$，令 $z_r=N_k(V_r)/W^{k+1}$。将次数界代入 \eqref{eq:Tk}，用 $c_*N_k\le T_k$ 吸收平方根项及 $J\ge W^2$，得到
+\[
+ z_r\le C^k\big(1+(k/\delta_{r,k})^{\alpha_k}z_{r-1}^{\alpha_k}\big).
+\]
+这里 $1+k/2+(k-1)\alpha_k=k+1$。由于 $\alpha_k\le3/4$，记 $s_r=\log(1+z_r)$，则
+\[
+ s_r\le Ck+C(R-r)+\tfrac34 s_{r-1},\qquad s_0\le Ck+\log W .
+\]
+由 $(3/4)^{R-1}\log W\le4/3$ 与 $\sum_{j\ge0}(3/4)^j(k+j+1)\ll k$，有 $s_R,s_{R-1}\ll k$。故 $N_k(V_R),N_k(V_{R-1})\le C^kW^{k+1}$，最终次数至多 $C^kW^{k-1}$，代回 \eqref{eq:Tk} 得
+\begin{equation}\label{eq:high}
+ T_k(V_R)\le C^kW^{k+1}\qquad (3\le k\le J).
+\end{equation}
+
+\subsection*{取乘积的奇部}
+由 \eqref{eq:bands} 可选固定 $d$ 使 $A_*=\sum_{j\in V_R}\E|u_{\lambda_j,d}|\ge c_*J/18$。选取依赖样本的单位复数 $\beta_j$ 使 $\beta_j u_{\lambda_j,d}=|u_{\lambda_j,d}|$，若系数为零则取 1。在对 $y$ 积分时固定这些相位。对 $\eta\in\{1,i\}$ 令
+\[
+ P_\eta(t)=\E\int h_d(y)\prod_{j\in V_R}
+ \big(1+i t\,\mathrm{Re}(\eta\beta_j e^{-i\lambda_j y})\big)\dd(y).
+\]
+实数 $t$ 上 $|P_\eta(t)|\le W e^{Jt^2/2}$。一次项系数为
+$\frac i2(\eta A_*+\bar\eta A')$，其中 $A'=\sum_{j\in V_R}\E(\bar\beta_j u_{-\lambda_j,d})$。两种选择至少一种的一次项模长不小于 $A_*/2$。固定它，令 $P(t)=(P_\eta(t)-P_\eta(-t))/2$。一次项不变，高次项只余奇数 $k\ge3$。由数字表示唯一和 \eqref{eq:high}，
+\[
+ |[t]P|\ge c_*J/36,\qquad |[t^k]P|\le 2^{-k}T_k(V_R)\le C^kW^{k+1}
+ \quad(k\ge3\text{ 为奇数}).
+\]
+取 $t=\varepsilon/\sqrt J$，其中 $\varepsilon>0$ 只依赖 $c_*$ 且 $C\varepsilon\le1/2$。因 $J\ge W^2$，
+\[
+ \frac{c_*\varepsilon}{36}\sqrt J
+ \le W e^{\varepsilon^2/2}+W\sum_{k\ge3}(C\varepsilon W/\sqrt J)^k\ll W.
+\]
+故 $J\ll_{c_*}W^2$。取奇部避开了 $k=2$ 时无收缩的问题。
+\end{proof}
+
+\begin{lem}\label{lem:scales}
+设 $\cJ$ 为所有整数 $j\ge4$ 中满足 $S$ 含有 $2^ja_0\le|s'|<2^{j+1}a_0$ 的点 $s'$ 的那些 $j$。则 $|\cJ|\ll D$。
+\end{lem}
+\begin{proof}
+每个 $j$ 选一点 $s'$ 并取 $\lambda=\lfloor s'/a_0\rfloor\in\cB$。即便 $s'<0$ 亦有 $2^j-1\le|\lambda|\le2^{j+1}+1$。按 $j\bmod 4$ 分为四组，每组相邻绝对值之比至少为 4。此时任一非零关系的最高非零位压过低位，因为 $2\sum_{s\ge1}4^{-s}<1$。命题 \ref{prop:bands} 与命题 \ref{prop:thin} 给出 $|\cJ|\ll W^2\ll D$。
+\end{proof}
+
+\section{不同尺度共享的加法关系计数}
+从现在起，$K=32$ 固定，$H$ 为最后选定的充分大绝对整数，$R=2^H$。前文用作随机向量的 $R$ 和用作熵的 $H$ 不再使用。令 $a_i=a_0R^i$。若 $N<a_0^2R$，已有 $X\ll D+\ell_*^9+H$，由 $\ell_*^9=o(X)$ 得 $X\ll D$。否则，设 $I\ge1$ 为满足 $a_I\le N/a_0$ 的最大整数。以下 $1\le i\le I$。
+
+对任意整数 \(u\)，在区间 \([u,u+R a_i]\) 中看 \(S\) 穿过多少个半开格 \([a_i n,a_i(n+1))\)。令其最大值为 \(B_i\)（取格数时只计区间内的 \(S\) 点）。则 \(1\le B_i\le R+2\)。有
+\[
+ \boxed{\quad\sum_{i=1}^I\log(2+B_i)\ll D+I.\quad}
+ \tag{3}
+\]
+
+证明如下。取到最大值的区间。按每个被占格选一点 \(s\in S\)，并将它换成 \(b=\lfloor s/a_0\rfloor\in\mathcal B\)。因 \(a_i=a_0 R^i\)，每个 \(b\) 在不同的宽 \(R^i\) 半开格中，且同层全部 \(b\) 的直径至多 \(R^{i+1}+1\)。记此集合为 \(P_i\)。
+
+从 \(P_i\) 贪心取子列 \(A_i\)，使任意非平凡的系数 \(\epsilon_b\in[-4,4]\cap\mathbb Z\) 满足
+\[
+ \sum_{b\in A_i}\epsilon_b=0
+ \quad\Longrightarrow\quad
+ \left|\sum_{b\in A_i}\epsilon_b b\right|>R^i .
+ \tag{3a}
+\]
+选择到 \(k\) 项以后，若加入新点破坏 (3a)，新点必须在长度至多 \(2R^i\) 的某个区间内，其中心由已有系数及新点的非零系数唯一确定。至多 \(8\cdot9^k\) 个这样的区间，每个至多含 \(P_i\) 的四个点。还需排除已有点。因此可取 \(k_i=|A_i|\) 使
+\[
+ \log(2+B_i)\ll 1+k_i,\qquad k_i\le C H .
+\]
+具体做法是先任选一个点，然后在 \(32\cdot9^k+k\ge B_i\) 首次成立时停止。子列可以含零，后续抽稀自动排除产生关系的项。
+
+将层数按奇偶分成两类，固定其中一类。把各 \(A_i\) 作为带标签的列拼接，允许不同层出现同一整数。本段临时记 \(M=\sum k_i\) 为此类总项数。考虑该列上所有满足 \(\sum_{i,b}\epsilon_{i,b}b=0\) 的有标号 \([-2,2]\) 整数系数选择。断言其数量至多 \(\prod_i(4k_i+1)\)。给定每层系数和 \(\sigma_i\in[-2k_i,2k_i]\)，若有两种不同选择，相减后各层系数和均为零。最后一个不同层 \(i\) 的差由 (3a) 严格大于 \(R^i\)。较小层 \(j\le i-2\) 的差利用同层系数和为零，减去任一共同基点后，模的总和至多
+\[
+ \sum_{j\le i-2} 4 k_j(R^{j+1}+1)
+ \ll H R^{i-1}< R^i .
+\]
+矛盾。故关系总数至多 \(\prod_i(4k_i+1)\)。对未使用的层补 \(k_i=0\)，按算术与几何平均不等式，此乘积至多
+\[
+ \left(1+\frac{4M}{I}\right)^{I}.
+\]
+尤其当 \(M\ge C'I\) 且 \(C'\) 为充分大的绝对常数时，上式至多 \(2^{M/16}\)，因为 \(\log(1+4u)/u\to0\)。
+
+每个有标号项以 \(1/2\) 的概率独立保留。长度至少 \(M/8\)（按非零系数个数计）的任一关系全部保留的概率至多 \(2^{-M/8}\)。若 \(M>C' I\)，取 \(C'\) 足够大，由并合界，保留下来的子列中出现此类关系的概率低于 \(1/4\)。同时保留至少 \(M/3\) 项的概率大于 \(3/4\)，例如由方差 \(M/4\) 及 Chebyshev 得到。于是可选一个不少于 \(M/3\) 项的子列，其中没有支撑达到 \(M/8\) 的关系。取支撑不交的非平凡关系的极大族，全部相加仍为 \([-2,2]\) 系数关系，支撑就是不交并。故删除这些支撑共损失少于 \(M/8\) 项。剩余至少 \(M/3-M/8\) 项无非平凡关系。由命题~\ref{prop:thin} 和~\ref{prop:bands} 有 \(M\ll D\)。若 \(M\le C'I\)，直接沿用。合并奇偶两类，得 (3)。
+
+式 (3) 的隐常数对所有充分大的 $H$ 一致。上文只在比较低层总和 $CH R^{i-1}$ 与 $R^i$ 时用到 $H$ 充分大。后面先固定 $H$，再取 $X$ 充分大。
+
+\section{累积核与振幅的上下界}
+
+定义
+\[
+ H_a(x)=\left|a^{-1}\sum_{\nu=0}^{a-1}e^{i\nu x}\right|^2,\quad
+ P_i(x)=\prod_{r=0}^{i}H_{a_r}(x)^K,\quad
+ G_i=P_i F,\quad g_i(j)=\widehat G_i(j),
+\]
+\[
+ V_i=\sup_{j,t\in\mathbb Z,\ |t|\le a_i}|g_i(j+t)-g_i(j)| .
+\]
+由几何级数公式，$H_a(x)\le\min(1,\pi^2/(a|x|)^2)$，其傅里叶系数是 $a^{-1}(1-|j|/a)_+$。\(P_i\) 的傅里叶系数是支撑于 \([-2Ka_i,2Ka_i]\) 的概率权，因 \(\sum_{r=0}^i a_r\le 2a_i\)。有 \(0\le g_i\le2\)、\(\sum_j g_i(j)=2N\)。相邻级的精确关系是
+\[
+ g_i(j)=\sum_s\widehat{H_{a_i}^K}(s)g_{i-1}(j-s),\qquad
+ \max_s\widehat{H_{a_i}^K}(s)\le1/a_i .
+\]
+此处 $i\ge1$，所有平移均为整数，权重非负。由分步求和，
+\[
+ V_i\le R V_{i-1}.
+ \tag{4}
+\]
+
+若 \(\operatorname{dist}(n,S)>4K a_i\)，则 \(g_i(n)\) 所用全部系数来自同一周期序列。设该序列均值为 \(\rho\)，则
+\[
+ |g_i(n)-\rho|\ll m^9/a_i^2\le E,\qquad E=C m^9/a_0^2.
+ \tag{5}
+\]
+这是因为所有非零模态上 \(P_i(\theta)\le H_{a_i}(\theta)\le\pi^2m^8/a_i^2\)。零序列时 \(g_i(n)=0\) 精确成立，非零序列时 \(g_i(n)\ge1/(2m)\)。
+
+对每个 \(0\le i\le I\)，距 \(S\) 不超过 \(4Ka_i\) 的整数至多 \((8Ka_i+1)|S|<N\)，因为 \(a_i\le N/a_0\) 及第~\ref{sec:bands} 节对 $a_0$ 的选取。非零 \(g_i\) 至少有 \(N\) 项，因此某个远离 \(S\) 的 \(n\) 有 \(g_i(n)\ge1/(2m)\)。沿该 $n$ 所在的模 $a_i$ 的等差数列，从足够左侧的零项走向 $n$。称距 $S$ 严格大于 $4Ka_i$ 的位置为远点。取数列上遇到的第一个正值远点和其前一个远点，后者的值为零。二者间的每个位置都距某个 $s\in S$ 至多 $4Ka_i$，而每个 $s$ 在该数列上只能覆盖至多 $8K+1$ 个位置。两远点的距离至多为 $((8K+1)|S|+1)a_i$，故
+\[
+ \boxed{V_i\ge\frac{1}{2m((8K+1)|S|+1)} .}
+ \tag{6}
+\]
+若 \(R\) 是任意已固定的绝对常数，由第~\ref{sec:bands} 节对 $a_0$ 的选取及 \(m\ll X\log X\)，当 \(X\) 充分大时，
+\[
+ E\le R^{-10} V_i
+ \tag{7}
+\]
+对上述全部层同时成立。事实上 $E/V_i\ll_K m^{10}(1+|S|)a_0^{-2}\le C_Km^{10}a_0^{-19/10}=o(1)$。此处 \(X\) 的最低门槛可依赖于最后已固定的 \(R\)。
+
+\section{无例外层上的中心差分}
+
+若
+\[
+ S\cap[a_i/R^{3/4},\, 8K a_i]=\varnothing,\qquad
+ F\text{ 在 }[R^{-1/4}/a_i,\ R^{1/4}/a_i]\text{ 内无变号点},
+ \tag{8}
+\]
+则称本层可用。不可用的层至多 \(O(D)\) 个，且常数与 \(H\) 无关。确实，当 \(R\) 充分大时，频率区间的相邻间隙倍数为 \(R^{1/4}/(8K)>2\)，最小左端至少为 $16a_0$，故每个被命中的层分到一个不同的非空二进尺度，引理~\ref{lem:scales} 适用。角度区间互不相交，每个变号点至多排除一层。
+
+对可用层，令 \(a=a_i,\ b=a_{i-1}=a/R,\ r_*=\lceil a/R^{3/4}\rceil\)。取 (8) 中频率区间的周期序列，均值记为 \(\rho\)。当
+\[
+ r_*+2K b\le |n|\le 2K a
+\]
+时，\(g_{i-1}(n)\) 的全部卷积项落在已延拓区间或其反射上，故 \(|g_{i-1}(n)-\rho|\le E\)。其余中央位置走至上述范围只需不超过 \(C R^{1/4}\) 个步长至多 \(b\) 的平移，故
+\[
+ |g_{i-1}(n)-\rho|\le E+C R^{1/4}V_{i-1}\qquad (|n|<r_*+2Kb).
+\]
+在 \(g_i(j)\) 的相邻级卷积中，若 \(|j|\le Ka\)，所有输入位置的绝对值至多 \(2Ka\)，且落在中央位置的权重总和至多
+\( (2r_*+4Kb+1)/a\ll R^{-3/4}\)。所以
+\[
+ \sup_{|j|\le Ka}|g_i(j)-\rho|
+ \le E+C R^{-1/2}V_{i-1}.
+ \tag{9}
+\]
+
+\section{尾部的相对估计}
+
+以下估计对所有整数 $|t|\le a$ 一致。令 \(u=a|x|\)，其中 \(|x|\in[0,\pi]\) 为到零的圆周距离。选光滑偶函数 \(0\le\chi(x)\le1\)，支撑于
+\(R^{-1/4}\le u\le R^{1/4}\)，等于 1 于 \(2R^{-1/4}\le u\le R^{1/4}/2\)，并使前两阶导数满足
+\[
+ |\chi^{(l)}(x)|\ll_l a^l u^{-l}\quad(l=1,2,\ u>0).
+\]
+可由两个固定光滑截断缩放得到。对任意整数 \(|t|\le a\)，令
+\[
+ Q_t(x)=|1-e^{itx}|^{2K}H_a(x)^K,\qquad
+ U_t=(1-\chi)Q_t .
+\]
+我们证明
+\[
+ \sum_{n\in\mathbb Z}|\widehat U_t(n)|(1+|n|/b)
+ \ll_K R^{1-K/2+3/8}.
+ \tag{10}
+\]
+对 \(l=0,1,2\)，先有
+\[
+ |H_a^{(l)}(x)|\le C_l a^l(1+u)^{-2}.
+\]
+在小 \(u\) 处由有限三角和直接求导，在 \(u\ge1\) 处由
+\(H_a=(1-\cos(ax))/(a^2(1-\cos x))\) 和 \(|x|\le\pi\) 求导得到。因 \(|t|\le a\)，在 \(u\le1\) 处对 \(|1-e^{itx}|^{2K}\) 的第 \(l\) 阶导数用 \(C_K a^l u^{2K-l}\) 控制。其余处用 \(C_K a^l\)。乘积求导后，
+\[
+ a^{-l}|U_t^{(l)}(x)|\le C_K
+ \begin{cases}
+ u^{2K-l},&u\le2 R^{-1/4},\\
+ 0,&2 R^{-1/4}<u<R^{1/4}/2,\\
+ u^{-2K},&u\ge R^{1/4}/2.
+ \end{cases}
+\]
+因此
+\[
+ \|U_t\|_2+a^{-2}\|U_t''\|_2
+ \ll_K a^{-1/2}\big(R^{-K/2+3/8}+R^{-K/2+1/8}\big)
+ \ll_K a^{-1/2}R^{-K/2+3/8}.
+ \tag{11}
+\]
+这里内端取最坏的 \(l=2\)，\((\int_0^{2 R^{-1/4}}u^{4K-4}\,du)^{1/2}\ll_K R^{-K/2+3/8}\)。由 Cauchy--Schwarz 与 Parseval，
+\[
+ \begin{split}
+ \sum_n|\widehat U_t(n)|(1+|n|/b)
+ &\le\left(\sum_n(1+(n/a)^2)^2|\widehat U_t(n)|^2\right)^{1/2}
+ \left(\sum_n\frac{(1+|n|/b)^2}{(1+(n/a)^2)^2}\right)^{1/2}\\
+ &\ll_K a^{-1/2}R^{-K/2+3/8}\cdot R\sqrt a
+ \ll_K R^{-10}.
+ \end{split}
+ \tag{12}
+\]
+这里第二个因子至多为 $C R\sqrt a$，因为 $(1+R|x|)^2\le 2R^2(1+x^2)$ 且 $\sum_n(1+(n/a)^2)^{-1}\ll a$。
+
+因为 \(U_t(0)=0\)，傅里叶绝对收敛给 \(\sum_n\widehat U_t(n)=0\)。故对任何整数 \(j\)，
+\[
+ \begin{split}
+ |\widehat{U_tG_{i-1}}(j)|
+ &=\left|\sum_n\widehat U_t(n)(g_{i-1}(j-n)-g_{i-1}(j))\right|\\
+ &\le V_{i-1}\sum_n|\widehat U_t(n)|(1+|n|/b)
+ \ll_K R^{-10}V_{i-1}.
+ \end{split}
+ \tag{13}
+\]
+这一步直接控制带符号尾部的各个傅里叶系数，允许 $F$ 在尾部反复变号。
+
+在 \(\chi\) 支撑上，\(F\) 由 (8) 与偶性同号，而 $G_{i-1}=P_{i-1}F$ 且 $P_{i-1}\ge0$。故对任何 \(j\)，
+\[
+ \begin{split}
+ |\widehat{Q_t G_{i-1}}(j)|
+ &\le|\widehat{U_tG_{i-1}}(j)|+\int\chi Q_t |G_{i-1}|\,d\mu\\
+ &=|\widehat{U_tG_{i-1}}(j)|+\left|\int\chi Q_t G_{i-1}\,d\mu\right|\\
+ &\le|\widehat{U_tG_{i-1}}(j)|+|\widehat{U_tG_{i-1}}(0)|
+       +|\widehat{Q_tG_{i-1}}(0)|.
+ \end{split}
+\]
+最后一项是 \(|j|\le Ka\) 上 \(g_i(j)\) 的线性组合，总系数和 0 且绝对值和至多 \(4^K\)，由 (9) 控制。又
+\(Q_tG_{i-1}=|1-e^{itx}|^{2K}G_i=(-1)^K e^{-iKtx}(1-e^{itx})^{2K}G_i\)。
+记 $\Delta_t g(j)=g(j+t)-g(j)$。上式的第 $j$ 个傅里叶系数为 $(-1)^K\Delta_t^{2K}g_i(j-Kt)$。因此
+\[
+ \sup_{j\in\mathbb Z,\,|t|\le a_i}|\Delta_t^{2K}g_i(j)|
+ \le C_K R^{-1/2} V_{i-1}
+ \tag{14}
+\]
+其中常数与 \(R\) 无关。这里用到 (7)。
+
+\section{局部空段与振幅衰减}
+
+固定可用层。若 \(B_i\le R/(100K)\)，给定 \(j\in\mathbb Z,\ |t|\le a_i\)，在
+\([j,j+R a_i]\) 中从 \(j+2a_i\) 起紧接着放置 \(B_i+1\) 个长 \(12K a_i\) 的整数段，互隔 \(2a_i\) 个位置。因为 \(14K(B_i+1)\le R\)，放得下。每段若都遇到 \(S\)，将占用至少 \(B_i+1\) 个宽 \(a_i\) 格，矛盾。故其中有一段不交 \(S\)。经两端各扣 \(2K a_i\) 及右端另扣 \(m\) 后，仍有长至少 \(6K a_i\) 的区间，所有 \(g_i\) 值距同一常数 \(\rho'\) 不超过 \(E\)。
+
+对 $j,j+t$ 各自的模 $a_i$ 同余类，选上述区间中最右一点 $n_0$ 作起点，取步长 $-a_i$ 的等差数列。最初 $p=2K$ 个点均在区间内，两目标均在区间左边，至相应目标的步数满足 $p\le n\le CK(1+B_i)$。对 $v_l=g_i(n_0-la_i)-\rho'$ 用离散 Newton 公式
+\[
+ v_n=\sum_{\nu=0}^{p-1}\binom n\nu\Delta^\nu v_0+
+ \sum_{s=0}^{n-p}\binom{n-1-s}{p-1}\Delta^p v_s,
+\]
+其中 $\Delta$ 是指标 $l$ 上的前向差分，等式由一阶差分求和反复迭代得到。由 (14) 对 $t=-a_i$ 的情形可知
+\[
+ |v_n|\le E\sum_{\nu=0}^{p-1}2^\nu\binom n\nu
+         +C_K\binom np R^{-1/2}V_{i-1}.
+\]
+因为 \(K\) 固定，右侧至多 \(C_K(2+B_i)^{2K}R^{-1/2}V_{i-1}\)，其中使用 (7)。对两目标作差，得 \(V_i\) 同一上界。若 \(B_i>R/(100K)\)，则 \(\log(2+B_i)\ge(\log R)/2\)，用 (4) 即可。因此每个可用层都满足
+\[
+ \log(V_i/V_{i-1})\le-\tfrac12\log R+C_K\log(2+B_i).
+ \tag{15}
+\]
+其他 \(O(D)\) 层用 (4)，\(\log(V_i/V_{i-1})\le\log R\)。
+
+\section{求和}
+
+对所有 $1\le i\le I$ 累加，使用 (3)、(6)、$V_0\le2$ 以及 \eqref{eq:smallS}，得到
+\[
+ -C(D+\ell_*^9)\le\log(V_I/V_0)
+ \le-\tfrac12 I\log R+ C D\log R+C_K(D+I).
+\]
+取 \(R=2^H\) 为固定的充分大绝对常数，使 \(C_K\le(\log R)/4\)。上文所有估计对这样固定的 \(R\) 均适用，\(X\) 再取充分大。吸收后 \(I\log R\ll D+\ell_*^9\)。由 \(I\) 的最大性，
+\[
+ X\le 2\log a_0+(I+1)\log R+\log2\ll D+\ell_*^9 .
+\]
+又 $\ell_*^9=o(X)$，得到 $X\ll D$。由于 $X=\log(2N)$，故 $D\to\infty$，减去 1 仍有 $d(f_A)\gg\log N$。每个变号点都是不同零点，故定理~\ref{thm:main} 成立。\hfill$\square$
+
+\section*{证明范围与文献说明}
+本稿以 Korsky \cite{K} 的离散记录和周期结构为起点。引理 \ref{lem:q} 给出乘子族的平均控制，引理 \ref{lem:rec} 用三次张量幂保证有限字母递推能双向延拓，命题 \ref{prop:thin} 在无非平凡 $[-2,2]$ 整系数关系的条件下控制频率列。定理不涉及一般无关系集上的逆 Littlewood 猜想。证明使用常规张量积、矩阵展平和概率估计，没有调用算术张量几何的同时阿代尔比较定理。后者的具体适用条件见随稿研究笔记。本稿由人工智能辅助推导和撰写，仍须人工逐项核验。结论只涉及下界，尚未确定最少零点数的真实渐近阶。
+
+\begin{thebibliography}{9}
+\bibitem{K} S. Korsky, \emph{Bounds for Littlewood's Cosine Zero Problem},
+\href{https://hexagonmath.org/2612.00923v1}{Hexagon 2612.00923v1}, 2026, pp.~1--5.
+\bibitem{MPS} O. C. McGehee, L. Pigno and B. Smith, \emph{Hardy's inequality and the $L^1$-norm of exponential sums}, Annals of Mathematics \textbf{113} (1981), 613--618.
+\href{https://doi.org/10.2307/2007000}{DOI 10.2307/2007000}.
+\bibitem{JK} P. Jaming, K. Kellay and C. Saba, \emph{The Littlewood problem and non-harmonic Fourier series}, \href{https://arxiv.org/abs/2303.10919v2}{arXiv:2303.10919v2}, p.~2, Theorem B.
+\end{thebibliography}
+\end{document}

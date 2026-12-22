@@ -4,7 +4,13 @@ This repository publishes internally reviewed research drafts in separate upper-
 
 For a finite set $A\subset\mathbb Z_{\ge0}$, write $F_A(x)=\sum_{a\in A}\cos(ax)$. Let $Z(F_A)$ count distinct real zeros on $[0,2\pi)$, let $s(F_A)$ count actual sign changes on the same period, and define $Z(N)=\min_{|A|=N}Z(F_A)$. Thus $Z(F_A)\ge s(F_A)$; zeros are never counted with multiplicity.
 
-## Results asserted by the current proof drafts
+## December 2026 manuscripts
+
+[Logarithmic lower bound](lower-bound/logarithmic/README.md) · [PDF](lower-bound/logarithmic/main.pdf) · [XeLaTeX](lower-bound/logarithmic/main.tex)
+
+The new candidate proof gives $s(F_A)\ge c\log N$ for all sufficiently large $N$ and all $N$-element subsets of the integers. The manuscript uses $d$ for the sign-change count. Internal AI review is complete. Independent expert review remains open.
+
+## October 2026 manuscripts
 
 Writing $L=\log\log(N+2)$, the manuscripts assert, with absolute constants,
 
@@ -24,4 +30,4 @@ The upper manuscript retains its existing authorship and affiliation. The lower 
 
 The root-level `littlewood22_manuscript.tex/.pdf`, `verify_textbook_proof.py`, and `littlewood22_lower_bound_roadmap_2026-08-27.md` remain as historical artifacts. The older upper manuscript has a logarithmic factor and is superseded by `upper-bound/`; the old lower roadmap is superseded by the proof drafts in `lower-bound/`. Consult the dated manuscripts and their references for the literature used in the arguments; this repository makes no independently established priority claim.
 
-中文说明：上下界分别公开、分别提交。当前上界稿给出 $O(N^{2/3})$；下界稿给出 $c[L/\log(2+L)]^2$，其中 $L=\log\log(N+2)$。这些结果已通过内部独立审查，外部核验、完整形式验证和优先权检索尚未完成，完整问题仍未解决。
+十月存档的上界稿给出 $O(N^{2/3})$；下界稿给出 $c[L/\log(2+L)]^2$，其中 $L=\log\log(N+2)$。这些结果已通过内部独立审查，外部核验、完整形式验证和优先权检索尚未完成，完整问题仍未解决。
